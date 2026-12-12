@@ -1,0 +1,6 @@
+None Counter({'merge_choices': 242546, 'labelings': 15400, 'disconnected': 15377, 'retained': 3499, 'spanning': 1970, 'four_corner': 1180, 'cut': 349})
+(0, 0) Counter({'merge_choices': 328874, 'labelings': 15400, 'disconnected': 15399, 'retained': 1110, 'spanning': 422, 'four_corner': 364, 'cut': 324})
+(0, 1) Counter({'merge_choices': 342008, 'labelings': 15400, 'disconnected': 15399, 'retained': 1126, 'spanning': 422, 'four_corner': 364, 'cut': 340})
+(1, 0) Counter({'merge_choices': 342008, 'labelings': 15400, 'disconnected': 15399, 'retained': 1126, 'spanning': 422, 'four_corner': 364, 'cut': 340})
+(1, 1) Counter({'merge_choices': 328874, 'labelings': 15400, 'disconnected': 15399, 'retained': 1110, 'spanning': 422, 'four_corner': 364, 'cut': 324})
+Sum over meshes Counter({'merge_choices': 1584310, 'labelings': 77000, 'disconnected': 76973, 'retained': 7971, 'spanning': 3658, 'four_corner': 2636, 'cut': 1677})

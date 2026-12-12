@@ -1,0 +1,487 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[sc]{mathpazo}
+\usepackage{microtype,graphicx,xcolor,fancyhdr,geometry}
+\geometry{left=1.08in,right=1.08in,top=.91in,bottom=.92in,headheight=22pt,headsep=18pt,footskip=28pt}
+\definecolor{ink}{HTML}{162D40}
+\definecolor{deep}{HTML}{006860}
+\definecolor{muted}{HTML}{476071}
+\definecolor{rulegray}{HTML}{B2C1C7}
+\usepackage[colorlinks=true,linkcolor=deep,urlcolor=deep,citecolor=deep,
+  pdftitle={The least perimeter of four equal-area regions in a square},
+  pdfsubject={A sharp bound for finite-perimeter partitions and its equality case}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{muted}\footnotesize\sffamily FOUR EQUAL AREAS IN A SQUARE}
+\fancyhead[R]{\color{muted}\footnotesize\sffamily GEOMETRIC INEQUALITIES}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .45pt\hfill}}
+\fancyfoot[L]{\color{muted}\footnotesize\sffamily Proof note \enspace/\enspace Revision 3 \enspace/\enspace December 2026}
+\fancyfoot[R]{\color{ink}\sffamily\small\thepage}
+\fancypagestyle{initial}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus .4pt minus .5pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{5pt}
+\renewcommand{\baselinestretch}{1.035}
+\raggedbottom
+\newcommand{\heading}[2]{\par\noindent{\color{deep}\Large\bfseries #1\enspace #2}\par\vspace{2pt}}
+\newcommand{\lead}[1]{{\bfseries\color{deep}#1}\enspace}
+\newcommand{\R}{\mathbb R}
+
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\PW}{P_W}
+\newcommand{\Wq}{W_+}
+\newcommand{\dif}{\,d\mathcal H^1}
+\newcommand{\unit}{\mathbf{1}}
+\newcommand{\Sm}{S_*}
+\newcommand{\Lm}{L_*}
+
+\newcommand{\closer}{\unskip\nobreak\hfill\penalty50\hskip1em\null\nobreak\hfill{\color{deep}\(\square\)}}
+\begin{document}
+\color{ink}
+\thispagestyle{initial}
+\vspace*{-28pt}
+{\color{deep}\sffamily\small GEOMETRIC INEQUALITIES \hfill RESEARCH NOTE}\par
+\vspace{3pt}
+{\fontsize{23}{27}\selectfont\bfseries The least perimeter of four\\[2pt] equal-area regions in a square\par}
+\vspace{3pt}
+\lead{Theorem.} Partition the unit square into four measurable sets of area \(1/4\).
+Count each set's full perimeter, so a shared boundary counts twice. The minimum is
+\[
+  \boxed{\displaystyle 4+2\sqrt 2+2\sqrt{1+\pi/3-\sqrt3}
+    \;=\;7.951185769563\ldots} 
+\]
+The partition on the right is the unique minimizer up to square symmetries,
+relabeling and null sets. We use De Giorgi perimeter, allowing disconnected
+regions and irregular boundaries.
+
+\noindent\makebox[\textwidth][c]{\includegraphics[width=.88\textwidth]{construction.pdf}}
+
+\lead{Scale.} Enlarge the square to \(Q=(0,2)^2\), so each area becomes one.
+Write \(p(E)=P(E;Q)\) for perimeter inside \(Q\), \(S=\sum_i p(E_i)\) and
+\(L=S/2\) for the length of the internal interfaces, counted once. Scaling back halves lengths, so the
+original sum is \((8+2L)/2=4+L\). Put
+\[
+ c=\frac1{\sqrt2},\qquad \theta=\frac{\pi}{12},\qquad a=\sin\theta,\qquad
+ k=\sqrt{1+\pi/3-\sqrt3},\qquad \Lm=2\sqrt2+2k.
+\]
+\lead{Construction.} Let \(W\) be the intersection of the four closed unit disks
+centered at \(\pm c e_1,\pm c e_2\), and let \(\Wq=W\cap[0,\infty)^2\).
+Its curved boundary consists of \(x=\sqrt{1-y^2}-c\), \(0\le y\le a\), and the
+reflected arc across \(x=y\). They meet at \((a,a)\) since \(\cos\theta=a+c\).
+Consequently
+\[
+ \abs{\Wq}=2\int_0^a(\sqrt{1-y^2}-c)\,dy-a^2=\theta-ca=k^2/4.
+\]
+Place \(R\Wq\), \(R=2/k\), at the southwest corner and its half-turn at the
+northeast corner. Both areas are one. By convexity and symmetry the largest
+\(x+y\) on \(W\) is \(2a\), and \(k^2-4a^2=\pi/3-1>0\). Thus \(Ra<1\),
+so the two pieces fit and are disjoint. The line \(y=x\) bisects the remainder.
+Each arc subtends \(\theta\), so the four arcs and the straight segment have length
+\[
+  4R\theta+\sqrt2(2-2Ra)=2\sqrt2+4R(\theta-ca)=\Lm.
+\]
+{\small\color{muted}Cox and Flikkema \cite{cox} give this numerical candidate and trace it to earlier
+conjectures of Tomonaga and Bleicher. Their Table 1 counts the exterior of
+\(Q\) once and reports \(8+\Lm\) rounded to \(11.951\).}
+\newpage
+\heading{1}{The sharp estimate for four corner regions}
+A polygonal partition labels the triangles of a finite conforming triangulation
+of \(Q\). We count only edges between distinct labels as internal interfaces.
+Assign \(A,B,C,D\) to the southwest, southeast, northeast and northwest
+corners. Suppose each region meets only its two incident walls in positive
+length and \(A,C\) share no edge. For arbitrary areas we have
+\begin{equation}
+ L\ \ge\ 2\sqrt2+k\big(\sqrt{\abs A}+\sqrt{\abs C}\big).
+ \label{sharp}
+\end{equation}
+Flux accounts for \(2\sqrt2\). A weighted perimeter estimate gives the rest.
+
+\noindent\makebox[\textwidth][c]{\includegraphics[width=.90\textwidth]{flux.pdf}}\par
+{\small\color{muted}The four constant vectors point toward their corners. Across
+an edge, \(z\) is the change in vector and \(n\) is the unit normal. For a pair of
+neighboring corners, translating \(W\) by \(z\) puts it inside the unit disk.}
+
+\lead{Flux.} Assign to corner \(i\) the vector
+\(v_i=(\pm c/2,\pm c/2)\) with signs pointing toward that corner from the
+center. Orient an edge from region \(i\) into \(j\), with normal \(n\), and set
+\(z=v_j-v_i\). The exterior flux density is \(c/2\) on every side.
+Summing the divergence theorem over triangles cancels same-label edges and gives
+\[
+ \sum_{\text{interfaces}}\int z\cdot n\dif
+       = 8(c/2) = 2\sqrt2.
+\]
+For a \(B,D\) edge, \(\abs z=1\), so \(z\cdot n\le1\). Every other edge
+touches exactly one of \(A,C\), and \(z\) is one of \(\pm c e_1,\pm c e_2\).
+Since \(W+z\) lies in the unit disk, its support in direction \(n\) is at most one.
+With \(h(n)=\max_{w\in W} w\cdot n\) this says
+\[
+ z\cdot n+h(n)\le1.
+\]
+Since \(h\) is even, either normal gives the same weight. Write \(\PW(E;Q)\)
+for the integral of \(h(n)\) over the reduced boundary of \(E\) in \(Q\).
+Summing the edge inequalities gives
+\begin{equation}
+ L\ge 2\sqrt2+\PW(A;Q)+\PW(C;Q)+J,\qquad
+ J=\int_{B\,|\,D}(1-q\cdot n_B)\dif\ge0 ,
+ \label{flux}
+\end{equation}
+where \(q=v_D-v_B=(-c,c)\) and \(n_B\) points from \(B\) to \(D\).
+
+\lead{Reflection.} The planar Wulff inequality \cite[Theorem 2.3]{fmp} gives
+\(\PW(F;\R^2)\ge 2\sqrt{\abs W\abs F}\). Reflect \(A\) across both of
+its incident walls to form four copies. Their union has area \(4\abs A\)
+and anisotropic perimeter \(4\PW(A;Q)\). The seams cancel, the other
+walls carry no boundary of positive length, and \(W\) is reflection invariant.
+As \(\abs W=k^2\), this gives
+\[
+ \PW(A;Q)\ge k\sqrt{\abs A},\qquad \PW(C;Q)\ge k\sqrt{\abs C}.
+\]
+Together with \eqref{flux} this proves \eqref{sharp}. \closer
+
+\newpage
+\heading{2}{Removing disconnected pieces}
+To use \eqref{sharp} we need to justify the corner assignments and rule out
+contact between one opposite pair. We first make all four regions connected.
+The key is to keep track of how much boundary disappears in the process.
+
+Start with a polygonal partition of \(Q\) into four labels of area one.
+A label occupies a corner if it fills a neighborhood of that corner within
+\(Q\), up to a null set. Assume every corner is occupied. Section 4 justifies
+these reductions. It suffices to consider
+\[
+ S=2L\le 7.92,\qquad\text{since}\quad
+ \Sm=2\Lm=4\sqrt2+4k=7.902371539\ldots<7.92.
+\]
+The gap between \(7.92\) and \(\Sm\) lets us study equality by taking limits.
+
+\lead{An elementary bound.} Put \(b=\sqrt\pi\). For any polygonal union \(E\)
+inside \(Q\),
+\begin{equation}
+ p(E)\ \ge\ \min\{2,\ b\sqrt{\abs E},\ b\sqrt{4-\abs E}\}.
+ \label{relative}
+\end{equation}
+Indeed, if \(p(E)<2\), the projections of the internal boundary onto either
+axis have length less than two. Choose full vertical and horizontal segments missing this
+boundary, with their respective coordinates avoiding vertex projections. Their union is
+contained in a single phase, either \(E\) or its complement. Cut the other
+phase into the four resulting rectangles. There is no boundary cost on the
+cuts. Reflect each portion in the two exterior walls of its rectangle and
+apply planar isoperimetry to the four copies. For a portion of area \(s\) with internal boundary length \(\ell\),
+this gives \(4\ell\ge2\sqrt{\pi(4s)}\), hence \(\ell\ge b\sqrt s\).
+Sum using \(\sum_j\sqrt{s_j}\ge\sqrt{\sum_j s_j}\).
+
+\lead{One piece per label.} A piece is a maximal group of triangles of one
+label connected across edges. Ignore vertex contacts. For each label \(i\),
+retain a largest piece. Its area \(m_i\) satisfies
+\begin{equation}
+ m_i\ge 0.49\qquad\text{for all four labels}.
+ \label{mass}
+\end{equation}
+In fact each piece of area \(s\le1\) contributes at least \(b\sqrt s\)
+to \(S\), by \eqref{relative}. If all pieces of one label had area at most
+\(0.49\), the sum of the square roots of their areas would be at least
+\(2\sqrt{0.49}+\sqrt{0.02}\). Indeed, with a fixed sum of two entries below the cap,
+concavity lets us move mass from one to the other until one is zero or
+reaches the cap, without increasing the sum of square roots. Repeating this
+leaves \(0.49,0.49,0.02\). Each other label contributes a sum of at
+least one. This would give \(S\ge b(3+1.4+\sqrt{0.02})>8.04\).
+
+\lead{Merging and its saving.} Group the unretained pieces by edge
+connectivity, ignoring labels. Every group borders at least one retained
+piece since the full adjacency graph is connected. Give the entire group
+to the retained piece with which it shares the most length. This produces
+four connected regions \(G_i\) of areas at least \(m_i\). The triangles
+incident to any one corner form an edge-connected fan of a single label,
+so each corner stays occupied even if its label changes.
+Let \(I\) be the interface length between unretained pieces and \(H\) the
+length between unretained and retained pieces. All of \(I\) and at least
+\(H/4\) disappear. The sum of unretained piece perimeters is \(2I+H\).
+Thus \(S-\sum p(G_i)\ge 2I+H/2\ge (2I+H)/2\). Applying \eqref{relative}
+to those pieces, label by label, yields
+\begin{equation}
+ S\ \ge\ \sum_{i=1}^4\left[p(G_i)+\frac b2\sqrt{1-m_i}\right].
+ \label{save}
+\end{equation}
+The extra term in \eqref{save} will cover the loss from the changed areas in \eqref{sharp}.
+\newpage
+\heading{3}{Forcing the four corners}
+Each complement \(Q\setminus G_i\) has area at least \(3(0.49)=1.47\),
+so \eqref{relative} gives \(p(G_i)\ge b\sqrt{m_i}\).
+Every bracket in \eqref{save} is at least \(b\), since
+\(\sqrt m+\tfrac12\sqrt{1-m}\ge1\) on \([0.49,1]\) by concavity.
+
+\lead{No separating region.} Form the graph on the four regions, with adjacency
+given by sharing an edge. This graph is connected. If deleting vertex \(i\) disconnects this graph, one of the other three
+vertices, say \(j\), is then isolated. Write \(r,s\) for the remaining two.
+All interfaces of \(G_j\) and \(G_r\cup G_s\) border \(G_i\). The union
+and its complement each have area at least \(0.98\). By \eqref{relative},
+\[
+ p(G_i)=p(G_j)+p(G_r\cup G_s)\ \ge\ b(0.7+\sqrt{0.98}).
+\]
+The other three brackets now give \(S\ge b(3+0.7+\sqrt{0.98})>8.31\),
+a contradiction.
+
+\lead{Boundary order.} Read the wall edges in cyclic order. A run is a maximal
+sequence of consecutive edges of one label. Two runs of the same region would
+give two boundary intervals alternating with two in its complement.
+Since both sets are edge-connected, we could join the respective intervals
+by disjoint arcs inside the square, contradicting the Jordan curve theorem.
+To draw either arc, take a simple path in the graph of triangles of that set.
+Connect the midpoints of successive shared edges through triangle interiors,
+starting and ending on the specified wall intervals. These arcs miss all
+vertices and have no intermediate wall contacts.
+
+\lead{No opposite sides.} Suppose a region \(G_i\) meets two opposite walls
+in positive length. Then \(p(G_i)\ge2\). Otherwise the crossing segments in
+the proof of \eqref{relative} must lie in \(G_i\), since a path in \(G_i\)
+between those sides crosses one of them. The complementary area then gives
+\(p(G_i)\ge b\sqrt{1.47}>2\).
+Its single run crosses at least two corners. Since merging preserved
+single-label corner neighborhoods, \(G_i\) occupies both. Some \(G_j\) thus
+has no corner, so its run, if any, lies on one side.
+One reflection and ordinary isoperimetry give \(p(G_j)\ge b\sqrt{2m_j}\),
+also valid for an interior region. By \eqref{save},
+\[
+ S\ \ge\ 2+2b+b\min_{0.49\le m\le1}
+   \left(\sqrt{2m}+\tfrac12\sqrt{1-m}\right)
+   =2+2b+b\big(\sqrt{0.98}+\tfrac12\sqrt{0.51}\big)>7.93 .
+\]
+The minimum is at an endpoint by concavity. This contradicts \(S\le7.92\).
+
+\lead{Conclusion.} Any region occupying two corners would meet opposite
+sides. Thus each \(G_i\) occupies one corner and can meet only its two
+incident sides in positive length.
+At least one diagonal pair shares no edge. Otherwise each pair would form
+an edge-connected union joining its two corner neighborhoods. The resulting
+disjoint arcs would again have alternating endpoints.
+
+Orient the square so the pair sharing no edge is \(A,C\), and index the
+\(m_i\) accordingly. With \(\abs{G_i}\ge m_i\), combine \eqref{sharp} for
+the merged partition with \eqref{save} divided by two. We obtain
+\begin{equation}
+ L-\Lm\ \ge\ \frac b4\sum_i\sqrt{1-m_i}
+        -k\sum_{i=A,C}(1-\sqrt{m_i})
+ \ \ge\ \frac15\sum_i\sqrt{1-m_i}.
+ \label{close}
+\end{equation}
+For the last step, when \(0.49\le m<1\) we have
+\[
+ \frac{1-\sqrt m}{\sqrt{1-m}}
+  =\sqrt{\frac{1-\sqrt m}{1+\sqrt m}}\le\sqrt{3/17},
+ \qquad b/4-k\sqrt{3/17}>0.207.
+\]
+At \(m=1\) the corresponding difference vanishes. This proves the polygonal bound. \closer
+
+\newpage
+\heading{4}{Passing to arbitrary finite-perimeter sets}
+Let \(E_i\) partition \(Q\) up to null sets, with \(\abs{E_i}=1\) and finite
+relative perimeters. Write \(\unit_E\) for the indicator of \(E\).
+We claim \(\sum_i P(E_i;\R^2)=S+8\).
+
+Choose smooth \(f_j\) compactly supported in \((0,2)\), with \(0\le f_j\le1\),
+\(f_j\to1\) pointwise and \(\int|f'_j|=2\) (one rise and one fall).
+Then \(\eta_j(x,y)=f_j(x)f_j(y)\) satisfies \(\int_Q|\nabla\eta_j|\le8\).
+For arbitrary smooth compactly supported vector fields \(X_i\) on \(\R^2\)
+with \(|X_i|\le1\), the definition of relative perimeter gives
+\[
+ \sum_i\int_{E_i}\eta_j\operatorname{div} X_i
+ \le\sum_i\int_{E_i}\operatorname{div}(\eta_j X_i)
+       +\int_Q|\nabla\eta_j|\le S+8.
+\]
+Pass to the limit and take the supremum over the \(X_i\) independently.
+For the reverse inequality, \(\sum_i D\unit_{E_i}=D\unit_Q\) on \(\R^2\),
+so the sum of the variations on \(\partial Q\) is at least
+\(|D\unit_Q|(\partial Q)=8\). Inside \(Q\) they sum to \(S\) \cite{maggi}.
+This proves the identity, hence the original objective is \(4+L\).
+
+\lead{Polygonal approximation.} The map \(u=(\unit_{E_1},\ldots,\unit_{E_4})\)
+belongs to \(SBV(Q;\{e_1,\ldots,e_4\})\) and has finite variation.
+On this bounded Lipschitz domain, Braides, Conti and Garroni
+\cite[Theorem 2.1 and Corollary 2.5]{bcg} give polyhedral approximants with
+converging pairwise interface lengths. The perimeter sums thus tend to \(S\).
+Indeed, at almost every point of the union of reduced boundaries in \(Q\), exactly two labels
+meet. A single boundary cannot occur on a set of positive length because
+\(\sum_i D\unit_{E_i}=0\) in \(Q\) and each variation is length on its reduced
+boundary. Three labels would each have density \(1/2\) there, contradicting
+disjointness \cite[Chapter 15]{maggi}.
+
+Local \(L^1\) convergence is global by boundedness and the vanishing area
+of thin boundary strips. The finite-valued \(SBV\) approximants have only
+jump derivatives. Their jump sets lie, up to length zero, in finitely many
+segments. Cutting along the supporting lines leaves open cells of zero
+derivative, each with one label almost everywhere. Triangulate these cells.
+
+\lead{Corners and areas.} Give a square of side \(0<\varepsilon<1\) at each corner
+a single label, taking \(\varepsilon\to0\). This adds at most \(8\varepsilon\)
+in interface length. Let \(\delta\to0\) be the total area surplus above one.
+If \(\delta=0\), keep these squares and skip correction. Otherwise fix an
+\(n\)-by-\(n\) grid with \(n=\lfloor\delta^{-1/4}\rfloor\). For all sufficiently
+late terms, \(16/n<1/2\) and \(1/(2n^2)>\delta\). The boundary tiles have
+area below \(16/n\). Each current surplus label therefore has area above
+\(1/2\) in the interior tiles and above \(\delta\) in some interior tile.
+
+Choose a deficit label. Let \(\tau\) be the smaller of the current surplus and
+deficit. Sweep a vertical cut across the tile. By continuity, some swept
+rectangle holds area \(\tau\) of the surplus label. Within it, change only
+that label to the deficit label. This creates no interior interfaces and costs
+at most \(8/n\) along the rectangle's boundary. Each transfer removes at
+least one error. On the same grid, at most three transfers move area
+\(\delta\), cost at most \(24/n\) and preserve a square of one label of side
+\(\min(\varepsilon,2/n)\) at each corner.
+
+\lead{Taking the limit.} The corrected partitions have exact areas and converge
+in measure. Their perimeter sums have upper limit at most \(S\), so converge
+to \(S\) by lower semicontinuity. The polygonal bound gives \(L\ge\Lm\),
+which the construction attains. \closer
+
+{\small\color{muted}Topological boundary length gives the same minimum.
+If \(\mathcal H^1(\partial E)<\infty\), cover \(\partial E\) by finitely many open disks
+of radii at most \(\rho\) with bounded sum. Removing them costs \(O(\rho)\) in area
+and leaves only circular arcs of bounded total length. Lower semicontinuity as
+\(\rho\to0\) gives \(P(E)<\infty\), so \(P(E)=\mathcal H^1(\partial^* E)\le\mathcal H^1(\partial E)\).
+The model gives equality.}
+\newpage
+\heading{5}{Why equality determines the partition}
+Suppose \(L=\Lm\). The corrected partitions of Section 4 have \(S_j<7.92\)
+eventually. Merge as in Section 2. A subsequence fixes the retained labels
+at the corners, the nonadjacent pair \(A,C\) and the orientation, since
+there are finitely many choices. By \eqref{close}, \(m_{i,j}\to1\) for all
+\(i\). Merging changes at most \(\sum_i(1-m_{i,j})\to0\) in area, so the
+merged regions \(A_j,B_j,C_j,D_j\) converge in measure to the corresponding
+limiting labels \(A,B,C,D\).
+
+\lead{Two fixed corners.} The nonnegative terms dropped from \eqref{flux}
+and the reflection bounds can be retained in \eqref{close}. In particular,
+\[
+ L_j-\Lm\ \ge\ J_j+
+   \sum_{F=A_j,C_j}\left(\PW(F;Q)-k\sqrt{\abs F}\right).
+\]
+Thus \(J_j\to0\), and both anisotropic deficits tend to zero. Reflect
+\(A_j\) into four copies as in Section 1. The resulting sets converge in
+measure to the fourfold reflection of \(A\), of area four, and their full
+anisotropic perimeters tend to \(4k\). The limit has anisotropic perimeter
+at most \(4k\) by lower semicontinuity and at least \(4k\) by the Wulff inequality.
+By the equality case \cite[Theorem A.1]{fmp} (see also \cite{fonseca}),
+the reflected limit is a translate of \((2/k)W\) up to null sets. Its two
+reflection symmetries fix the center at the corner. The same argument
+fixes \(C\) at the opposite corner, as on page 1.
+
+\lead{The last interface.} Let \(U=Q\setminus(\overline A\cup\overline C)\),
+using the two closed model pieces at the corners.
+The merged perimeter sums are at most \(S_j\to\Sm\). By lower
+semicontinuity, the four lower limits sum to at least \(\Sm\), so each
+perimeter converges separately. On every compact \(K\subset U\), the
+boundary lengths of \(A_j,C_j\) tend to zero. Indeed, lower semicontinuity
+on \(Q\setminus K\) already accounts for all their limiting relative perimeter.
+
+Set \(t=(x-y)/\sqrt2\) and \(s=(x+y)/\sqrt2\), with unit directions
+\(e_t=-q\) and \(e_s=(c,c)\). On the \(B_j,D_j\) interfaces,
+\(\int\abs{n_{B_j}-q}^2\dif=2J_j\to0\).
+Their lengths are bounded, so the same normal error tends to zero in
+\(L^1\). For a smooth vector field \(X\) compactly supported in \(U\),
+all other interfaces of \(B_j\) contribute \(o(1)\) by the preceding paragraph.
+The distributional derivative therefore satisfies
+\[
+ \langle D\unit_B,X\rangle
+ =\lim_j\left(-\int_{B_j\,|\,D_j}X\cdot n_{B_j}\dif\right)
+ =\lim_j\int_{B_j\,|\,D_j}X\cdot e_t\dif .
+\]
+Taking \(X=\varphi e_s\) for arbitrary smooth compactly supported
+\(\varphi\) gives \(\partial_s\unit_B=0\). Taking \(X=\varphi e_t\) for
+\(\varphi\ge0\) gives \(\partial_t\unit_B\ge0\) in \(U\).
+
+For each \(t\in(-\sqrt2,\sqrt2)\), the \(s\)-section of \(U\) is a single
+interval containing \(s=\sqrt2\). Indeed the southwest piece is closed
+under decreasing either coordinate, the northeast piece has the reverse
+property, and \(Ra<1\). Cover \(U\) by countably many open rectangles.
+In each, use product tests with a countable dense family of \(s\)-test functions.
+Fubini gives zero \(s\)-derivative on almost every slice, hence constancy there.
+The constants agree on overlaps, so \(\unit_B=f(t)\) almost everywhere.
+Every compact subinterval of the \(t\)-range at \(s=\sqrt2\) has a rectangular
+neighborhood in \(U\). Testing there with products of nonnegative functions
+of \(t\) and \(s\) gives \(f'\ge0\), hence a nondecreasing representative.
+
+All sections have positive length, so \(f\) is binary almost everywhere.
+Since \(\abs B=\abs D=1\), both values occur on sets of positive measure.
+The single threshold must be zero by symmetry under \(t\mapsto-t\) and
+positivity of all section lengths. Thus \(B=U\cap\{x>y\}\) and
+\(D=U\cap\{x<y\}\) up to null sets. \closer
+\newpage
+\heading{6}{Details and references}
+\lead{A short proof of the polygonal Wulff bound.}
+The bound is trivial for the empty set. For a nonempty finite union \(F\)
+of closed triangles of positive area, Brunn--Minkowski gives
+\[
+ |F+\varepsilon W|^{1/2}\ge |F|^{1/2}+\varepsilon |W|^{1/2}.
+\]
+The area gained is at most
+\(\varepsilon\PW(F;\R^2)+O(\varepsilon^2)\).
+Indeed, for a point in the added set, follow a representing segment
+\(x+\tau w\), \(x\in F,\ w\in W,\ 0\le\tau\le\varepsilon\), and consider
+its last exit from \(F\). At an interior point of a boundary edge with outer
+normal \(n\), the segment must point strictly outward, so
+\(0<w\cdot n\le h(n)\). Its remaining normal displacement is therefore at
+most \(\varepsilon h(n)\), the width of the exterior strip along that edge.
+Let \(M=\max_{w\in W}|w|\). If the projection along the edge overshoots an
+endpoint, that endpoint is closer to the added point than the exit point is,
+so their distance is at most \(\varepsilon M\). Vertex exits obey the same
+disk bound. Summing the edge strips and disks gives the estimate. Comparing first-order terms
+yields \(\PW(F;\R^2)\ge2\sqrt{|W||F|}\).
+This suffices for the lower bound. The full finite-perimeter rigidity
+theorem is used only in Section 5.
+
+\lead{Coordinates in the unit square.}
+The two junctions are \((d,d)\) and \((1-d,1-d)\), where
+\(d=a/k=0.46104128665\ldots\). Each arc has radius \(1/k\) and angle
+\(\pi/12\). Its endpoint on a wall is at distance \((1-c)/k=0.52173852352\ldots\)
+from the associated corner. The straight part has length
+\(\sqrt2(1-2d)=0.11019188158\ldots\).
+
+\lead{Numerical checks.}
+All cutoffs in the proof can be verified by squaring positive rationals,
+using \(3.14159<\pi<3.14160\). The accompanying \texttt{verify.py} also checks them using
+rational intervals. The table uses the side-two normalization. The first four entries concern \(S\), with internal edges
+counted twice.
+\begin{center}
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\hline
+Quantity & Exact expression & Value\\ \hline
+Target & \(4\sqrt2+4k\) & \(7.902372\)\\
+Small largest piece & \(b(4.4+\sqrt{0.02})\) & \(8.049460\)\\
+Separating region & \(b(3.7+\sqrt{0.98})\) & \(8.312719\)\\
+Opposite walls & \(2+b(2+\sqrt{0.98}+\sqrt{0.51}/2)\) & \(7.932440\)\\
+Bound used in \eqref{close} & \(b/4-k\sqrt{3/17}\) & \(0.207287\)\\ \hline
+\end{tabular*}
+\end{center}
+
+\begingroup
+\small
+\renewcommand{\refname}{\large\color{deep}References}
+\begin{thebibliography}{4}
+\setlength{\itemsep}{5pt}\setlength{\parskip}{0pt}
+\bibitem{cox} S.~J. Cox and E. Flikkema.
+\href{https://doi.org/10.37236/317}{The minimal perimeter for \(N\) confined deformable bubbles of equal area}.
+\emph{Electronic Journal of Combinatorics} \textbf{17} (2010), R45.
+See Section 3.2, Figure 1 and Table 1 for the square.
+\bibitem{fmp} A. Figalli, F. Maggi and A. Pratelli.
+\href{https://doi.org/10.1007/s00222-010-0261-z}{A mass transportation approach to quantitative isoperimetric inequalities}.
+\emph{Inventiones Mathematicae} \textbf{182} (2010), 167--211.
+\href{https://people.math.ethz.ch/~afigalli/papers-pdf/A-mass-transportation-approach-to-quantitative-isoperimetric-inequalities.pdf}{Open manuscript},
+Theorems 2.3 and A.1 with \(K=\operatorname{int} W\).
+\bibitem{maggi} F. Maggi.
+\href{https://doi.org/10.1017/CBO9781139108133}{\emph{Sets of Finite Perimeter and Geometric Variational Problems}}.
+Cambridge University Press, 2012. See in particular Chapters 12, 15--16, 18 and 20.
+\bibitem{bcg} A. Braides, S. Conti and A. Garroni.
+\href{https://doi.org/10.1007/s00526-017-1108-x}{Density of polyhedral partitions}.
+\emph{Calculus of Variations and Partial Differential Equations}
+\textbf{56} (2017), article 28.
+\href{https://arxiv.org/abs/2105.14530}{Open manuscript}, Theorem 2.1 and Corollary 2.5.
+\bibitem{fonseca} I. Fonseca and S. M\"uller.
+\href{https://doi.org/10.1017/S0308210500028365}{A uniqueness proof for the Wulff Theorem}.
+\emph{Proceedings of the Royal Society of Edinburgh A} \textbf{119} (1991), 125--136.
+\end{thebibliography}
+\endgroup
+\end{document}
+

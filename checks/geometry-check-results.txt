@@ -1,0 +1,11 @@
+   1 subdivisions, full sum 7.9621912522495, Wulff deficit 0.01100548269
+   2 subdivisions, full sum 7.9538708088373, Wulff deficit 0.002685039274
+   4 subdivisions, full sum 7.9518530010315, Wulff deficit 0.0006672314685
+   8 subdivisions, full sum 7.9513523274367, Wulff deficit 0.0001665578736
+  16 subdivisions, full sum 7.9512273934344, Wulff deficit 4.16238714e-05
+  32 subdivisions, full sum 7.9511961745565, Wulff deficit 1.040499347e-05
+  64 subdivisions, full sum 7.9511883707505, Wulff deficit 2.601187475e-06
+ 128 subdivisions, full sum 7.9511864198561, Wulff deficit 6.502930632e-07
+ 256 subdivisions, full sum 7.9511859321360, Wulff deficit 1.625730279e-07
+ 512 subdivisions, full sum 7.9511858102062, Wulff deficit 4.064324233e-08
+1024 subdivisions, full sum 7.9511857797238, Wulff deficit 1.016080931e-08
