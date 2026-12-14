@@ -18,6 +18,15 @@ It is an unrefereed proof, with no claim of publication priority.
 The proof works on a square of side two. Its single-counted internal length
 equals the combined perimeter on the original unit square minus four.
 
+## How the argument works
+
+1. **Construct the partition.** Intersect four unit disks and scale two copies of one quadrant to fill the opposite corner regions. Reflection symmetry gives equal areas for the remaining two regions.
+2. **Prove a sharp bound for the corner arrangement.** A constant vector field on each region accounts for part of the interface length. The Wulff inequality bounds the rest in terms of the areas of two opposite regions.
+3. **Allow disconnected competitors.** The proof bounds the perimeter saved by merging smaller components in terms of their areas. For polygonal partitions close to the proposed minimum, this estimate and planar separation force the required corner arrangement after merging.
+4. **Pass to general partitions and analyze equality.** Polygonal approximation with exact area correction extends the bound to sets of finite perimeter. Equality fixes the two curved corner regions and forces the remaining interface onto the diagonal.
+
+The geometry appeared in earlier numerical work by [Cox and Flikkema (2010)](https://doi.org/10.37236/317). Their Table 1 uses a square of side two and counts shared interfaces once. The first page of the note relates the two conventions.
+
 ## Rebuilding
 
 Run `tectonic square-partition.tex` in this directory. A conventional TeX Live
