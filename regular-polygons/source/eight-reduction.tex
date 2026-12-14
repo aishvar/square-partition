@@ -1,0 +1,478 @@
+\documentclass[11pt,letterpaper]{article}
+\newcommand{\runningtitle}{EIGHT REGIONS \enspace/\enspace WALL AND CONTACTS}
+\input{proofstyle}
+\hypersetup{pdftitle={Eight equal areas in regular polygons. Wall and contact reduction},
+ pdfsubject={An area budget, conditional reassignment, disk graphs and wall certificates}}
+\newcommand{\rad}{\mathcal R}
+\newcommand{\kw}{\kappa_{\rm w}}
+\begin{document}
+\opening{RESEARCH DRAFT}{Eight equal areas in regular polygons\\Wall and contact reduction}
+Work in a regular \(m\)-gon of area eight, \(m\ge5\). Set
+\[
+ x=\pi/m,\quad b=\tan x/x,\quad R=\sqrt{8/(\pi b)},\quad p=16/R.
+\]
+Here \(R\) is the inradius. Write \(L\) for the total internal length.
+The sum of full perimeters is \(p+2L\). Use the table below, with the
+last column uniform from sixteen sides on.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\(m\)&5&6&7&8&9&10\\
+\(10^4 T\)&104014&104264&102207&105122&105453&105566\\
+\(10^3 U\)&181&170&71&185&185&185\\
+\(10^3 B\)&1940&2046&2118&2170&2210&2241\\\midrule
+\(m\)&11&12&13&14&15&\(\ge16\)\\
+\(10^4 T\)&105649&105712&105701&105131&105801&106080\\
+\(10^3 U\)&185&185&185&185&185&185\\
+\(10^3 B\)&2267&2288&2305&2320&2333&2330\\\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Reduction theorem.} Suppose a polygonal partition into eight unit
+areas has one label near each corner and \(L\le T\). Keep a largest
+component of each label. Let \(M\) be the area of the other components
+and \(Y\) the sum of their square roots. Then \(M<U\). We can reassign
+the latter components to obtain connected regions, of areas \(a_i\),
+with total surplus \(d=\sum_i(a_i-1)_+\le M\).
+
+For \(m\ge7\) the new drawing is a wheel with seven arms and a central
+cycle of seven links. Its length \(L_G\) satisfies
+\[
+    \boxed{\quad J=L-L_G\ge\kw Y,\qquad
+        \kw=B/3.\quad} \tag{1}
+\]
+Sections 6--8 specify the possible side orders and path lengths. For
+\(m=5,6\) we also allow graphs containing the rim and contained in a
+listed ordinary completion of Section 6, with the saving in Section 2.
+All contacts and paths refer to the reassigned partition.
+Exact polygonal density \cite[Section 5]{pol} supplies such approximants
+whenever the infimum is strictly below \(T\).
+
+\smallnote{AI-assisted mathematical draft. These arguments and computer checks
+have not undergone human peer review or formal verification.}
+
+\heading{1}{How much area can be discarded?}
+Use edge connectivity in a conforming triangulation. A component of
+area \(z\) contributes a gain \(g(z)\) to the boundary estimate, with
+linear interpolation between the following entries.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\(z\)&0&.16&.50&.75&1\\\midrule
+\(m=5,6\)&0&.71&.71&.41&0\\
+\(m\ge7\)&0&.59&.69&.395&0\\\bottomrule
+\end{tabular}
+\end{center}
+Write \(H=2\,12^{1/4}\). The estimates of \cite{cells,gain}, in the
+flat convention for the first row and the turning convention for the
+second, give, with \(v=\min(M,1/2)\),
+\[
+ g(v)+g(1-v)\le\sum g(z)\le 2T-8H+
+ \begin{cases}
+ .896p+.16(m-3),&m=5,6,\\
+ .925p+.100,&m\ge7 .
+ \end{cases}
+\]
+The right side is strictly below \(g(U)+g(1-U)\) in each column.
+Use \(p\le16\sqrt{\pi b(16)/8}\) for the last column, with
+\(b(m)=\tan(\pi/m)/(\pi/m)\). Concavity gives \(M<U\).
+
+\lead{Relative cuts.} Let \(I(z)\) denote the least relative perimeter at
+area \(z\). It is concave, symmetric about 4 and nondecreasing up to 4.
+Also \(I(z)/\sqrt z\) is nonincreasing up to 4
+\cite[Sections 1--2]{pol}. We use
+\[
+ I(z)\ge B\sqrt z\quad(0\le z\le U),\qquad C=2\sqrt\pi
+\]
+and \(C\sqrt z\) for sets with no positive-length wall trace. To bound
+\(I(z)^2\) from below, \(0<z\le4\), take \(32/\pi\) times the least of
+\[
+     \frac{v\cot v}{b}+v\big(v-(1/2-z/8)\pi\big),\qquad
+     v=\pi/2-jx,\quad 1\le j\le\lfloor m/2\rfloor .
+\]
+Use \(v\cot v=1\) at zero. The omitted \(j=0\) value is no smaller
+than that for \(j=1\), by \(\tan x=bx\).
+For \(m\ge16\) use \(b(16)\) and allow all \(v\in[0,\pi/2]\).
+On each of 256 equal intervals of width \(l\), use the lesser endpoint
+value minus \(l^2/4\). The first term is concave and the quadratic
+falls below its secant by at most \(l^2/4\).
+
+\heading{2}{Reassignment and ordinary savings}
+Group discarded triangles by edge connectivity irrespective of label.
+Assign each whole group to one of its retained neighbors. At least one
+exists, by connectivity. The new regions are connected, \(d\le M\),
+and every retained interface with a discarded group was an original
+interface. A corner fan remains monochromatic. Count wall traces by
+positive length and extend each run radially across a thin exterior
+collar. Adjacencies include common edges in the collar. Lengths and
+areas are charged only in the polygon.
+
+\lead{At least five wall labels.} Let \(1-q_i\) be the retained areas,
+\(\delta_i=1-\sqrt{1-q_i}\). We have
+\[
+  Y\ge\sum_i\sqrt{q_i}\ge\sqrt M,\qquad
+   \delta_i\le\sqrt{q_i}\frac{\sqrt U}{1+\sqrt{1-U}},
+   \qquad BY\ge C\sum_i\delta_i .
+\]
+For a merged label missing the wall, use \(C(1-\delta_i)\) on its
+retained component. For the others use \(I(1)(1-\delta_i)\).
+The discarded relative perimeters pay for the losses by the last
+inequality. Four missing labels would give
+\(2L\ge4C+4I(1)>2T\).
+
+\lead{Saving.} For a merged graph let \(D\) be its maximum degree
+among the wall labels. Set
+\[
+ \kappa_D=\max\left\{\frac B{\sqrt{50}},
+               \min\left(\frac B{D+1},\frac C8\right)\right\}.
+ \tag{2}
+\]
+A full wheel means seven distinct single wall runs, all seven rim
+edges, and all seven contacts to the remaining label. If no assignment
+gives a full wheel, assign each group to a retained neighbor of greatest
+contact length. We claim \(J\ge\kappa_D\sqrt M\).
+
+In a group let \(F\) be its internal interface length, \(H'\) its length
+against retained triangles and \(k\) its number of retained neighbors.
+The saving is at least \(F+H'/k\), against relative perimeter
+\(2F+H'\). A group with wall trace has \(k\le D+1\) since its recipient
+touches the other neighbors. For the others use \(k\le8\) and planar
+isoperimetry. This gives \(J\ge\min(B/(D+1),C/8)Y\).
+Also \(8J\ge BY\) and \(7J\ge B\sqrt{q_i}\) for each label, as in
+\cite[Section 2]{sq}. Indeed discarded pieces of that label touch
+at most seven retained labels and use each internal edge at most once.
+Concentrating \(\sum\sqrt{q_i}\le8J/B\) at the cap \(7J/B\)
+gives \(M\le50(J/B)^2\).
+
+\heading{3}{A better saving on the wheel}
+Suppose some assignment gives a full wheel. Assign each group
+independently and uniformly among its retained neighbors. Let \(K\) be
+\(\kw\) on full wheels and \(\kappa_D\) on all other outcomes.
+We prove there is an assignment with \(J\ge KY\).
+
+Fix all choices except one group with \(k\) possible recipients. We
+bound the sum of the \(k\) rates by \(B\) for a group having wall trace,
+by \(C\) otherwise. All rates are at most \(\kw\le B/3\).
+Indeed \(D\ge2\) on the wall, \(B/\sqrt{50}<C/8\le\kw\) and the
+ordinary rates are at most \(C/8\).
+
+\lead{With wall trace.} Every such group has \(k\le4\), because in
+the hypothesized full wheel its recipient has wall degree three.
+Indeed its fourteen edges attain the disk bound of Section 4.
+For \(k\le3\) the assertion follows. At \(k=4\) a list without
+wheels costs at most \(C/2<B\). Otherwise fix a wheel outcome.
+The center still has its six contacts with other rim labels when the
+group changes recipient. Any other wheel must have the same center.
+Among the four choices one is the center and the other three are rim
+labels. If any of the three lacks wall trace outside the group, it
+must be the recipient. Otherwise the fixed traces determine the cyclic
+order of all seven wall labels. The recipient must be adjacent on this
+cycle to both of the other two. At most one of three specified vertices
+can do this on a seven-cycle. Thus only one choice gives a wheel.
+Switching to the center makes it a wall label of degree at least six.
+Its rate is at most \(B/7\). The sum is at most \(\kw+C/4+B/7<B\).
+
+\lead{Without wall trace.} At \(k\le4\), use \(4\kw<C\). For \(k\ge5\)
+there is nothing to check if all outcomes are ordinary. Otherwise the
+wall traces fix the center. Only it can be the recipient of a wheel,
+since any recipient has degree at least \(k-1\). The others have wall
+degree at least \(k-1\), so the sum is at most
+\(\kw+(k-1)\kappa_{k-1}<C\).
+
+The conditional expected saving in the group is \(F+H'/k\).
+Writing \(y\) for its contribution to \(Y\) and \(c=B\) or \(C\)
+as appropriate, the conditional mean of \(K\) is at most both \(c/k\)
+and \(c/2\). Since \(cy\le2F+H'\), the expected saving pays for
+the mean of \(Ky\). Sum over groups and take expectations. This proves
+the claim, including the case of no discarded triangles.
+
+
+\heading{4}{Disk graphs and weighted cuts}
+Pick one representative point on a wall run of each label meeting
+the wall. The simple adjacency graph embeds in a disk with these
+vertices on the boundary in cyclic order. Use the triangle dual,
+contracting a spanning tree of each region toward its representative
+and retaining adjacencies in the collar. One can draw the rim between
+the representatives in a further annulus and delete duplicate edges.
+Thus this construction also works with a choice among several runs
+of a label. For single runs the rim contacts are actual edges.
+
+Complete to a simple triangulation of the disk for at least three
+boundary vertices. We use the elementary proof and generation
+in \cite[Section 4]{sq}. For two boundary vertices in the smaller
+subproblems use a complete graph. Adding edges is harmless for the
+ordinary tests, since \(\kappa_D\) can only decrease. With \(k\)
+distinct wall labels, order boundary vertices \(0,\ldots,k-1\) and
+then interior vertices \(k,\ldots,7\). Sort edge sets lexicographically,
+with endpoints of each edge in increasing order. Keep the first
+representative under the dihedral symmetries and interior permutations,
+numbering from zero. The counts for \(k=5,6,7,8\) are respectively
+\(69,53,28,12\) classes of \(3570,1008,330,132\) graphs.
+
+\lead{Transfers.} At fixed \(d>0\) the area vector is a convex
+combination of \(\unit+d(e_i-e_j)\) for \(i\ne j\). Use the product
+of the normalized positive and negative parts of the changes for
+the weights. Thus to lower bound a concave function of the areas
+it suffices to test these 56 transfers. Along each transfer it suffices
+to use \(d=0,U\), including a saving of \(\kappa_D\sqrt d\) or
+\(\kw\sqrt d\) where applicable.
+
+\lead{Cuts.} Choose nonnegative weights on subsets so the total
+weight separating any allowed adjacent pair is at most two.
+Write \(I_S\) for the relative profile at the total area of \(S\),
+using instead \(C\sqrt z\) if \(S\) or its complement consists
+of interior labels with total area \(z\). Then
+\[
+                  2L\ge 2J+\sum_S w_S I_S . \tag{3}
+\]
+Each cut counts shared edges at most once. The right side with the
+stated saving is concave for the tests above. We use the ordinary
+rate even on a wheel in this first test. The 282 cut certificates in
+\src{eight-cuts.json} use weights in millionths, all with excess
+above \(2T\) greater than .004.
+
+\heading{5}{Repetitions and the support estimate}
+A label with several runs separates the other labels into groups,
+one for each gap between those runs. Each gap has a wall label,
+and distinct groups have no contacts. Indeed crosscuts inside the
+separating label between points in two runs separate the intervening
+wall arcs. A path through shared open edges can avoid vertices.
+Delete the separator. Each edge-connected component of the remaining
+triangles, ignoring labels, meets at most one gap. Assign a component
+missing the wall as a whole to any group. See also \cite[Section 3]{sq}.
+
+Combine gaps into two groups, of sizes \(j\le3\) and \(7-j\). Use
+label 0 as separator, then \(1,\ldots,j\) and \(j+1,\ldots,7\).
+Of \(h\le3\) missing labels put \(s\) in the first group, placing
+the missing ones last in each group. First use (3) for two complete
+graphs sharing 0. Where this fails, \(h\le1\). Use the disk lists
+of Section 4 for each group together with 0, keeping one wall
+representative per label in the group and one for 0. For the cut test
+we can reverse either boundary order independently.
+
+Four cases survive. All have \(h=1,s=0\), with
+\((m,j,\text{index})=(5,1,17),(5,1,34),(6,1,34),(5,2,8)\).
+The index starts at zero in the product of the two lists, each reduced
+by reflections fixing 0. Here only one label can repeat, exactly
+twice. To check this, put \(A_i=I(i-U)\), \(D'=C(1-\sqrt{1-U})\).
+Group relative perimeters sum to that of the separator. Each group
+of \(i\) labels costs at least \(A_{\min(i,8-i)}\) since its area
+differs from \(i\) by at most \(d\le U\). Combining gaps into three
+nonempty groups costs at least \(2A_1+A_3\) by the four
+splits of seven into three positive integers. Any repeat costs at least
+\(A_1+A_2\). Other labels cost at least \(I(1)\) or \(C\) each, less
+a total of at most \(D'\) by concavity of \(I\) and the square-root
+ratio bound of Section 1. Both
+\(2A_1+A_3+6I(1)+C-D'\) and \(2(A_1+A_2)+5I(1)+C-D'\) exceed \(2T\).
+
+\lead{Convex bodies.} Give each label a convex polygon \(K_i\),
+allowing points and segments. All cross-distances on possible contacts
+must be at most one. Let \(W\) be the wall integral of the support
+of the adjacent body in the outward normal. With
+\(b_i=\sqrt{|K_i|},\ b_+=\max b_i,\ b_-=\min b_i\), summing the
+Wulff inequalities \cite[Section 1]{pent} gives
+\[
+ L\ge J-W+2\left[\sum b_i-b_+(1-\sqrt{1-d})
+                        +b_-(\sqrt{1+d}-1)\right]. \tag{4}
+\]
+Indeed the two supports on a shared edge sum to at most one.
+For a point or segment one may translate the individual body to contain
+the origin since its full boundary integral is translation invariant.
+Use the transfers of Section 4. If a marked pair has distances at
+most \(\lambda\le1\), add \(1-\lambda\) times its contact length.
+
+\heading{6}{Finite placements and the remaining orders}
+Multiply lengths by \(a=1/R\) for \(5\le m\le15\), and by
+\(a=\sqrt{\pi/8}\) for \(m\ge16\). Thus (4) uses \(aJ\), the wall
+integral in the new scale and \(2a\) on the bracket. The threshold
+becomes \(aT\). On the full wheel the following surplus budget will
+pay for changes of prescribed areas. By \(d\le M\le\sqrt U Y\),
+\[
+  aJ-w a^2d\ge a(\kw-wa\sqrt U)Y\ge .002Y,\qquad
+ w=\begin{cases}
+ 2.10&m=5,\\
+ 2.40&m=6,\\
+ 2.60&7\le m\le15,\\
+ 2.82&m\ge16 .
+ \end{cases} \tag{5}
+\]
+In the last row the lower bound can be increased to \(.010Y\).
+
+\lead{Five through fifteen sides.} Write \(g_i\) for the number of
+corners along run \(i\). Use every weak composition of \(m\), rotating
+to put the start of run zero on side zero. Each run is charged on
+both end sides and all intervening sides. Bound \(W\) by summing the
+largest charged support on each side times the side length.
+For the four repeated cases the wall word is
+\(0,1,\ldots,j,0,j+1,\ldots,6\). One global reflection suffices for
+the two disk orientations since \(j\le2\) and the first graph is
+invariant under reversal. All 4,092 placements are excluded by (4).
+
+For single runs use the least tuple under graph symmetries. The wheel
+is class \(7\)-27. Any proper subgraph of it containing the rim can be
+completed in another class by adding a diagonal across a missing
+spoke. Only an actual full wheel gets the wheel rate. The ordinary
+exceptions below include subgraphs. Of 975,160 placements, (4) excludes 975,138. The five ordinary
+exceptions, with class followed by \(m\) and tuple, are
+\[
+ \begin{array}{c|cl}
+ 6\text{-}52&5,6&011111,\ 111111\\
+ 7\text{-}26&5,6&0111011,\ 0111111\\
+ 7\text{-}24&5&1101101 .
+ \end{array}
+\]
+The other seventeen are full wheels with the tuple
+\(g_i=\lfloor(i+1)m/7\rfloor-\lfloor im/7\rfloor\), or one of
+\[
+ \begin{array}{c|cccccc}
+ m&9&10&11&12&13&15\\
+ \text{other}&1111212&1121122&1122122&1212222&1222213&1322223 .
+ \end{array}
+\]
+Marking each of the fourteen pairs in (4) gives arm and link lengths
+below \((.89,.81)\), replaced by \((.85,.74)\) at 5, \((.87,.71)\)
+at 6 and \((.67,.54)\) for the other order at 15.
+
+\heading{7}{A continuous wall test from sixteen sides on}
+For \(m\ge16\), in the scale of area \(\pi\), all wall points have
+radius between \(.9934\) and \(\rad=1.014\). Indeed the inradius
+\(b^{-1/2}\) is increasing with \(m\), and the circumradius
+\(\sqrt{2x/\sin(2x)}\) is decreasing. We use the following form of
+\cite[Sections 7--8]{seven}.
+
+Rotate the figure so that the polar angles of the run endpoints
+\(P_i\), in turns, go from \(u_0=0\) to \(u_k=1\).
+Let \(w_i=u_{i+1}-u_i,\ \epsilon=1/32+10^{-8}\).
+Take elementary intervals \([l_i,r_i]\) of width \(1/256\)
+on the grid for the intermediate endpoints. Fix \(l_0=r_0=0\)
+and \(l_k=r_k=1\).
+For body \(K_i\) follow a supporting vertex counterclockwise as
+the normal turns, using the right-hand limit at ties. Write \(C_i(t)\)
+for the distance traveled starting at \(-\epsilon\) up to angle
+\(t\), multiplied by \(\rad\). Count both traversals of a segment.
+Write \(B_i\) for the increase in one full turn. Take \(U_i\) on
+\(K_i\) at \(l_i-\epsilon\) and \(V_{i-1}\) on \(K_{i-1}\) at
+\(r_i+\epsilon\), with indices cyclic at zero. Then
+\[
+ \begin{aligned}
+ W&\le B_{k-1}+\sum_{i=0}^{k-1} H_i(l_i,r_i),\\
+ H_i(l_i,r_i)&=C_{i-1}(r_i+\epsilon)-C_i(l_i-\epsilon)
+             +\max_P P\cdot(V_{i-1}-U_i)^\perp .
+ \end{aligned}\tag{6}
+\]
+The superscript is positive quarter-turn. Maximize over the points of
+radii \(.9934,\rad\) on the end rays and the intersection of the two
+outer tangents. At the fixed angle zero use \((\rad,0)\) for that
+intersection. Their convex hull contains the annular sector.
+
+Indeed the wall normal differs from the polar direction by at most
+\(1/32\) of a turn. Extend the normal sweep at fixed positions at the
+two ends of each run to include its entire prescribed interval.
+The integral of \(dP\cdot Z^\perp\) with \(Z\) the supporting vertex
+gives the wall support integral. Integrate by parts. Each jump costs
+at most \(\rad\) times its length. Collect endpoint terms, including
+the final circuit for the last run. This gives (6), also for runs
+near a full turn. For coarser dyadic intervals maximize each \(H_i\)
+separately over its elementary subintervals, using the same bodies
+throughout the box.
+
+\heading{8}{The cover and the fourteen paths}
+For ordinary classes take the least tuple of polar gaps under graph
+symmetries. When \(i\) is the first index moved by a symmetry \(\sigma\),
+use \(w_i\le w_{\sigma(i)}\). For the full wheel test a putative
+\(w_0\) outside \([.066,.284]\), reflecting to put \(w_1\le w_6\).
+After excluding this possibility, restrict all gaps to that interval.
+Mark the arm between labels 0 and 6 with \(w_0\le w_6\), or the link
+between 0 and 7 with \(w_1\le w_6\). The cross-distance bound .56 in
+(4) gives lengths below .89 and .81 respectively in this scale.
+
+Use distinct gaps initially, avoiding the grid hyperplanes under all
+the permitted symmetries and using strict inequalities at interval
+endpoints. Pass to the closure by a subsequence with fixed symmetry
+and elementary intervals. For an exterior gap preserve its strict
+violation under perturbation. For the marked tests one can first mix
+slightly with the equally spaced gaps. Only polar angles need to be
+approximated, since (6) already allows the full range of radii.
+
+Since \(|w_i-g_i/m|\le1/m\), zero corners are impossible. Thus
+\(2\pi g_i/m\ge\pi w_i>.20\). For \(m\ge20\) we have
+\(g_i/m\le.284+1/20\). Testing the integers for \(16\le m\le19\)
+gives in all cases
+\[
+                   .20\le 2\pi g_i/m\le2.10 .
+\]
+
+\lead{Recovering the paths.} For a full wheel in any column consider
+the interface graph in the collared triangulation. The boundary of
+label 7 has even degrees and is nonempty, hence contains a cycle.
+Any simple cycle encloses precisely the triangles of 7 by connectivity
+and wall access of the other labels. Thus the graph has exactly one
+independent cycle. Interior vertices cannot have degree one. Suppress
+degree-two vertices, which preserve both incident labels. With seven
+leaves and \(c\) components we have
+\[
+                  \sum_{\deg v\ge3}(\deg v-2)=9-2c\le7 .
+\]
+Seven neighbors require at least seven distinct junctions on the
+cycle. Thus \(c=1\), all seven junctions are trivalent, and each has
+one arm ending on the wall. The disjoint arms preserve cyclic order
+in the annulus. Each link therefore belongs to the face of its
+intervening wall run. Collar removal deletes only terminal radial
+segments. A collapsed arm has zero length and zero signed cap.
+This proves the theorem. \closer
+
+
+\heading{9}{Reproduction and references}
+Run \src{python3 checks/eight\_reduction.py}. For a partial run, add the option
+\src{-{}-part} followed by \src{graphs}, \src{finite} or \src{turns}.
+The last uses a C++20 compiler with signed 128-bit integers.
+
+\lead{Graphs.} The disk enumeration is \src{eight\_graphs.py}.
+The file \src{eight\_cuts.py} checks the tables and (3), rounding cut
+costs down in units of \(10^{-8}\). The rows use groups of columns
+with common weights. Missing rows pass to the next test.
+
+\lead{Lists.} There are 605 lists in \src{eight-repeated.json},
+19,925 in \src{eight-discrete.json} and 238 in \src{eight-wheels.json}. For the first use compositions
+in order of increasing sum of squares, breaking ties lexicographically.
+For the second use lexicographic order and index \(-2\) for each
+set-aside placement. For the last the marked coefficients are in
+hundredths. The excesses in (4) above \(aT\) in the scales of Section 6
+exceed .0009, .00008 and .0004 respectively.
+
+\lead{Continuous placements.} The file \src{eight-continuous.json} has
+14,735 lists for nine ordinary classes and three wheel tests.
+The program \src{eight\_turns.cpp} rebuilds the cover. Start each
+coordinate at dyadic node 1. Bisect a smallest node, taking the first
+in a tie, with children \(2j,2j+1\). Tighten for the order of the
+angles and drop boxes incompatible with the strict conditions of
+Section 8. Accept a box only when one list gives an excess above
+.00005 throughout. A run had 422,065 exclusions and 1,989,687
+acceptances.
+
+Body coordinates are integers in millionths. Check strict convex
+orientation for polygons and squared cross-distances on vertices.
+Round square roots of shoelace areas down to millionths, adding
+one unit for \(b_+\). Use the \(10^{-44}\) interval grid of \cite{seven}.
+For (6) enclose normals and sector points to within \(10^{-15}\)
+per coordinate, checking unique supports with this error. Advance
+by less than a quarter turn per step and check a full circuit.
+Round jumps up by squared comparison, then scaled jumps and endpoint
+maxima up in units of \(10^{-8}\). Group cumulative differences by
+body. The difference for body \(i\) is \(C_i(r_{i+1}+\epsilon)
+-C_i(l_i-\epsilon)\) with the last circuit included. Common rounded
+prefixes cancel and all remaining jumps have positive sign. This
+bounds the sum before taking separate coordinate maxima.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{pol} Companion note, \emph{Equal areas in polygons}.
+\bibitem{cells} Companion note, \emph{A perimeter cost for disconnected pieces}.
+\bibitem{gain} Companion note, \emph{Sharper wall estimates with disconnected pieces}.
+\bibitem{sq} Companion note, \emph{Eight equal areas in a square}.
+\bibitem{pent} Companion note, \emph{Six equal areas in a regular pentagon}.
+\bibitem{seven} Companion note, \emph{Seven equal areas in regular polygons. Reduction to a wheel}.
+\end{thebibliography}
+\endgroup
+\end{document}
+

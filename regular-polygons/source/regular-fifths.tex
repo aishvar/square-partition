@@ -1,0 +1,660 @@
+\documentclass[11pt,letterpaper]{article}
+\newcommand{\runningtitle}{FIVE EQUAL AREAS IN REGULAR POLYGONS}
+\input{proofstyle}
+\hypersetup{pdftitle={Five equal areas in regular polygons and the disk},
+ pdfsubject={At most three candidate trees for any number of sides above eight}}
+\newcommand{\LL}{L_*}
+\newcommand{\Om}{\Omega}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\Ph}{\Phi}
+\newcommand{\Ps}{\Psi}
+\newcommand{\ta}{\tau}
+\newcommand{\xx}{\xi}
+\newcommand{\TT}{\Theta}
+\newcommand{\pp}{\lambda}
+\newcommand{\dth}{\delta\theta}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\br}[1]{\left(#1\right)}
+\begin{document}
+\opening{RESEARCH DRAFT}{Five equal areas in regular polygons\\and the disk}
+\lead{Theorem.} Take a regular \(m\)-gon of side \(s>0\), \(m\ge9\).
+For five measurable regions of equal area partitioning the polygon, the
+minimum sum of their full De Giorgi perimeters is
+\[
+ \boxed{\displaystyle P_{m,5}(s)=ms+\frac{s}{\tan(\pi/m)}\LL .}
+\]
+The number \(\LL\) is the smallest of at most three values specified
+in Sections 1--2. It counts the internal interfaces once at inradius
+one. Each value comes from a tree of five wall arms and two links.
+We allow disconnected competitors.
+
+\fig{.98}{fifths-many.pdf}
+\smallnote{Minimizing trees. In the first polygon the two outer junctions
+are mirror images. In the other two polygons the selected pairs of
+side steps differ.}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}rcrr@{}}
+\toprule
+Sides&Steps&\(\LL\)&\(P_{m,5}(1)\)\\ \midrule
+9&\(2,2\,;\,2,2\)&4.859327760806&22.350893296543\\
+10&\(2,2\,;\,2,2\)&4.850856127294&24.929400044177\\
+11&\(2,3\,;\,2,3\)&4.857984248463&27.544774961714\\
+13&\(2,3\,;\,3,3\)&4.848353075780&32.670541671122\\
+32&\(6,7\,;\,6,8\)&4.838716329276&81.128311348446\\
+100&\(19,23\,;\,20,23\)&4.834133645516&253.824626789810\\
+\bottomrule
+\end{tabular}
+\end{center}
+Together with \cite{leaf,sq} this gives the five-region value for every
+regular polygon. At inradius one the internal lengths converge to
+\(4.83384664352739\ldots\). We also obtain the unit disk value in Section 12.
+
+\lead{Proof outline.} The companion estimates \cite{red,stab} control
+disconnected pieces, force the tree and localize its geometry.
+For \(m\ge800\) we compare the tree with a single limiting configuration,
+uniformly in the rounding of its wall angles. For \(9\le m<800\) a
+finite calculation verifies the same rule.
+
+\smallnote{AI-assisted research draft. The proof relies on the supplied
+interval calculations. It has not undergone human peer review or formal
+verification.}
+
+\heading{1}{Which sides to use}
+Set \(x=\pi/m,\ b=\tan x/x\). Work at inradius one. With side zero
+at the bottom, the counterclockwise normals are
+\(n_{2ix}\) where \(n_t=(\sin t,-\cos t)\). Use the angles and
+junction coordinates of \cite{stab}. In particular
+\[
+ X=(u,v),\quad X'=(-U,V),\quad Z=(w,h),\qquad
+ \xx=(u,v,U,V,w,h),\qquad \theta=(l,e,l',e').
+\]
+Starting with the wall arm from \(Z\), the five wall contacts are on
+sides \(0,i,i+j,m-i'-j',m-i'\) in order. Thus
+\[
+ k=(i,j,i',j'),\qquad\theta=2xk.
+\]
+Reflection interchanges the two step pairs.
+
+\lead{The angular rule.} Use the reference of \cite[Section 3]{stab}.
+It is independent of \(m\). Put
+\[
+ \theta_0=(l_0,e_0,l_0,e_0),\qquad
+ l_0=1.21656275042757\ldots,\quad e_0=1.45291594636602\ldots.
+\]
+Let \(i_0,j_0\) be nearest integers to \(l_0/(2x), e_0/(2x)\).
+For each of the two pairs take any of the nine choices
+\[
+   (i_0+a,j_0+c),\qquad a,c\in\{-1,0,1\}.
+\]
+Impose lexicographic order \((i,j)\le(i',j')\). For the resulting 45
+possibilities set \(d=2k-\theta_0/x\) and keep precisely those with
+\[
+ \boxed{d^{\mathsf T}\mathcal U d\le 1.25,\qquad
+ \mathcal U=\frac1{100000}
+ \begin{pmatrix}
+ 71165&34674&44327&21595\\
+ 34674&52225&21595&10519\\
+ 44327&21595&71165&34674\\
+ 21595&10519&34674&52225
+ \end{pmatrix}.} \tag{1}
+\]
+The list is nonempty and has at most three entries. In fact either
+nearest integer may be used in a tie. Section 5 explains why this
+fixed matrix works even as \(m\) tends to infinity.
+
+\lead{What the steps count.} Beginning at the bottom contact, pass
+through \(i,j,m-i-j-i'-j',j',i'\) corners along the five wall arcs.
+For instance at \(m=13\) the choice \((2,3,3,3)\) gives successive
+counts \(2,3,2,3,3\). The contacts themselves can be displaced from
+the side midpoints. Section 2 gives their positions.
+
+\heading{2}{The value for each choice}
+Use the half action \(\GG_b(y,p,q)\) in \cite[Section 3]{stab}, where
+\(y=(u,v,w,h,l,e)\). The reflected list is \(y'=(U,V,-w,h,l',e')\).
+The prices for the regions in order along the wall are \(q,p,0,P,Q\).
+Write
+\[
+ \Ph=\GG_b(y,p,q)+\GG_b(y',P,Q)+F_{q-Q}(1+h),\qquad
+ F_t(D)=\int_0^D\sqrt{1-t^2s^2}\,ds.
+\]
+Use two extra direction variables to avoid differentiating a norm
+at a short link. Set
+\[
+ \nu_0=\frac{(u_0,v_0-h_0)}{|(u_0,v_0-h_0)|},\qquad
+ \nu(t)=\cos t\,\nu_0+\sin t\,\nu_0^\perp,\qquad
+ \pp=(p,q,P,Q,t,t').
+\]
+In the first half replace the half-chord \(|X-Z|/2\) by
+\(\nu(t)\cdot(X-Z)/2\). In the second replace the reflected half-chord
+by \(\nu(t')\cdot(U+w,V-h)/2\). Denote the resulting function by
+\(\Ps_b(\xx,\theta,\pp)\).
+
+\lead{Exact evaluation.} Keep \(\theta\) fixed. Take the limit of Newton
+iteration on the twelve equations
+\[
+                 \nabla_{\xx,\pp}\Ps_b=0 \tag{2}
+\]
+starting at the reference
+\[
+ \xx_0=(u_0,v_0,u_0,v_0,0,h_0),\qquad
+ \pp_0=(p_0,q_0,p_0,q_0,0,0).
+\]
+Use the value of \(\Ps_b\) there. The proof below includes convergence.
+At a stationary point with positive projections and pressure arguments
+strictly below one in magnitude, differentiating in \(t,t'\) forces
+each direction to be its unit chord direction. Hence \(\Ps_b=\Ph\)
+and the ten remaining derivatives agree with those of \(\Ph\).
+For numerical evaluation the accompanying calculator eliminates these
+two directions first.
+
+\lead{Drawing the arcs.} Follow \cite[Section 8]{leaf}. At a wall
+with normal \(n\), signed curvature \(f\), endpoint \(Y\) at a junction,
+and \(D=1-Y\cdot n\), start inward normally at \(n+z n^\perp\), where
+\[
+             z=Y\cdot n^\perp+
+             \frac{fD^2}{1+\sqrt{1-f^2D^2}} . \tag{3}
+\]
+Use \(q-p,p\) on the right, \(Q-P,P\) in reflected coordinates on the
+left, and \(Q-q\) at the bottom. Take the minor arcs of curvature \(q,Q\)
+from each outer junction to the middle one in its own frame. At zero
+curvature use a line. When the arcs fit, the price equations give the
+areas, and the value in (2) equals the sum of the seven lengths.
+
+\heading{3}{The comparison to be proved}
+For lower bounds it suffices to use the exact polygonal approximants
+of \cite[Section 5]{poly}, with one label near each corner. The upper
+constructions will have internal length strictly below
+\[
+         T=\begin{cases}4.860&9\le m\le15,\\4.846&m\ge16.\end{cases}
+\]
+Consider competitors with \(L\le T\). Use \cite{red} followed by
+\cite{stab}. After the mergers we have a five-leaf tree with
+\(|X|,|X'|<.40,\ |Z|<.30\). For
+\(Y=(\Delta\xx,\Delta\theta)=(\xx-\xx_0,\theta-\theta_0)\), put
+\[
+\begin{aligned}
+ D_a(f,g)&=.07f^2+.07fg+.11g^2,\\
+ D(Y)&=.1(|\Delta\xx|^2+w^2+(h-h_0)^2)\\
+ &\qquad+D_a(l-l_0,e-e_0)+D_a(l'-l_0,e'-e_0).
+\end{aligned}
+\]
+The two lower bounds we use are
+\[
+ \boxed{\displaystyle
+ L\ge 2g_0-.13(b-1)+D(Y),\qquad L\ge\Ph\ge\Ps_b .} \tag{4}
+\]
+The first is (1) of \cite{stab}. The second is (2) there, followed
+by projecting the two chords. It holds for any admissible prices,
+with \(F_t(D)=D\) on a negative projected argument.
+All original wall arms and links of the reduced tree have lengths less
+than \(1.45\). Thus the path tests require magnitudes at most 1.4 for
+\(p,p-q,q,P,P-Q,Q,q-Q\), with each absolute value times its wall
+distance or link half-chord at most .83. The price error from unequal
+areas after merging has already been paid in (4).
+
+\lead{A limiting critical point.} At \(b=1\) the reference is stationary
+in all sixteen variables, including \(\theta\). Each half has the
+stationarity of \cite[Section 3]{stab}. The two \(w\) derivatives
+cancel by reflection, the bottom pressure difference vanishes and the
+link directions agree with the chords. The value is \(2g_0\).
+
+The dependence on the area parameter is especially simple. With
+\(\eta=b-1\), we have
+\[
+ \Ps_b=\Ps_1+\eta B,\qquad
+ B=p(\pi/5-e/2)+q(\pi/5-l/2)
+   +P(\pi/5-e'/2)+Q(\pi/5-l'/2).
+\]
+Write \(B_0\) for its value at the reference. Sections 4--9 give the
+uniform argument when \(m\ge800\). In this range \(x<.004\) and
+\(0\le\eta\le.34x^2\) by integrating \(\tan^2 t\) from 0 to \(x\).
+
+\heading{4}{A norm for the local comparison}
+All matrices in this section are at the limiting critical point.
+Write the Hessian of \(\Ps_1\) in the variables \((\xx,\theta,\pp)\) as
+\[
+ H=\begin{pmatrix}H_{YY}&H_{Y\pp}\\H_{\pp Y}&-M\end{pmatrix},\qquad
+ K=M^{-1}H_{\pp Y},\qquad J=H_{YY}+H_{Y\pp}K.
+\]
+Use the blocks of \(J\) according to \(Y=(\Delta\xx,\Delta\theta)\) and set
+\[
+ W=-J_{\xx\xx}^{-1}J_{\xx\theta},\qquad
+ S=J_{\theta\theta}+J_{\theta\xx}W.
+\]
+Here \(M,J_{\xx\xx},S\) are positive definite. Define residuals
+\[
+    a=\Delta\xx-W\Delta\theta,\qquad
+    \mu=\Delta\pp-KY,
+    \qquad \Delta\pp=\pp-\pp_0.
+\]
+For a positive definite matrix \(G\) use \(|v|_G^2=v^{\mathsf T}Gv\).
+Writing \(z=(Y,\Delta\pp)\), completion of squares gives
+\[
+\begin{aligned}
+ z^{\mathsf T}Hz&=|\Delta\theta|_S^2+|a|_{J_{\xx\xx}}^2-|\mu|_M^2,\\
+ \|z\|^2=z^{\mathsf T}Az&:=|\Delta\theta|_S^2+|a|_{J_{\xx\xx}}^2+|\mu|_M^2
+                        =|Y|_J^2+|\mu|_M^2 .
+\end{aligned} \tag{5}
+\]
+Thus the norm on increments makes the Hessian a sign change, identifying
+a linear form with its representing vector for this inner product.
+Our derivative bounds use this norm in every argument.
+
+\lead{Matrix estimates.} The following finite-dimensional inequalities
+are verified in \src{five\_many.py}. Matrix comparisons are comparisons
+of quadratic forms.
+\[
+ \begin{gathered}
+   |Y|_J^2<90 D(Y)\quad(Y\ne0),\qquad
+   A_{\theta\theta}<3.1S,\\
+   S>.18I,\qquad 0<\mathcal U-S<.001I,\qquad
+   -.084<B_0<-.083,\\
+   \|DB(0)\|<.45,\qquad \|D^2 B\|<3.1,\qquad
+   \|D^3\Ps_1(0)\|<10.
+ \end{gathered} \tag{6}
+\]
+The zero argument denotes zero displacement from the reference.
+For the cubic test let \(T_i\) be the matrix slice of the third derivative
+in coordinate \(i\) and put
+\[
+       C_{ij}=\operatorname{tr}(T_i A^{-1}T_j A^{-1}).
+\]
+The checker proves \(C<100 A\). Indeed \(z^{\mathsf T}Cz\) is the squared
+Frobenius norm of \(D^3\Ps_1(0)[z,\cdot,\cdot]\) in orthonormal coordinates
+for \(A\), bounding the squared operator norm.
+
+\heading{5}{Rounding the two independent angles}
+This part of the calculation works for all \(m\ge9\). Write
+\[
+              u=2i_0-l_0/x,\qquad v=2j_0-e_0/x .
+\]
+For every \((u,v)\) in the full square \([-1,1]^2\), one of the 45 choices
+in Section 1 satisfies \(d^{\mathsf T}\mathcal U d\le1.10\).
+Indeed the functions on this square are the convex quadratics
+\[
+ f_{a,c,a',c'}(u,v)=d^{\mathsf T}\mathcal U d,\qquad
+ d=(u+2a,v+2c,u+2a',v+2c') .
+\]
+Check whether one choice works at all four corners. If none does,
+bisect both intervals and repeat. The integer calculation terminates
+after 220 accepted squares.
+
+\lead{At most three.} On the uniform \(32\) by \(32\) mesh, take the
+affine tangent to each quadratic at each square center. Its least value
+on the square is the central value minus \(1/32\) times the sum of the
+absolute partial derivatives. On each square at most three of these
+lower bounds are at most \(1.25\). The verifier uses only the integer
+matrix in (1) and the mesh coordinates.
+
+\lead{Completeness of the step list.} By (6), any integer tuple with
+\(d^{\mathsf T}\mathcal U d\le1.25\) has \(|d|^2\le1.25/.18\).
+In particular \(|d_i|<2.64\), so the nearest integer and its two
+neighbors exhaust the choices on that coordinate, ties included.
+Any tuple of interest can be reflected to the indicated lexicographic
+order. For \(m\ge800\), the closeness of the angles to \(\theta_0\)
+makes all steps positive, including the fifth step \(m-i-j-i'-j'\).
+The finite check verifies this directly below 800.
+
+\lead{Size of the perturbation.} At fixed \(\theta\), changing the
+residuals \((a,\mu)\) is an invertible affine reparametrization of
+\((\xx,\pp)\). Write
+\[
+ r=|\Delta\theta|_S,\qquad
+ \|v\|_\perp^2=|a|_{J_{\xx\xx}}^2+|\mu|_M^2,\qquad v=(a,\mu).
+\]
+Then \(R=\|z\|=(r^2+\|v\|_\perp^2)^{1/2}\). Every retained choice in
+(1) satisfies \(r\le\sqrt{1.25}\,x<1.12x\). Some choice satisfies
+\(r\le\sqrt{1.10}\,x\). These two bounds will be used separately.
+
+\heading{6}{Uniform bounds on the fourth derivatives}
+On \(R\le.03\) we have
+\[
+       \|D^4\Ps_1\|\le4000,\qquad \|D^2 z_{\rm wall}\|\le20,
+       \tag{7}
+\]
+where \(z_{\rm wall}\) is any offset (3). We give details to specify
+the required accuracy. For increments of norm one, upper bounds on
+the induced variations are as follows. The same bounds apply after
+reflection.
+\begin{center}
+\begin{tabular}{@{}lr@{\hspace{20pt}}lr@{}}
+\toprule
+Quantity&Bound&Quantity&Bound\\\midrule
+\(X\)&.54&\(Z\)&.56\\
+\(X-Z\)&.72&\(l,\ l+e\)&1.75\\
+\(p\)&2.75&\(q\)&3.50\\
+\(p-q\)&3.17&\(q-Q\)&2.86\\
+Link direction angle&3.01&&\\\bottomrule
+\end{tabular}
+\end{center}
+For a linear map \(F\) these are verified by bounding \(F A^{-1}F^{\mathsf T}\).
+In particular \(|X|<.24,\ |X-Z|/2<.14\) throughout the ball.
+For a rotating unit vector with angular bound \(c\), dotted into a point
+of norm at most \(m_0\) and variation at most \(s\), the mixed derivative
+of order \(j\ge1\) on unit increments has magnitude at most
+\(m_0 c^j+js c^{j-1}\), by the product rule.
+
+\lead{Positive series.} Bound mixed derivatives through order four
+divided by their factorials by the coefficients of a polynomial in \(t\).
+The product rule permits multiplication of these polynomials. Use the
+preceding dot-product estimate for all positive orders, with the actual
+distance bound in the constant term. On the wall use
+\((m_0,s,c)=(.24,.54,1.75)\), and on the link
+\((.14,.36,3.01)\) for the projected half-chord. For the bottom
+distance only the first derivative, at most .56, is nonzero.
+For pressure \(p\) use the bound on its value plus its variation times
+\(t\), and likewise for each other pressure.
+
+For a distance \(D\) and pressure \(f\) substitute these majorants into
+\[
+ D\left(1+\sum_{j\ge1}
+       \frac{\binom{2j}{j}(Df)^{2j}}{4^j(2j-1)(2j+1)}\right).
+\]
+This bounds the absolute derivatives of \(F_f(D)\), since every
+nonconstant term in the original series has a minus sign. At order zero we use the sharper bound \(\abs{F_f(D)/D}\le1\)
+for the original normalized primitive.
+For the displacement added in (3) replace the parenthesis by the series
+with zero constant, powers \(2j-1\), and the factor \(2j+1\) removed
+from the denominator.
+
+\heading{7}{The uniform Newton calculation}
+For the two walls include the term \(-fD_n/2\) with the corresponding
+normal. All other terms outside the primitives have degree at most three.
+The bounds from Section 6 give the following table.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Term&Distance&\(\abs{f}\)&Order four&Copies\\\midrule
+Wall at \(l+e\)&.92&.55&1,025&2\\
+Wall at \(l\)&.83&.37&691&2\\
+Bottom&.91&.09&65&1\\
+Projected link, one primitive&.14&.30&86&4\\\bottomrule
+\end{tabular}
+\end{center}
+All distance arguments are positive. For example a projected link
+half-chord is at least its reference value minus
+\(.36R+.126(3.01R)^2/2\), by the change of chord and the cosine bound.
+Summing the fourth derivatives gives (7). For the offsets the second
+derivative bounds are \(16.173,11.290,3.356\), respectively, for the first
+three rows. The prices satisfy (4).
+
+\lead{Taylor estimates.} Put \(E_0=2g_0+\eta B_0\).
+For \(\Ps_b-E_0-z^{\mathsf T}Hz/2\), bounds on the value, derivative
+norm and second derivative norm follow from (6)--(7).
+\[
+\begin{aligned}
+ E(R)&=10R^3/6+4000R^4/24+\eta(.45R+1.55R^2),\\
+ G(R)&=5R^2+4000R^3/6+\eta(.45+3.1R),\\
+ H_1(R)&=10R+2000R^2+3.1\eta .
+\end{aligned} \tag{8}
+\]
+
+\lead{Existence near the linear prediction.} Take \(r\le1.12x\).
+For \(\|v\|_\perp\le.05x\) we have \(R<1.13x\).
+In orthonormal coordinates for the residuals let \(D_0\) be the sign
+change from (5), identity on \(a\) and negative identity on \(\mu\).
+For the map \(v\mapsto v-D_0\nabla_v\Ps_b\) the image has norm bounded
+by \(G(1.13x)<.042x\), and the derivative has norm less than .087.
+Thus there is a unique stationary point in this residual ball.
+
+\lead{Newton from the stated start.} By \(A_{\theta\theta}<3.1S\)
+the initial \(R\) is at most \(\sqrt{3.1}\,r\), and initial distance from
+the root is at most \(\sqrt{2.1}\,r+.05x<1.68x\).
+On \(R\le2.1x\) put \(\rho=H_1(2.1x)<.226\). Each Newton step reduces
+distance to the root by a factor at most \(2\rho/(1-\rho)<.585\).
+Indeed integrate the Hessian along the segment to the root, and bound
+the difference from the Hessian at the iterate by \(2\rho\).
+The inverse Hessian has norm at most \(1/(1-\rho)\). After one step the
+distance is below \(.99x\), keeping \(R<2.1x\) at subsequent steps by
+(5). Newton steps are unchanged under this affine reparametrization.
+
+\heading{8}{Why the stationary networks fit}
+For the reference at \(b=1\) all wall offsets in (3) vanish.
+For the bottom this is immediate. For a wall of angle \(\theta_i\),
+vary only that wall angle, keeping the other fixed. In that half use
+\(l,l+e\) as independent variables. Include the linear angular area
+term so the varying expression is
+\[
+       F_f(1-X\cdot n)-\tfrac f2(D_n+b\theta_i).
+\]
+Its derivative equals \(-z_{\rm wall}+f(z_{\rm wall}^2+1-b)/2\),
+by (3). At the reference it vanishes by stationarity. Since
+\(\abs{fz_{\rm wall}}<2\), the offset must be zero.
+
+\lead{First variations of the offsets.} In the orthogonal splitting
+(5), the norm of the derivative of each offset at the reference is
+below .74 on the angular space \(a=\mu=0\) and below .9 on the residual
+space \(\Delta\theta=0\). These are again finite matrix tests.
+Explicitly let \(T\) be the embedding
+\[
+ \Delta\theta\longmapsto
+  (Y,KY),\qquad Y=(W\Delta\theta,\Delta\theta).
+\]
+For each derivative row \(f\) the squared norms to test are
+\(fTS^{-1}T^{\mathsf T}f^{\mathsf T}\) and
+\(f(A^{-1}-TS^{-1}T^{\mathsf T})f^{\mathsf T}\).
+Using Section 7 and (7), we obtain at the constructed point
+\[
+ |z_{\rm wall}|\le .74(1.12x)+.9(.05x)+10(1.13x)^2
+                        < x<\tan x.
+\]
+Thus each start lies on its indicated open side. Their order follows
+from the positive steps.
+
+\lead{No crossing.} The triangle formed by a chord and the intersection
+of the two end tangents contains the minor circular arc. At zero curvature
+take the chord midpoint for the third vertex. Use the bounds above with
+\(R\le.00452\), and the position, angle and pressure ranges in Section 6.
+The drawing test of \src{five\_many.py} checks the remaining two vertices
+of every wall triangle strictly inside the incircle. It checks the same
+for all vertices of the link triangles. As in \cite[Section 8]{leaf}
+it separates all pairs of triangles, allowing only the prescribed
+common endpoints. This verifies the construction of Section 2.
+
+\lead{An upper bound.} Take the choice with \(r^2\le1.10x^2\).
+By (5), (8) and the bound on the residuals its length is at most
+\[
+ E_0+.55x^2+.05^2 x^2/2+E(1.13x)< E_0+.57x^2<4.846 .
+\]
+Here \(E(1.13x)<.015x^2\), since \(x\le.004\).
+
+\heading{9}{Sharpness for all large polygons}
+It is enough to bound a competitor of length
+\(L\le E_0+.57x^2\). Its reduced geometry satisfies (4).
+Since \(B_0<-.083\) and \(\eta\le.34x^2\), we have
+\[
+                    D(Y)<.60x^2 .
+\]
+In (5) first take \(\mu=0\), so \(\Delta\pp=KY\). The matrix
+inequality in (6) gives \(R^2<54x^2\), hence \(R<.03\). In particular
+the prices and directions may be used in (4). Taylor comparison gives
+\[
+     E_0+.57x^2\ \ge\ L\ \ge\ E_0+\tfrac12 R^2-E(R).
+\]
+First use \(R\le.03\) on the right of (8) to bound
+\[
+  \tfrac12R^2-E(R)\ge .30R^2-.0051x^2 .
+\]
+It follows that \(R<1.4x\). Now \(R<.006\), giving
+\[
+  \tfrac12R^2-E(R)\ge .484R^2-.001x^2,\qquad R<1.09x .
+\]
+This second estimate forces the discrete angular choice. In fact
+\[
+ \frac{\Delta\theta^{\mathsf T}\mathcal U\Delta\theta}{x^2}
+ \le(1+.001/.18)\frac{r^2}{x^2}
+ <1.20 .
+\]
+By Section 5, the tuple of this competitor is on the list up to reflection.
+
+\lead{Sharp comparison at its own tuple.} Use the stationary solution
+of Section 7 with the same \(\theta\). Denote its residuals by
+\(a_*,\mu_*\). Keep the actual positions but replace the multiplier
+residual zero by \(\mu_*\), that is, take
+\(\Delta\pp=KY+\mu_*\). This gives \(R<1.13x\) and hence admissible
+prices. Join the resulting point to the stationary one by the straight
+segment in \(a\), keeping \(\theta,\mu_*\) fixed. The whole segment
+lies in the same ball. Its Hessian in \(a\) is positive definite by
+(5) and \(H_1(1.13x)<.087\). Stationarity therefore gives
+\[
+                 L\ge\Ps_b(a,\theta,\mu_*)\ge\Ps_b(a_*,\theta,\mu_*).
+\]
+The last value is one of the stated lengths. The least such length
+is attained by Section 8. Passing to polygonal approximants proves the
+theorem for \(m\ge800\). \closer
+
+\lead{Threshold convention.} Entries whose scores are between \(1.20\)
+and \(1.25\) can be included or dropped for these \(m\). In particular
+an approximation to the angular constants need never decide an equality
+at the threshold.
+
+\heading{10}{The finite range of side counts}
+Here \(9\le m\le799\). Run \src{five\_finite.py}, which also compiles
+and calls \src{five\_finite.cpp}. This calculation has three parts.
+
+\lead{Root enclosures.} Use the angular rule and check all decisions
+by intervals. There are 323 sizes with one candidate, 383 with two,
+and 85 with three. For each of the 1,344 candidates, enclose four
+actual Newton steps at fixed angles, using interval Gaussian elimination
+with nonzero pivots. Then take two further steps on interval midpoints
+to propose a center \(c\). With \(F=\nabla_{\xx,\pp}\Ps_b\) verify
+\[
+ \begin{gathered}
+ \|z_4-c\|_\infty<10^{-7},\qquad \|C F(c)\|_\infty<10^{-20},\\
+ \|I-C\,DF\|_\infty<.1
+ \quad\text{on}\quad\|z-c\|_\infty\le10^{-5},
+ \end{gathered}
+\]
+where \(z_4\) is the fourth iterate and \(C\) a fixed rational approximate
+inverse. The last norm is maximum absolute row sum. The map \(z-CF(z)\)
+is a contraction on the box of radius \(10^{-18}\) about \(c\) and
+maps it into itself. It gives a root there since \(C\) is invertible.
+Newton iteration from \(z_4\) converges to that root, by the estimate in
+Section 7 with \(\rho=.1\) applied to the preconditioned equations.
+
+Both link projections are strictly positive. Thus the first ten coordinates
+give the original stationary point of \(\Ph\). On the enclosing intervals
+check the side offsets, wall order, tangent triangles and pairwise separation
+as in Section 8. The least length for each \(m\) is strictly separated from
+the other computed candidates and is strictly below the cutoff \(T\)
+of Section 3. Call it \(L_m\).
+
+\lead{All possible competing tuples.} For \(L\le L_m\), (4) gives
+\[
+        D(Y)\le b_m:=L_m-2g_0+.13(b-1)<.60 x^2 .
+\]
+Since \(D_a(f,g)\ge.04(f^2+g^2)\), each step differs from its nearest
+reference integer by at most two. Enumerate these choices, requiring
+nonnegative steps with sum at most \(m\), and take the two pairs in
+lexicographic order. Subtract the two angular contributions to \(D\)
+from \(b_m\). Keep each tuple with possibly nonnegative remainder \(B_m\).
+This gives 3,148 tuples, including all 791 winning tuples.
+
+\heading{11}{Finite comparison of junction positions}
+Use the original action \(\Ph\) with the four prices and six positions.
+For a winning tuple write \(\xx_*,p_*\) for the stationary coordinates
+and price vector. In the position box \(|\xx-\xx_*|_\infty\le.001\),
+use the price vector \(p_*+C(\xx-\xx_*)\), rounding the entries of
+\(-\Ph_{pp}^{-1}\Ph_{p\xx}\) at the root to thousandths to choose \(C\).
+Here \(p\) denotes the whole price vector. As in \cite[Section 8]{leaf},
+check the price conditions and the positive definiteness of the Hessian
+after substitution by interval elimination. The smallest pivot across
+these 791 tests exceeds 2.42. Since the first derivative at the center
+is zero, (4) gives \(L\ge L_m\) on this local box.
+
+\lead{All other boxes.} Start with
+\[
+ |\Delta\xx_i|\le \sqrt{10B_m}\quad(1\le i\le4),\qquad
+ |\Delta\xx_i|\le \sqrt{5B_m}\quad(i=5,6),
+\]
+intersecting with the coordinate bounds in Section 3. Reject boxes
+violating a radius bound throughout or with the position part of \(D\)
+above \(B_m\) throughout. Check local inclusion for winning tuples.
+Otherwise try four constant prices as in \cite[Section 9]{leaf}.
+Project each half-chord on a vector of norm at most one, use the same
+linear extension for negative projections, and subtract the pure
+quadratic interpolation allowances for the two pairs of outer coordinates.
+Check the pressure tests over the box, bounding link half-chords even
+on the enlarged rectangles by .495. The corrected lower bound on all
+64 corners must exceed \(L_m\). Minimize separately in each outer pair
+for fixed middle coordinates. When no test passes, bisect one longest
+coordinate interval.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Test&Outside&Vertex comparison&Local inclusion\\\midrule
+Boxes&85,311&25,320,559&361,981\\\bottomrule
+\end{tabular}
+\end{center}
+This is one replay. Floating point proposes prices, directions and outer
+widths, so counts may depend on the platform. Integer interval tests
+certify the full cover. Thus every tuple except the winning one costs
+more, and on the latter every position costs at least \(L_m\). Together
+with the attaining construction and polygonal approximation, this proves
+the theorem in the finite range. \closer
+
+\lead{Arithmetic.} The Python tests use the \(10^{-44}\) grid of
+\cite[Section 10]{leaf}. The C++ comparison reads enclosing intervals
+for geometry, roots and targets in units of \(2^{-50}\) generated by
+the Python check. It uses the same directed arithmetic and primitive
+series bound as \cite[Section 6]{stab}.
+
+\heading{12}{Reproduction and limiting value}
+For Sections 4--8 use \src{five\_many.py}. It builds the ordinary
+multivariate Taylor polynomial of total degree three at the reference.
+Each derivative is the corresponding coefficient times the product
+of the factorials of its exponents. For the functions of \(Df\) in
+Section 6 use the actual signed series through \(j=88\) with the tail
+bounded for derivative coefficients of order at most three by
+\[
+               2(177)^3(.43)^{174}<10^{-40}.
+\]
+Indeed the first possible omitted degree is 177 and the successive
+majorants have ratio less than \(1/2\). Enclose inverses by interval
+elimination, checking positive pivots. Positive definiteness and all
+matrix norm comparisons use symmetric elimination.
+
+For the positive majorants in Section 6, truncate after \(j=100\).
+At the auxiliary argument \(t=.01\), each input product is below .60.
+By positivity the neglected coefficient of any degree through four is
+at most \(10^8(.60)^{201}/.4<10^{-34}\). This gives the derivative
+bounds used in Section 7. All trigonometric, series and polynomial
+calculations here use intervals.
+
+\lead{A limit.} For every \(m\ge800\) the upper construction and (4)
+give, at inradius one,
+\[
+  2g_0-.13(b-1)\ \le\ \LL\ \le\
+  2g_0+B_0(b-1)+.57x^2.
+\]
+In particular the difference from \(2g_0\) is \(O(m^{-2})\).
+
+\lead{Disk corollary.} In the unit disk the least full perimeter sum is
+\[
+       \boxed{\displaystyle 2\pi+4g_0=15.950878594234\ldots .}
+\]
+Use the sector map of \cite[Section 17]{four} from the disk to each
+regular polygon at inradius one. It has constant Jacobian \(b\), is
+bi-Lipschitz and its forward Lipschitz constant tends to one. It sends
+an equal-area competitor to an equal-area competitor and increases
+internal length by at most that Lipschitz factor. Hence the disk requires
+at least \(2g_0\) internal length. Conversely at the limiting reference
+the wall offsets vanish. The same triangles of Section 8 lie in the
+disk, and the wall cross integral between contacts is their angle gap.
+Thus the area equations are precisely those at \(b=1\). The limiting
+tree attains equality. \closer
+
+\begingroup\small
+\renewcommand{\refname}{\large\color{deep}References}
+\begin{thebibliography}{6}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{leaf} Companion note, \emph{Five equal areas in regular polygons with up to eight sides}.
+\bibitem{sq} Companion note, \emph{Three and five equal areas in a square}.
+\bibitem{red} Companion note, \emph{Five regions in regular polygons with at least nine sides}.
+\bibitem{stab} Companion note, \emph{Localizing five-leaf trees in regular polygons}.
+\bibitem{poly} Companion note, \emph{Equal areas in polygons}.
+\bibitem{four} Companion note, \emph{Four equal areas in regular polygons and the disk}.
+\end{thebibliography}\endgroup
+\end{document}

@@ -1,0 +1,346 @@
+\documentclass[11pt,letterpaper]{article}
+\newcommand{\runningtitle}{LOCALIZING FIVE-LEAF TREES}
+\input{proofstyle}
+\hypersetup{pdftitle={Localizing five-leaf trees in regular polygons},
+ pdfsubject={Junction and angular estimates for the five-region problem}}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\Ph}{\Phi}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\is}{\mathrm i}
+\newcommand{\ta}{\tau}
+\newcommand{\del}{\Delta}
+\begin{document}
+\opening{RESEARCH DRAFT}{Localizing five-leaf trees\\in regular polygons}
+Consider a regular \(m\)-gon of inradius one, \(m\ge9\). Write
+\[
+ x=\pi/m,\quad b=\tan x/x,\quad a=\pi b/5.
+\]
+Use the reduction in \cite{red} for a polygonal partition of five labels
+of area \(a\), each corner monochromatic in a neighborhood. Its total
+internal length \(L\), counting each interface once, is assumed to satisfy
+\[
+ L\le T,\qquad T=4.860\ (9\le m\le15),\quad T=4.846\ (m\ge16).
+\]
+The reduced tree has two outer junctions \(X=(u,v), X'=(-U,V)\)
+and a middle one \(Z=(w,h)\). Rotate so the leaf from \(Z\) ends on
+the bottom side. The next two wall normals are obtained from the downward
+normal by rotations \(l,l+e\) counterclockwise. On the left reflect first
+and write \(l',e'\) instead. These four angles are nonnegative integer
+multiples of \(2x\) with sum at most \(2\pi\).
+
+\lead{Theorem.} The junctions satisfy
+\[
+             |X|,|X'|<.40,\qquad |Z|<.30.
+\]
+Let the two position and angle lists be
+\[
+ y=(u,v,w,h,l,e),\qquad y'=(U,V,-w,h,l',e').
+\]
+Section 3 specifies constants \(g_0=2.416923321763698\ldots\) and
+\(y_0=(u_0,v_0,0,h_0,l_0,e_0)\). Define the positive quadratic form
+\[
+ D(y)=.10(u^2+v^2+w^2+h^2)+.07l^2+.07le+.11e^2.
+\]
+Then
+\[
+ \boxed{\displaystyle L\ \ge\
+  2g_0-.13(b-1)+D(y-y_0)+D(y'-y_0).} \tag{1}
+\]
+In particular the minimum internal length for five equal areas is at
+least \(2g_0-.13(b-1)\), by polygonal approximation. Angular terms alone
+may be retained to exclude choices of sides. The joint bound controls
+the continuous variables on the remaining choices.
+
+\smallnote{AI-assisted research draft. The proof uses a finite interval
+calculation in six real variables. No human peer review or formal
+verification is claimed.}
+
+\heading{1}{A radial test for one junction}
+Use the coordinates \(W\), scale \(S=\sqrt b\le1.022\), and reference
+trees of \cite[Sections 6--12]{red}. The discarded area in units of \(a\)
+is \(M<.012\). The reduction saves \(J\ge .421\sqrt M\). In the transformed
+tree the wall phases satisfy
+\[
+ \beta_0=-\pi/2,\qquad
+ \left|\beta_i-(-\pi/2+2\pi i/5)\right|\le 2\pi M/5,\quad 1\le i\le4 .
+\]
+Indeed we can choose the common rotation this way, and each partial sum
+of the area errors is bounded by the total positive error.
+
+\lead{One unbalanced junction.} Choose either the middle junction or the
+first outer junction. Suppose its radius in the \(W\)-plane is at least
+\(R\), with \(R=.293\) in the first case and \(.391\) in the second.
+Choose a reference tree of the same type, with the corresponding junction
+at radius \(\rho<R\) on the same ray. Balance the three outgoing unit
+vectors at the two other reference junctions as in \cite{red}.
+At the chosen junction let the sum of the components pointing radially
+outwards be \(v_*<0\). The contributions at this junction in the proof
+of (6) of \cite{red} no longer cancel. Their sum is at least
+\[
+                      -v_*(R-\rho).
+\]
+This follows because the logarithm of the actual junction at the reference
+point is radial with magnitude the difference of radii. The lift of a radial
+tangent is radial, so \(v_*\) is computed in the ordinary plane.
+
+\lead{Rotating a reference.} Cover the possible polar angle by sectors
+centered at \(\theta\) with half-width \(t\). Set the initial reference
+junction to \(\rho e^{\is\theta}\) and compute the five ray data
+\((D_i,\alpha_i,k_i,r_i)\) of \cite[Sections 8--10]{red}, with \(r_i\)
+the radius of the starting junction. Rotate the entire reference to align
+the two radii. This adds a common \(s\in[-t,t]\) to the \(\alpha_i\).
+Put \(z_i=\beta_i-\alpha_i-s\) using fixed lifts. For link lengths
+\(d,d'\) set
+\[
+ V=d+d'-v_*(R-\rho)+\sum_{i=0}^4
+  \left(D_i+k_i z_i-\frac{1.063z_i^2}{(1-r_i)^3}
+        -.0032\left(\frac{r_i}{1-r_i^2}\right)^2\right).
+\]
+By the same comparison,
+\[
+            L\ge \min(V,5+1.022(V-5))+.421\sqrt M .
+\]
+It suffices to check \(s=\pm t\), independent interval endpoints for
+the four variable \(\beta_i\), and \(M=0,.012\). Indeed the bound is
+concave in the shifts and remains concave in \(M\) after those endpoint
+substitutions.
+
+\heading{2}{The radial witnesses and path lengths}
+A record of \src{five-pins.json} gives a choice of junction, two integers
+\(j,n\) and six quantities \(\rho,t_0,t_1,t_2,d,d'\) in millionths.
+Use \(\theta=(2j+1-n)\pi/n,\ t=\pi/n\). Begin in the physical lift at
+\(\rho e^{\is\theta}\) with phase zero. The outgoing directions are
+\(t_0,t_1,t_2\). Follow a link exactly as in \cite[Section 12]{red},
+adding the phase increments along a chain. At both noninitial junctions
+use directions \(a\pm\pi/3\), where \(a\) is the direction of arrival of
+the incoming link in the physical lift.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item From the middle junction use \(t_0\) for leaf 0. Take links of
+lengths \(d,d'\) in directions \(t_1,t_2\). At their ends use the minus
+and plus signs in order, giving leaves \(1,2\) and \(3,4\).
+\item From the outer junction use \(t_1,t_2\) for leaves \(1,2\).
+Follow direction \(t_0\) for length \(d\) to the middle junction. There
+use the plus sign for leaf 0, the minus sign for the next link of length
+\(d'\). At its end take the minus and plus signs for leaves 3 and 4.
+\end{itemize}
+The checker \src{five\_pins.py} verifies that the sectors cover one
+turn for each choice and that the lower bounds are as follows.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Junction&\(R\)&Sectors&Lower bound on \(L\)\\\midrule
+Middle&.293&58&4.86988\\
+Outer&.391&47&4.86180\\\bottomrule
+\end{tabular}
+\end{center}
+Both contradict \(L\le T\). Reflect to handle the other outer junction.
+Multiplication by \(S\) gives the claimed bounds in physical coordinates.
+
+\lead{A path length budget.} Each of the five wall arms and two links has length
+less than \(1.45\). To see this, merge its two incident labels and sum
+the relative perimeters of the four remaining regions. By
+\cite[Sections 1--2]{red}, the merged pair contributes at least
+\(1.962-.266M\) and the other three together at least \(3(1.620)-.78M\).
+Thus for the length \(\ell\) of the erased path,
+\[
+ L\ge J+\ell+\tfrac12(6.822-1.046M)\ge \ell+3.411.
+\]
+Zero-length paths cause no problem. Consequently the signed curve
+inequalities of \cite[Section 7]{leaf} are valid at pressures of absolute
+value at most \(1.4\) whenever the wall distance or link half-chord times
+the absolute pressure is at most \(.83\).
+
+\heading{3}{A reference independent of the polygon}
+Use the action of \cite[Sections 1 and 7]{leaf} with angles in radians.
+For clarity, put \(n_t=(\sin t,-\cos t)\),
+\(n=n_l,\ N=n_{l+e},\ D_n=(2-X\cdot n)X\cdot n^\perp\).
+Write \(A=1-X\cdot N,\ B=1-X\cdot n,\ d=|X-Z|/2\). Define
+\[
+\begin{aligned}
+ F_t(z)&=\int_0^z\sqrt{1-t^2 s^2}\,ds,\\
+ G&=b(\pi/5-e/2)-(D_N-D_n)/2,\\
+ H&=b(\pi/5-l/2)-(D_n-(2+h)w+uh-vw)/2,\\
+ \GG_b(y,p,q)&=F_p(A)+F_{p-q}(B)+2F_q(d)+pG+qH.
+\end{aligned}
+\]
+Here \(p,q\) are the prices of the region between normals \(n,N\)
+and the preceding region between the bottom and \(n\), respectively.
+For the reflected half use \(P,Q\) in the same roles. Give the fifth
+region price zero. Call prices admissible if each of
+\(p,p-q,q,P,P-Q,Q,q-Q\) satisfies the path tests at the end of Section 2.
+
+\lead{Reference.} Put \(w=0\), \(b=1\). Define \(u_0,v_0,h_0,l_0,e_0,p_0,q_0\)
+as the unique stationary point of
+\[
+              \GG_1(y,p,q)+(1+h)/2
+\]
+in the closed box of maximum-norm radius \(10^{-5}\) about
+\[
+ (.220688,.011157,-.109268,1.216563,1.452916,.462366,.191544).
+\]
+Let \(g_0\) be its value and \(\alpha=-\partial_w\GG_1(y_0,p_0,q_0)\).
+For orientation, some numerical values are
+\[
+\begin{aligned}
+ l_0&=1.21656275042757\ldots,& e_0&=1.45291594636602\ldots,\\
+ \alpha&=.69541108529625\ldots,&2g_0&=4.83384664352739\ldots .
+\end{aligned}
+\]
+The verifier \src{five\_disk.py} uses the inverse of the midpoint
+Hessian as a fixed preconditioner. As in \cite[Section 8]{leaf}, after
+five Newton steps it bounds the preconditioned residual by \(10^{-24}/4\)
+and the maximum row sum of the derivative of the fixed-point map by
+\(1/2\) on both the indicated box and a nested box of radius \(10^{-24}\)
+at the last iterate. Contraction gives existence and uniqueness.
+The verified enclosures determine the constants used below.
+
+\heading{4}{A comparison on just one half}
+The signed caps and the saving \(J\) give
+\[
+ L\ge\GG_b(y,p,q)+\GG_b(y',P,Q)+F_{q-Q}(1+h). \tag{2}
+\]
+Indeed the price error is at most \(2.8aM\) and \(J\ge .421\sqrt M\)
+pays for it. We can also use one half alone with bottom pressure \(q\),
+leaving the other half unpriced. The two wall paths at its outer junction
+have sum at least \(1.620-.78M\), by the relative perimeter estimate.
+As \(a<.657\), the saving pays for both errors. Thus
+\[
+                  \GG_b(y,p,q)+F_q(1+h)\le 3.240. \tag{3}
+\]
+This holds whenever \(p,p-q,q\) satisfy the path tests on this half,
+including \(q\) on the bottom.
+
+\lead{Sharing the bottom path.} Put
+\[
+ q_c=q_0-\tfrac54(h-h_0),\qquad
+ \Lambda(w,h)=w\big(\alpha+\tfrac74(h-h_0)-.8w^2\big)
+\]
+and use
+\[
+ g_b(y,p,q)=\GG_b(y,p,q)+\tfrac12 F_{2(q-q_c)}(1+h)+\Lambda(w,h).
+\]
+Require the path tests on the half, now with \(2(q-q_c)\) on the bottom.
+If we have such prices for each side, \(q-Q\) satisfies the bottom tests
+by averaging \(2(q-q_c)\) and \(-2(Q-q_c)\). Since \(F_t\) is even
+and concave in \(t\), and \(\Lambda\) is odd in \(w\), (2) implies
+\[
+                   L\ge g_b(y,p,q)+g_b(y',P,Q).
+\]
+The extra terms permit a separate minimization on each side.
+
+\lead{Claim.} On the ranges of the theorem either admissible prices
+violate (3) or there are admissible half prices with
+\[
+ g_b(y,p,q)\ge g_0-.065(b-1)+\min\{.033,D(y-y_0)\}. \tag{4}
+\]
+The next two sections prove this claim. Apply it to both halves.
+As \(1\le b\le1.044\), we have
+\(2g_0-.13(b-1)+.033>4.860\). Thus neither truncation is active,
+proving (1). \closer
+
+\heading{5}{The local comparison and the interpolation rules}
+Use coordinates \(u,v,w,h,l,r\), where \(r=l+e\).
+The local box about the reference has radii \(1/4000\) on the four
+position coordinates and \(1/2000\) on the two angles. On it choose
+\[
+ \begin{pmatrix}p-p_0\\q-q_0\end{pmatrix}=
+ \frac1{1000}
+ \begin{pmatrix}
+ 3239&1043&639&-468&-530&-1121\\
+ 287&-947&1644&-1203&-651&-304
+ \end{pmatrix}(y-y_0)^{\mathsf T}.
+\]
+The last entry is \(e-e_0\). All pressure magnitudes
+are below .56. By \src{five\_disk.py}, the Hessian of
+\(g_1-D(y-y_0)\) after substitution is positive definite by interval
+elimination, with pivots above .027. This function has zero gradient at
+the reference by Section 3 and the definition of \(\alpha\). Its dependence
+upon changing 1 to \(b\) has coefficient \(p(\pi/5-e/2)+q(\pi/5-l/2)>-.065\).
+This proves (4) on the local box.
+
+\lead{Global tests.} On every other box use constant prices.
+Replace \(d\) by the projection of \((X-Z)/2\) on a fixed vector of
+norm at most one, extending \(F_t(z)\) by \(z\) for \(z<0\).
+This is a lower bound. For fixed \(t\) the primitive remains increasing
+and concave. We test (3) or (4) by separate linear interpolation from
+the corners. For a second derivative bounded above by \(C\), subtract
+\(C_+\del^2/8\) from the interpolated value for a coordinate interval
+of width \(\del\). The verification of (4) takes either the constant
+or the quadratic alternative throughout a box. Subtracting the quadratic
+can only reduce the second derivatives.
+
+\lead{Angles first.} Fix the position coordinates. For \(\theta=l,r\)
+the terms depending nonlinearly on that angle have form
+\[
+ W=F_t(1-Y)-t(2-Y)Z_1/2,\quad
+ Y=X\cdot n_\theta,\quad Z_1=X\cdot n_\theta^\perp,
+\]
+where \(t=q-p,p\), respectively. Since \(Y'=Z_1,\ Z_1'=-Y\),
+\[
+ W''\le Y\sqrt{1-t^2(1-Y)^2}+t(1-2Y)Z_1
+ \le R_X\{1+(1+2R_X)|t|\}.
+\]
+Here \(R_X\le.57\) bounds \(|X|\) on the entire coordinate box.
+Check the pressure tests even on the enlarged box, bounding each wall
+distance by its greatest corner value plus \(.57\del_\theta^2/8\)
+by interpolation. The physical link half-chord is at most .35. On the enclosing
+boxes it is at most \(.35\sqrt2<.495\), so even \(1.4\) times its
+maximum is below .83.
+
+\heading{6}{The remaining allowances and finite cover}
+After angular interpolation fix the angles at endpoints.
+For the \(u,v\) terms, write \(n=(c,s),\ N=(C,S)\). The curve terms are
+separately concave. The remaining pure second derivatives before
+subtracting the quadratic are \(A,-A\), respectively, with
+\(A=(p-q)cs-pCS\). Use the resulting allowances as in
+\cite[Section 9]{leaf}. For \(w\), only \(-.8w^3\) can require
+an allowance. For \(h\) only the shared bottom term can require one.
+In (3) neither term is present.
+
+\lead{Bottom curvature.} Write \(z=1+h,\ J_0=5/4,\ t=2(q-q_c)\),
+so \(t'=2J_0\), and \(V=F_t(z)/2\). Since
+\(\partial_{tt} F_t(z)\le-z^3/3\) and
+\(\sqrt{1-t^2z^2}>.555\), differentiation gives
+\[
+ V''\le \frac{4J_0(q_c-q)_+z^2}{.555}-\frac{4J_0^2 z^3}{6}.
+\]
+The other terms are separately concave in the central coordinates.
+This includes the projected link primitive. The remaining polynomials
+before subtraction of the quadratic are separately affine.
+The dependence on \(b\) is affine too, so use its two endpoints.
+With all the allowances subtracted, test the corrected lower bound at
+every corner. Minimizing first over the four \(w,h\) endpoint choices
+for fixed \(u,v\) is equivalent to this test.
+
+\lead{Cover.} The verifier \src{five\_global.cpp} starts at
+\([-.4,.4]^2\times[-.3,.3]^2\times[0,6.29]^2\).
+It can exclude boxes with \(l>r\) throughout or violating either radial
+bound. It checks inclusion in the local box and tries prices for (3)
+and (4). Otherwise it bisects an interval of greatest weighted width
+using weights \((100,100,92,97,46,47)\). One replay gave
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Test&Outside&Bound (4)&Violation of (3)&Local\\\midrule
+Boxes&1,360&716,547&2,645&3,499\\\bottomrule
+\end{tabular}
+\end{center}
+Floating point proposes prices, projections and radius bounds.
+All acceptance tests use integer enclosures with grid step \(2^{-50}\)
+in \src{five\_interval.hpp}. The reference constants are enclosed
+within \(10^{-14}\) by Section 3. For the normals use the sine and
+cosine Taylor polynomials through degrees 23 and 22 at one eighth
+of the angle, enlarge by one grid unit, then double three times.
+For \(F_t\) use the decreasing positive loss coefficients of
+\cite[Section 11]{leaf}, bounding the tail from a term by \(10/3\)
+times that term since \(t^2z^2\le.7\).
+
+\begingroup\small
+\renewcommand{\refname}{\large\color{deep}References}
+\begin{thebibliography}{2}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{red} Companion note, \emph{Five regions in regular polygons with at least nine sides}.
+\bibitem{leaf} Companion note, \emph{Five equal areas in regular polygons with up to eight sides}.
+\end{thebibliography}\endgroup
+\end{document}

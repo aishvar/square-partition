@@ -1,0 +1,289 @@
+\documentclass[11pt,letterpaper]{article}
+\newcommand{\runningtitle}{EIGHT REGIONS \enspace/\enspace SPACING THE SEVEN CONTACTS}
+\input{proofstyle}
+\hypersetup{pdftitle={Eight equal areas in regular polygons. Spacing the seven contacts},
+ pdfsubject={The regular curved heptagon and an inequality for junction displacements}}
+\newcommand{\Ja}{\mathcal J}
+\begin{document}
+\opening{RESEARCH DRAFT}{Eight equal areas in regular polygons\\Spacing the seven contacts}
+Let \(m\ge16\). Consider a polygonal partition to which the reduction
+theorem \cite{red} applies. Scale the polygon to area \(\pi\) and
+let \(L\) be its internal length in this scale before reassignment.
+Put
+\[
+ x=\pi/m,\quad t=2x,\quad S=\sqrt{\tan x/x},\quad r=1/S,\quad
+ a_0=\pi/8,\quad \beta=\pi/7,\quad \alpha=2\beta .
+\]
+The scaled inradius is \(r\). For the reference heptagon define
+\[
+ \delta=\pi/42,\quad b=\frac{\cot\beta-\sqrt3}4,\quad
+ P=\sqrt{56(b-\delta)/\pi},\quad \rho=2b/P,\quad L_0=7r-2Pa_0 .
+\]
+Let \(N_i\) be the wall normals at the seven contacts in
+counterclockwise order. Write \(g_i\) for the corner count from one
+contact to the next, \(\theta_i=tg_i\) for the corresponding normal
+gap, and \(\Ja\) for positive quarter-turn. Denote the junctions by
+\[
+              X_i=(\rho-d_i)N_i+u_i\Ja N_i,\qquad z_i=(d_i,u_i).
+\]
+
+\lead{Spacing theorem.} With \(Y\) the sum of the square roots of the
+discarded component areas in target units,
+\[
+ \boxed{\displaystyle L\ge L_0+
+     \sum_{i=0}^{6}\big(.069(\theta_i-\alpha)^2+.036|z_i|^2\big)
+           +.010Y .} \tag{1}
+\]
+In the rectifiable class, for \(7\mid m\) take \(z_i=0\), equally spaced normals, and straight
+arms to the side midpoints. Join successive tips by arcs of radius
+\(1/P\) bowing toward the center. This gives eight equal areas and
+attains \(L=L_0\).
+
+For the remaining residues, under the length hypotheses of Section 5,
+there are at most four orders to compare up to rotations and reflections.
+The junction displacements have joint norm below \(2t\).
+The companion note treats these orders and proves rigidity.
+
+\smallnote{AI-assisted research draft with interval certificates. No human
+peer review or formal verification has taken place.}
+
+\heading{1}{The signed areas and the regular heptagon}
+Use \(j=i+1\) modulo seven, \(X\times Z=(\Ja X)\cdot Z\). Put
+\[
+ \begin{aligned}
+ D_i&=r-\rho+d_i,& e_i&=|X_j-X_i|/2,\\
+ G_i&=a_0-\theta_i/2+
+ \big((r+D_i)u_i-(r+D_j)u_j+X_i\times X_j\big)/2 .
+ \end{aligned}
+\]
+Orient arm \(i\) from the wall to \(X_i\), closing by the perpendicular
+to the entire supporting line and along that line. Write \(\gamma_i\)
+for the signed area. Orient link \(i\) from \(X_j\) to \(X_i\),
+closing by its chord, with signed area \(\eta_i\). After reassignment
+the scaled area of outer piece \(i\) is
+\[
+             a_i'=a_0-G_i-\gamma_i+\gamma_j+\eta_i .
+\]
+Indeed the wall integral between side midpoints is
+\(g_i\tan x/S^2=\theta_i/2\). The perpendicular closures give the
+two terms with \(u_i,u_j\) and the chord contributes
+\(-X_i\times X_j/2\). Green's formula allows collapsed paths.
+
+\lead{Regular reference.} Since \(\beta+\delta=\pi/6\), we have
+\(2b=\sin\delta/\sin\beta\). At \(z_i=0,\ \theta_i=\alpha\),
+the link half chord is \(e=\rho\sin\beta=\sin\delta/P\).
+The arc of positive curvature \(P\), in the orientation above, turns
+through \(2\delta\) and has signed cap
+\(\eta=(\delta-\sin\delta\cos\delta)/P^2\). The central area is
+\[
+ \begin{aligned}
+ 7(\rho^2\sin\beta\cos\beta-\eta)
+    &=\frac7{P^2}(\sin^2\delta\cot\beta+\sin\delta\cos\delta-\delta)\\
+    &=\frac7{P^2}(b-\delta)=a_0.
+ \end{aligned}
+\]
+Thus \(G_i=\eta\). The seven arms and links have combined length
+\(7(r-\rho+2\delta/P)=L_0\).
+For the stated construction with \(7\mid m\), each link lies in its
+triangle of endpoint tangents, whose third vertex has radius
+\(\rho(\cos\beta-\sin\beta\tan\delta)>0\) on the bisector.
+The links remain in their sectors inside the tip polygon, and the
+arms extend radially outward. The outer areas agree by symmetry.
+
+\heading{2}{A comparison for successive junctions}
+Give outer labels prices \(p_i\in[-.83,1.99]\) and the center price
+zero. Define
+\[
+ F_q(D)=\int_0^D\sqrt{1-q^2s^2}\,ds,\qquad
+ \Phi=\sum_i\left[F_{p_{i-1}-p_i}(D_i)+2F_{p_i}(e_i)+p_i G_i\right].
+\]
+Require the absolute coefficient times the path length at most 2.08,
+and times the wall distance or half chord at most .83.
+The signed curve inequalities \cite[Section 4]{sq} give
+\(L_G\ge\Phi+\sum p_i(a_i'-a_0)\) in this scale.
+Indeed, after summation the coefficient of \(\gamma_i\) is
+\(p_{i-1}-p_i\), and that of \(\eta_i\) is \(p_i\).
+The area correction is at least \(-2.82a_0d\) with \(d\) the total surplus
+in target units. In the notation of \cite{red}, put \(a=\sqrt{a_0}\).
+Then \(L-L_G=aJ\), so (5) of \cite{red} gives \(L\ge\Phi+.010Y\).
+
+Put \(\lambda_i=P-1.5d_i\). For gap \(i\) take \(q=p_i\) and set
+\[
+ f_i=\tfrac12 F_{2(\lambda_i-q)}(D_i)
+       +\tfrac12 F_{2(q-\lambda_j)}(D_j)+2F_q(e_i)+qG_i . \tag{2}
+\]
+The two coefficients on each arm average to \(p_{i-1}-p_i\).
+Test them separately using the length caps .89 on arms and .81 on
+links. The average is then admissible. By concavity in the coefficient
+\(\Phi\ge\sum f_i\), allowing an independent choice in each sector.
+
+Use coordinates \(d,u,h,v\) for the successive pairs \(z_i,z_j\) and
+\(y=\theta-\alpha\) for the deviation of the gap.
+In the first normal frame with \(R_\theta\) rotation by \(\theta\),
+\[
+ X=(\rho-d,u),\quad Z=R_\theta(\rho-h,v),\quad
+ D=r-\rho+d,\quad H=r-\rho+h .
+\]
+Write (2) as \(f(d,u,h,v,\theta,q)\). At \(d=u=h=v=y=0,\ q=P\)
+the value and derivatives are
+\[
+ \begin{aligned}
+ f_*&=r-2Pa_0/7,& f_d^*=f_h^*=f_q^*&=0,\\
+ U&=f_u^*=-f_v^*=Pr-\tfrac12\cot\beta,&
+ B&=f_\theta^*=\rho\cos\beta\cos\delta+
+                    \tfrac P2(\rho^2\cos\alpha-1).
+ \end{aligned}
+\]
+Here \(f_q^*=G_i-\eta=0\) and \(f_d^*=1/2-\sin(\beta+\delta)=0\).
+The arm coefficients vanish at the reference.
+With \(V(d,u)=.945du+1.690d^2u-.343u^3\), we show that an
+admissible \(q\) gives
+\[
+ f-f_*-U(u-v)-By+V(d,u)-V(h,v)
+     \ \ge\ .069y^2+.018(d^2+u^2+h^2+v^2). \tag{3}
+\]
+Summing cancels the potentials and the linear terms, proving (1).
+
+\heading{3}{Two radii and a five-variable test}
+The reduction gives \(.9934\le r\le1\) and
+\[
+ 0\le D,H\le .89,\quad |X|,|Z|\le1.014,\quad
+ |Z-X|\le.81,\quad .20\le\theta\le2.10 .
+\]
+Extend \(F_q(D)\) by \(D\) for \(D<0\), preserving monotonicity
+and concavity in distance. For fixed \(d,u,h,v,\theta\), choose
+one \(q\) valid at both endpoint radii. The coefficients and \(X,Z\)
+are independent of \(r\). The wall distances, \(G_i,f_*,U\) are affine
+in \(r\). Thus concavity proves (3) between the endpoints, even if
+a distance would become negative at the smaller radius.
+Use its positive part in admissibility tests.
+
+\lead{Local box.} When \(\max(|d|,|u|,|h|,|v|,|y|)\le.000025\), set
+\[
+                 q=P-1.208(d+h)+2.243(u-v)-1.476y .
+\]
+All price and curve tests hold. The difference in (3) and its
+gradient vanish at zero. Its Hessian has interval elimination pivots
+above .028 throughout the box at both radii, by the second-order
+arithmetic of \cite[Section 10]{leaves}.
+
+\lead{Remaining range.} Start with
+\[
+ d,h\in[\rho-1,\rho+.89-.9934],\quad
+ u,v\in[-1.014,1.014],\quad \theta\in[.20,2.10] .
+\]
+Reflection sends \((d,u,h,v)\) to \((h,-v,d,-u)\), preserving (3)
+with the same \(q\). Restrict to \(d\le h\). Bisect a longest interval,
+breaking ties in the order \(d,u,h,v,\theta\). Exclude boxes violating
+the ordering, radius bounds or link length bound throughout.
+
+For a box seek a single price and vector \(n\), \(|n|\le1\).
+In the link term replace the half chord by \(E=n\cdot(Z-X)/2\).
+This only decreases the primitive at feasible points. Check the price
+on true half chords through .405 and all positive projected distances
+on the entire box. Work with the projected expression everywhere.
+For widths \(l_k\) and upper second derivative bounds \(C_k\)
+in the five coordinates, the minimum is bounded below by the least
+vertex value minus
+\[
+                \sum_{k=1}^5\max(0,C_k)l_k^2/8 .
+\]
+Subtracting a quadratic gives the one-dimensional result by concavity.
+Apply it successively. Require strict positivity at both radii.
+
+
+\heading{4}{Bounds for the five second derivatives}
+In the spatial variables the projected link is separately concave,
+and \(G_i\) separately affine. Write \(w=2(P-1.5d-q)\). In the first
+arm \(D'=1,\ w'=-3\), with primes denoting derivatives in \(d\).
+For \(D>0\) put \(c=\sqrt{1-w^2D^2}\). Direct differentiation gives
+\[
+ \frac{\partial^2}{\partial d^2}\left(\tfrac12 F_w(D)\right)
+ =\frac{-w^2D+6wD^2}{2c}
+    -\frac{9}{2}\int_0^D\frac{s^2\,ds}{(1-w^2s^2)^{3/2}} .
+\]
+Since \(c\ge\sqrt{1-.83^2}>1/2\), an upper bound valid across the
+linear extension is
+\[
+ C_D=\max(0,-w^2D_++6wD_+^2),\qquad D_+=\max(D,0).
+\]
+The first derivative agrees across zero. For \(C_H\) use \(h,H\)
+in the same formula, by evenness in the coefficient. Including the
+potentials and dropping the helpful negative quadratic derivatives,
+the four upper bounds in the order \(d,u,h,v\) are
+\[
+                  C_D+3.38u,\qquad -2.058u,\qquad
+                  C_H-3.38v,\qquad 2.058v .
+\]
+
+\lead{The angular derivative.} We have \(Z''=-Z\) and
+\(E''=-n\cdot Z/2\) in \(\theta\). The second derivative of \(2F_q(E)\)
+is bounded above by \(-F_q'(E)n\cdot Z\), by concavity in distance.
+The angular part of \(G_i\) is \((X\times Z-\theta)/2\). Including
+the subtracted angular cost gives the last bound
+\[
+                  -F_q'(E)n\cdot Z-q(X\times Z)/2-.138 .
+\]
+Enclose \(F_q'(E)\) in \([.55,1]\), including for \(E\le0\).
+The curvature enclosures are used at the box level. For example the
+first bound uses the nonnegative part of the upper endpoint for the
+arm and then adds the upper endpoint for \(3.38u\) before clipping
+the sum for interpolation.
+
+\heading{5}{Verification and the integer choices}
+Run \src{python3 checks/eight\_angles.py}. It verifies the local
+and scale estimates with step \(10^{-44}\), then passes
+the enclosed reference data to \src{eight\_angles.cpp} in units
+of \(2^{-50}\). This code uses \src{five\_interval.hpp}
+and signed 128-bit products. Floating point suggests a price by
+bisecting the derivative in \(q\), and a supporting vector from the
+midpoint of the interval enclosure of the chord. All decisive tests use integer enclosures.
+
+The primitive loss series \cite[Section 11]{leaves} has decreasing
+positive coefficients, and its squared argument is below .7.
+Round losses up with a tail factor \(10/3\) at the first omitted term.
+For sine and cosine at a point, divide the argument by eight and use
+Taylor polynomials through degrees 23 and 22, adding one grid unit
+on either side for the remainders. Double three times. For a range
+enlarge midpoint enclosures by its radius. One run gave 59,375
+exclusions, 473,047 vertex certificates and 1,165 local inclusions.
+Each vertex test evaluates 32 vertices at both radii.
+
+\lead{The possible corner counts.} Write \(m=7l+j,\ 0\le j<7\).
+The least \(\sum_i(g_i-m/7)^2\) is \(Q_j=j(7-j)/7\), attained
+with \(l,l+1\) only. When two entries differ by at least two,
+transferring one unit from the larger to the smaller decreases the
+sum by at least two. For \(j\ne0\) put
+\[
+                  C_1=C_6=.196,\qquad C_2=C_3=C_4=C_5=.213 .
+\]
+For competitors with \(L<L_0+t^2 C_j\), (1) forces the two adjacent
+counts since \(C_j<.069(Q_j+2)\). Moreover
+\[
+               \sum_i|z_i|^2<t^2(C_j-.069Q_j)/.036<4t^2 .
+\]
+For \(j=1,6\) there is one order up to rotation and reflection.
+For \(j=2,5\) the minority entries are one, two or three steps apart.
+For \(j=3,4\) their cyclic spacings are \(2,2,3\), \(1,3,3\),
+\(1,2,4\) or \(1,1,5\) up to the same symmetries.
+For \(j=0\), \(L=L_0\) forces \(Y=0\), \(z_i=0\) and
+\(\theta_i=\alpha\) for every \(i\). With all \(p_i=P\), the signed
+curve bounds then sum to \(L_0\). Equality on every arm forces the
+perpendicular segment to the side midpoint, and equality on every
+link forces the indicated positively curved minor arc. In particular
+a polygonal drawing cannot attain \(L_0\).
+Finally \(1-r\ge t^2/30\) for \(x\le\pi/16\), by
+\(\tan x\ge x+x^3/3\) and
+\((1-2x^2/15)^2(1+x^2/3)\ge1\).
+Thus \(L_0+.213t^2\le7-2Pa_0<10.608\sqrt{a_0}\), as required
+for the reduction. \closer
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{red} Companion note, \emph{Eight equal areas in regular polygons. Wall and contact reduction}.
+\bibitem{sq} Companion note, \emph{Three and five equal areas in a square}.
+\bibitem{leaves} Companion note, \emph{Five equal areas in regular polygons with up to eight sides}.
+\end{thebibliography}
+\endgroup
+\end{document}
+

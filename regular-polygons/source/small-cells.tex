@@ -1,0 +1,231 @@
+\documentclass[11pt,letterpaper]{article}
+\newcommand{\runningtitle}{FRAGMENTATION AND THE HONEYCOMB INEQUALITY}
+\input{proofstyle}
+\hypersetup{pdftitle={A perimeter cost for disconnected pieces},
+ pdfsubject={A quantitative honeycomb bound with a component term in regular polygons}}
+\begin{document}
+\opening{RESEARCH DRAFT}{A perimeter cost for\\disconnected pieces}
+Work in a regular \(m\)-gon of area \(n\ge2\) and perimeter \(p\).
+Write \(c=12^{1/4}\) and \(H=2c\). Define \(g\) by linear interpolation
+at the following five points.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\(x\)&0&.16&.50&.75&1\\
+\(g(x)\)&0&.71&.71&.41&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Suppose a polygonal partition has \(n\) labels of area one, with one
+label near each corner. In a conforming triangulation take components
+connected across edges within each label. Write \(x_i\) for their areas
+and \(P_{\rm sum}\) for the sum of the labels' full perimeters.
+
+\lead{Theorem.} We have
+\[
+ \boxed{\displaystyle P_{\rm sum}\ge Hn+.104p-.16(m-3)+\sum_i g(x_i).} \tag{1}
+\]
+In particular if the combined area outside one largest component per
+label is \(M\), then
+\[
+             \sum_i g(x_i)\ge G\big(\min\{M,1/2\}\big),
+             \qquad G(q)=g(q)+g(1-q). \tag{2}
+\]
+For small \(M\) the extra term is \(6.0775M\).
+
+\lead{Scale and scope.} With \(h=\sqrt{A/n}\) in a polygon of area \(A\),
+take areas in units of \(h^2\) and lengths in units of \(h\).
+Dropping the nonnegative component term, exact polygonal density
+\cite[Section 5]{poly} gives the following for arbitrary measurable labels
+of finite perimeter, with \(p\) now in the actual scale.
+\[
+      P_{m,n}\ge H\sqrt{An}+.104p-.16(m-3)h .
+\]
+In particular the excess for the unit square is at least
+\(.416-.16/\sqrt n\). For many sides at fixed \(n\) the turning
+estimate of \cite{wall} can be stronger.
+
+The component term in (1) is used on the polygonal approximants themselves.
+No semicontinuity of the areas of the individual components is required.
+
+\smallnote{AI-assisted mathematical draft. No human peer review or
+formal verification has taken place.}
+
+\heading{1}{The local inequality and mergers}
+Use the flat convention of \cite[Section 2]{wall}. Each component is
+a cell, with area \(x\), full perimeter \(P\), wall length \(W\) and
+\(N\) edges including \(j\) wall edges. Keep every polygon corner as
+a mark and count the added marks on cycles and loops as there. Write
+\[
+        \alpha=\min(x,1),\qquad \psi(\alpha)=H\alpha+g(\alpha).
+\]
+The function \(\psi\) is increasing and concave, with
+\(\psi(0)=0,\ \psi(1)=H,\ \psi(\alpha)\le8.161\alpha\).
+
+\lead{Mergers.} Give each initial component a distinct identity.
+A merger replaces exactly two cells by their union. Keep all interfaces
+to third cells, even if they originally bore the recipient's label.
+Rebuild the graph after each operation. While a cell
+satisfies a condition in this table, merge it with the neighbor with
+which it shares most length.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\(N\)&2&3&4&5\\
+Upper bound on \(x\), strict&.145&.01&.005&.0035\\
+\bottomrule
+\end{tabular}
+\end{center}
+This neighbor shares at least \(8.161x/2\). For \(N=2\) the length
+is at least \(\sqrt{\pi x}\) by isoperimetry, since there are at most
+two neighbors and with a wall edge the other edge is at least half
+the perimeter. For \(3\le N\le5\), the relative perimeter is at least
+\(2\sqrt{2/(3\sqrt3)}\sqrt x\), by the half-area bound for the
+ratio to \(\sqrt x\) in \cite[Sections 1--2]{poly}. Divide by \(N\).
+Thus \(\sum(P-\psi(\alpha))\) cannot increase. The recipient's
+\(\psi\) does not decrease and the number of cells drops strictly.
+
+\lead{Local claim for the remaining cells.} Orient the walks with the
+cell on the left. Sum the signed chord areas of the internal edges,
+each clipped to \([-1/2,1/2]\), to get \(t\). Then
+\[
+                P+ct\ge\psi(\alpha)+.08(6-N-j)+.104W. \tag{3}
+\]
+Assuming this, add over cells. The internal terms cancel and
+\(\sum(6-N-j)\ge 6-2m\) by \cite[Section 10]{wall}. Reversing the
+merger estimate and using \(\sum x_i=n\) before any merger proves (1).
+Distinct components of a label share no edge, so their perimeters
+add exactly.
+
+\heading{2}{The ranges in the local claim}
+Use the reflection and path bounds of \cite[Section 4]{wall}. With
+\(V=P-W\) these give
+\[
+ P\ge2\sqrt{\pi(\alpha+2(-t)_+)},\qquad
+ V\ge2\sqrt{\pi}\,|t|,\qquad
+ P+ct\ge W+(1-c/(2\sqrt\pi))V .
+\]
+If \(W\ge4.5\), then \(j\ge1\) and \(.896W>H+.24\), which proves
+(3). This includes any cell occupying the whole polygon, since
+\(p\ge2\sqrt{2\pi}\). If \(t\le-2.5\), the excess over \(W\) on
+the left of (3) is at least \((2\sqrt\pi-c)2.5>H+.32\).
+
+For the remaining ranges it suffices to allow \(.24+.104(4.5)=.708\)
+above \(\psi\) in (3), since for \(j=0\) the allowance needed is
+at most .32. For \(t\ge.5\) use
+\[
+                  2\sqrt{\pi\alpha}+c/2>\psi(\alpha)+.708 .
+\]
+For \(-2.5\le t\le.5\), a positive cap above \(1/2\) implies
+that the sum of the negative clipped magnitudes is at least \(1/2-t\).
+Reflecting those edges gives
+\[
+          P+ct\ge 2\sqrt{\pi(\alpha+1-2t)}+ct>\psi(\alpha)+.708 .
+\]
+Finally for \(N+j\ge15\) use
+\[
+ 2\sqrt{\pi(\alpha+2(-t)_+)}+ct\ge\psi(\alpha)-.252 .
+\]
+All three numerical comparisons reduce by concavity to the five
+knots of \(g\) and the endpoints of the indicated intervals for \(t\),
+splitting at zero.
+
+\lead{Chords.} We are left with \(j\le6\), since \(N\ge j+1\).
+The signed area of the chord polygon is at least \(X=\alpha-t\),
+as in \cite[Section 5]{wall}. This also applies to walks around holes.
+Use the weighted polygon bound and internal chord deficit of
+\cite[Sections 1 and 7]{wall}. The finite verification on the next
+page uses only these inequalities and the displayed reflection bounds.
+
+\heading{3}{Verifying the local bound}
+For \(N=6,\ j=0,\ \alpha\ge.99,\ |t|\le.02\), failure of (3) would
+require \(P<H+.02c<3.76\). Also \(X\ge.97\). The one-edge discount
+of \cite[Section 8]{wall} bounds every path by \(1.2\), so the
+internal chord deficit is at least \(t^2\) and
+\(P\ge2c\sqrt X+t^2\). Now
+\[
+ \begin{aligned}
+ c(1-\sqrt X)^2
+  &\le .946\big((1-\alpha)^2+t^2\big)\\
+  &\le (c-1.64)(1-\alpha)+t^2 .
+ \end{aligned}
+\]
+Since \(g(\alpha)=1.64(1-\alpha)\) here, this proves (3).
+
+\lead{All other boxes.} Run \src{python3 checks/small\_cells.py}.
+Use \(0\le j\le6,\ \max(2,j+1)\le N\le15\), allowing overlaps
+with the preceding reductions. For \(\alpha\) take each consecutive
+knot interval subject to the lower bounds in Section 1. Take
+\([-2.5,0]\) and \([0,.5]\) for \(t\), and \([0,4.5]\) for \(W\)
+or just zero for \(j=0\). The upper threshold in a hypothetical failure
+is affine on each such box,
+\[
+              P_*=\psi(\alpha)+.08(6-N-j)+.104W-ct .
+\]
+Use one common inequality over the box, checked at all its vertices.
+Test \(P_*\le2\sqrt{\pi(\alpha+2(-t)_+)}\),
+\(P_*-W\le 2\sqrt\pi\,|t|\), or the chord tests of
+\cite[Sections 8--9]{wall} with flat walls. In particular the same
+discount and tangent to the chord loss apply at every vertex. The
+concavity and rounding arguments there apply unchanged, with \(g\)
+rounded up in \(10^{-8}\) units. Bisect a longest interval after
+multiplying widths by \(10,14,5\) respectively, breaking ties in that
+order.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Wall edges \(j\)&0&1&2&3&4&5&6\\
+Terminal boxes&471&742&518&353&233&131&82\\
+\bottomrule
+\end{tabular}
+\end{center}
+The 2,530 acceptances include the local boxes. This proves (3). \closer
+
+\heading{4}{From the gain to discarded area}
+For one label let \(1-q\) be its largest component area. If
+\(q\le1/2\), then the gain is at least \(g(1-q)+g(q)=G(q)\).
+Indeed \(g\) is concave and vanishes at zero, hence is subadditive
+when the sum of the arguments is at most one. If \(q\ge1/2\),
+then all component areas \(x_i\) are at most \(1/2\), so
+\(g(x_i)\ge 2x_i g(1/2)\). Their sum is at least \(G(1/2)\).
+
+The function \(G\) is concave and nondecreasing on \([0,1/2]\) by
+symmetry. Reduce the capped \(q\)'s, if necessary, until they sum to
+\(\min(M,1/2)\). Another application of subadditivity proves (2).
+In particular,
+\[
+ G(q)=
+ \begin{cases}
+ 6.0775q & 0\le q\le.16,\\
+ .71+1.64q & .16\le q\le.25,\\
+ .82+1.2q & .25\le q\le.50 .
+ \end{cases}
+\]
+
+\lead{Seven unit areas.} Put \(R=\sqrt{7/(m\tan(\pi/m))}\),
+so \(p=14/R\). If internal length \(L\) counted once is at most
+\(T\), the available gain in (1) satisfies
+\[
+          \sum_i g(x_i)\le .896p+2T-7H+.16(m-3).
+\]
+The last two columns below are strict upper bounds. The same checker
+verifies each row by comparing the budget with \(G\) at the stated
+area limit.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Regular polygon&\(T\)&Gain budget&Discarded area \(M\)\\\midrule
+Triangle&8.243&1.237&.35\\
+Square&\(6.56146 R\)&.946&.157\\
+Pentagon&\(6.29785 R\)&.785&.13\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{wall} Companion note, \emph{A finite honeycomb inequality for regular polygons}.
+\bibitem{poly} Companion note, \emph{Equal areas in polygons}.
+\end{thebibliography}
+\endgroup
+\end{document}

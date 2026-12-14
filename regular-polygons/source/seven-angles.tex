@@ -1,0 +1,271 @@
+\documentclass[11pt,letterpaper]{article}
+\newcommand{\runningtitle}{SEVEN REGIONS \enspace/\enspace SPACING THE SIX CONTACTS}
+\input{proofstyle}
+\hypersetup{pdftitle={Seven equal areas in regular polygons. Spacing the six contacts},
+ pdfsubject={An angular inequality and the integer choices for six outer pieces}}
+\newcommand{\Ja}{\mathcal J}
+\begin{document}
+\opening{RESEARCH DRAFT}{Seven equal areas in regular polygons\\Spacing the six contacts}
+Consider a regular \(m\)-gon of inradius one, with \(m\ge16\), and
+a partition covered by the reduction theorem \cite{red}. Keep \(L\)
+for the total internal length before reassignment. Put
+\[
+ x=\pi/m,\quad t=2x,\quad S=\sqrt{\tan x/x},\quad r=1/S,\quad
+ a_0=\pi/7,\quad \alpha=\pi/3,\quad \rho=\sqrt{\frac{2\pi}{21\sqrt3}} .
+\]
+Divide lengths by \(S\), bringing the area to \(\pi\). Let \(N_i\)
+be the wall normals at the six contacts in counterclockwise order.
+Let \(g_i\) be the number of polygon corners on wall run \(i\) from
+one contact to the next. The normal gap is \(\theta_i=tg_i\).
+With \(\Ja\) denoting rotation through \(\pi/2\), write the scaled
+junctions as
+\[
+              X_i=(\rho-d_i)N_i+u_i\Ja N_i,\qquad z_i=(d_i,u_i).
+\]
+
+\lead{Spacing theorem.} With \(Y\) the sum of square roots of discarded
+component sizes in target area units as in \cite{red},
+\[
+ \boxed{\displaystyle
+ L\ge6+S\sum_{i=0}^5\big(.06(\theta_i-\alpha)^2+.032|z_i|^2\big)
+            +.01Y .} \tag{1}
+\]
+The reference is a regular hexagon of radius \(\rho\) with six arms
+extending radially from its vertices to distance \(r\). If \(6\mid m\),
+take the six equally spaced normals and put the arm endpoints at
+the corresponding side midpoints. The central area is
+\(3\sqrt3\,\rho^2/2=\pi/7\) and the other six areas agree by symmetry.
+Each arm has length \(r-\rho\) and each central edge length \(\rho\).
+This attains \(L=6\) on returning to inradius one.
+
+\lead{When the spacing cannot be exact.} For \(6\nmid m\) the first
+quadratic term imposes a discrete cost on the corner counts. Under
+the tighter length hypotheses in Section 5 there are at most three
+orders to compare, and the second term confines the junctions to a
+ball of radius \(2t\). The companion note compares these orders.
+
+\smallnote{AI-assisted research draft with interval certificates. No human
+peer review or formal verification has taken place.}
+
+\heading{1}{From signed areas to a sum over sectors}
+Use \(j=i+1\) modulo six and write \(X\times Z=(\Ja X)\cdot Z\).
+In the scaled geometry set
+\[
+ \begin{aligned}
+ D_i&=r-\rho+d_i,& e_i&=|X_j-X_i|/2,\\
+ G_i&=a_0-\theta_i/2+
+ \big((r+D_i)u_i-(r+D_j)u_j+X_i\times X_j\big)/2 .
+ \end{aligned}
+\]
+Orient arm \(i\) from the wall to \(X_i\), closing by the perpendicular
+and the wall. Write \(\gamma_i\) for its signed area. Orient link \(i\)
+from \(X_j\) to \(X_i\), closing by its chord, with signed area \(\eta_i\).
+The area of outer piece \(i\) after reassignment and scaling is
+\[
+             a_i'=a_0-G_i-\gamma_i+\gamma_j+\eta_i .
+\]
+Indeed the wall integral between side midpoints is
+\(g_i\tan x/S^2=\theta_i/2\). The perpendicular closures give the
+two terms with \(u_i,u_j\) and the chord contributes
+\(-X_i\times X_j/2\). Green's formula still applies to collapsed paths.
+
+Give the six outer labels prices \(p_i\in[-1.2,1.2]\) and the center
+price zero. Define
+\[
+ F_q(D)=\int_0^D\sqrt{1-q^2s^2}\,ds,\qquad
+ \Phi=\sum_i\left[F_{p_{i-1}-p_i}(D_i)+2F_{p_i}(e_i)+p_i G_i\right].
+\]
+For a path coefficient require its absolute value times the path length
+at most 2.08, and times the wall distance or half chord at most .83.
+Under these conditions the signed curve inequalities
+\cite[Section 4]{sq} give \(L_G/S\ge\Phi+\sum p_i(a_i'-a_0)\).
+The prices at inradius one are \(p_i/S\). Thus (1) of \cite{red} gives
+\[
+                         L\ge S\Phi+.01Y . \tag{2}
+\]
+
+\lead{Splitting the arm term.} Set \(\lambda_i=-1.3d_i\).
+For gap \(i\) use \(q=p_i\) and
+\[
+ f_i=\tfrac12 F_{2(\lambda_i-q)}(D_i)
+       +\tfrac12 F_{2(q-\lambda_j)}(D_j)+2F_q(e_i)+qG_i . \tag{3}
+\]
+The two coefficients on each arm average to \(p_{i-1}-p_i\).
+Test both individually, using .88 as the length limit for every
+path. Their average is then allowed. By concavity in the coefficient
+\(\Phi\ge\sum f_i\). Each \(q\) can now be chosen for its own gap.
+
+\heading{2}{A comparison for two successive junctions}
+Use local coordinates \(d,u,h,v\) for the two successive pairs, with
+\(\theta\) their normal gap. Write \(R_\theta\) for the rotation
+through \(\theta\). In the first normal frame,
+\[
+ X=(\rho-d,u),\quad Z=R_\theta(\rho-h,v),\quad
+ D=r-\rho+d,\quad H=r-\rho+h .
+\]
+Denote (3) by \(f(d,u,h,v,\theta,q)\). Its reference point has
+\(d=u=h=v=q=0,\ \theta=\alpha\). The value and derivatives there are
+\[
+ f_*=r,\quad f_d^*=f_h^*=f_q^*=0,\quad
+ U=f_u^*=-f_v^*=-\sqrt3/2,\quad B=f_\theta^*=\rho\sqrt3/2 .
+\]
+The arms have zero derivatives through their coefficients. Here
+\(G_i=a_0-\alpha/2+\rho^2\sin(\alpha)/2=0\), and the link term
+at zero price is the distance between the two tips.
+
+For \(.9934\le r\le1\) assume
+\[
+ 0\le D,H\le .88,\qquad |X|,|Z|\le1.014,\qquad
+ |Z-X|\le.88,\qquad .30\le\theta\le2.30 .
+\]
+These follow from \cite{red} and monotonicity in \(x\) of
+\(S\) and \(r\sec x=\sqrt{2x/\sin(2x)}\), using \(x\le\pi/16\).
+Put \(y=\theta-\alpha\) and define
+\[
+                    V(d,u)=.93du+1.69d^2u-.28u^3 .
+\]
+We show that an allowed \(q\) gives
+\[
+ \begin{aligned}
+ f-r-U(u-v)-By+V(d,u)-V(h,v)\ \ge\
+    .06 y^2+.016(d^2+u^2+h^2+v^2).
+ \end{aligned}\tag{4}
+\]
+Summing cancels the potentials as well as the linear terms since
+\(\sum_i\theta_i=2\pi\). Together with (2) this proves (1).
+
+\lead{Two wall radii suffice.} Extend \(F_q(D)\) by \(D\) for \(D<0\).
+It is increasing and concave in distance. Choose a single \(q\) working
+for both endpoint radii at fixed \(d,u,h,v,\theta\). The points \(X,Z\)
+and all coefficients are independent of \(r\). The two wall distances
+and \(G_i\) are affine in \(r\), so (4) holds in between by concavity.
+The extension allows an endpoint radius at which a wall distance would
+be negative. The distance tests use its positive part.
+
+\heading{3}{Local convexity and interpolation}
+On the box \(\max(|d|,|u|,|h|,|v|,|y|)\le.000025\), use
+\[
+                 q=-1.308(d+h)+2.560(u-v)-1.707y .
+\]
+The price and path tests hold at both endpoint radii. Subtract the
+right side of (4) from the left. This difference and its gradient
+vanish at zero. The Hessian in the five variables has positive
+interval elimination pivots above .034 on the whole box, by the
+second-order arithmetic of \cite[Section 10]{leaves}.
+
+\lead{The remaining range.} Start from
+\[
+ d,h\in[\rho-1,\rho+.88-.9934],\qquad
+ u,v\in[-1.014,1.014],\qquad \theta\in[.30,2.30] .
+\]
+Reflection sends \((d,u,h,v)\) to \((h,-v,d,-u)\), preserving (4)
+with the same \(q\). Restrict to \(d\le h\).
+Bisect a longest interval, breaking ties in the displayed coordinate
+order \(d,u,h,v,\theta\). Exclude boxes violating this ordering, the
+radius bounds or the link length bound throughout.
+
+For a box not handled locally, seek one price \(q\) and one vector
+\(n\) with \(|n|\le1\). In the link term of (3) replace the half chord
+by \(E=n\cdot(Z-X)/2\). This only decreases the primitive where the
+actual geometry is feasible. Check admissibility for true half chords
+through .44 and all positive projected distances on the full box.
+Then work with the projected expression on the entire box, including
+infeasible points.
+
+\lead{Vertex test.} Let \(C_k\) bound the second derivative of this
+difference in coordinate \(k\) from above on a box of widths \(l_k\).
+Each value is bounded below by the least vertex value minus
+\[
+                      \sum_{k=1}^5\max(0,C_k)l_k^2/8 .
+\]
+Indeed in one dimension the interpolation error is bounded on the
+necessary side by subtracting a suitable quadratic and using concavity.
+Successive interpolation gives the sum. Strict positivity after this
+subtraction, separately for both radii, certifies the box. The next
+section derives the required curvature bounds.
+
+\heading{4}{Bounds for the five second derivatives}
+In the spatial variables the projected link is separately concave,
+and \(G_i\) separately affine. Write \(w=2(-1.3d-q)\). In the first
+arm \(D'=1,\ w'=-2.6\), with primes denoting derivatives in \(d\).
+For \(D>0\) put \(c=\sqrt{1-w^2D^2}\). Direct differentiation gives
+\[
+ \frac{\partial^2}{\partial d^2}\left(\tfrac12 F_w(D)\right)
+ =\frac{-w^2D+5.2wD^2}{2c}
+    -\frac{(2.6)^2}{2}\int_0^D\frac{s^2\,ds}{(1-w^2s^2)^{3/2}} .
+\]
+Since \(c\ge\sqrt{1-.83^2}>1/2\), an upper bound valid across the
+linear extension is
+\[
+ C_D=\max(0,-w^2D_++5.2wD_+^2),\qquad D_+=\max(D,0).
+\]
+The first derivative agrees across zero. For \(C_H\) use \(h,H\)
+in the same formula, by evenness in the coefficient. Including the
+potentials and dropping the helpful negative quadratic derivatives,
+the four upper bounds in the order \(d,u,h,v\) are
+\[
+                  C_D+3.38u,\qquad -1.68u,\qquad
+                  C_H-3.38v,\qquad 1.68v .
+\]
+
+\lead{The angular derivative.} We have \(Z''=-Z\) and
+\(E''=-n\cdot Z/2\) in \(\theta\). The second derivative of \(2F_q(E)\)
+is bounded above by \(-F_q'(E)n\cdot Z\), by concavity in distance.
+The angular part of \(G_i\) is \((X\times Z-\theta)/2\). Including
+the subtracted angular cost gives the last bound
+\[
+                  -F_q'(E)n\cdot Z-q(X\times Z)/2-.12 .
+\]
+Enclose \(F_q'(E)\) in \([.55,1]\), including for \(E\le0\).
+The curvature enclosures are used at the box level. For example the
+first bound uses the nonnegative part of the upper endpoint for the
+arm and then adds the upper endpoint for \(3.38u\) before clipping
+the sum for interpolation.
+
+\heading{5}{Verification and the integer choices}
+Run \src{python3 checks/seven\_angles.py}. It verifies the local
+and scale estimates with step \(10^{-44}\), then passes
+the enclosed reference data to \src{seven\_angles.cpp} in units
+of \(2^{-50}\). This code uses \src{five\_interval.hpp}
+and signed 128-bit products. Floating point suggests a price by
+bisecting the derivative in \(q\), and a supporting vector from the
+midpoint of the interval enclosure of the chord. All decisive tests use integer enclosures.
+
+The primitive loss series \cite[Section 11]{leaves} has decreasing
+positive coefficients, and its squared argument is below .7.
+Round losses up with a tail factor \(10/3\) at the first omitted term.
+For sine and cosine at a point, divide the argument by eight and use
+Taylor polynomials through degrees 23 and 22, adding one grid unit
+on either side for the remainders. Double three times. For a range
+enlarge midpoint enclosures by its radius. One run gave 44,869
+exclusions, 342,458 vertex certificates and 1,611 local inclusions.
+Each vertex test evaluates 32 vertices at both radii.
+
+\lead{The possible corner counts.} Write \(m=6l+j\), \(0\le j<6\).
+The least possible \(\sum_i(g_i-m/6)^2\) is \(Q_j=j(6-j)/6\),
+attained with \(l,l+1\) only. If some two entries differ by at least
+two, transferring one unit from the larger to the smaller decreases
+the sum by at least two. For \(j\ne0\) set
+\[
+             C_1=C_5=.168,\qquad C_2=C_4=.171,\qquad C_3=.15 .
+\]
+For competitors with \(L<6+St^2 C_j\), which is below 6.027 already
+at \(m=16\), (1) forces the two adjacent counts since
+\(C_j<.06(Q_j+2)\). Also
+\[
+             \sum_i |z_i|^2 < t^2(C_j-.06Q_j)/.032 <4t^2 .
+\]
+For \(j=1,5\) there is one order up to rotation and reflection.
+For \(j=2,4\) the minority entries are one, two or three steps apart.
+For \(j=3\) the cyclic spacings of the three larger entries are
+\(2,2,2\), \(1,2,3\) or \(1,1,4\) up to the same symmetries.
+For \(j=0\) equality at \(L=6\) forces the symmetric data directly. \closer
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{red} Companion note, \emph{Seven equal areas in regular polygons. Reduction to a wheel}.
+\bibitem{sq} Companion note, \emph{Three and five equal areas in a square}.
+\bibitem{leaves} Companion note, \emph{Five equal areas in regular polygons with up to eight sides}.
+\end{thebibliography}
+\endgroup
+\end{document}

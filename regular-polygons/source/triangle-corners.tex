@@ -1,0 +1,293 @@
+\documentclass[11pt,letterpaper]{article}
+\newcommand{\runningtitle}{EQUILATERAL TRIANGLES \enspace/\enspace CORNER COSTS}
+\input{proofstyle}
+\hypersetup{pdftitle={A corner term for equal areas in an equilateral triangle},
+ pdfsubject={A finite honeycomb inequality with a component term and a gain at three corners}}
+\begin{document}
+\opening{RESEARCH DRAFT}{A corner term for equal areas\\in an equilateral triangle}
+Let \(P_{3,n}\) denote the minimum sum of full De Giorgi perimeters
+of \(n\) equal-area pieces of an equilateral triangle of perimeter \(p\)
+and area \(A\). The pieces may be disconnected measurable sets.
+Put \(c=12^{1/4}\) and \(h=\sqrt{A/n}\).
+
+\lead{Theorem.} For \(n\ge8\),
+\[
+ \boxed{P_{3,n}\ \ge\ 2c\sqrt{An}+.1085p+.36h .} \tag{1}
+\]
+The last term comes from the three angles of \(60^\circ\). A version
+that keeps track of the areas of the components is useful even when
+only a few pieces are involved.
+
+\lead{Component estimate.} Use length unit \(h\) so the triangle
+has area \(n\). Write \(\widehat p=p/h\). For \(n\ge8\), take a polygonal partition into \(n\) labels of
+area one with one label in a neighborhood of each corner. Write \(P_{\rm sum}\)
+for its full perimeter sum and \(x_i\) for the individual component
+areas, using edge connectivity in a conforming triangulation.
+Interpolate linearly between the following knots.
+\[
+\begin{array}{c|rrrrr}
+x&0&.22&.5&.78&1\\ \hline
+g(x)&0&.75&.69&.35&0
+\end{array}
+\]
+Then
+\[
+ \boxed{P_{\rm sum}\ \ge\ 2cn+.1085\widehat p+.36+\sum_i g(x_i).} \tag{2}
+\]
+Dropping the nonnegative sum and using polygonal approximation with
+exact areas \cite[Section 5]{poly} proves (1).
+
+\lead{Eight pieces.} If the internal length counted once is at most
+\(9.8645\) in these units, the total area \(M\) outside a largest
+component of each label satisfies
+\[
+                     \boxed{M<.22 .}
+\]
+Indeed, put \(r=\sqrt{8/(3\sqrt3)}\). The sum of the gains is at most
+\(2(9.8645)+.8915(16/r)-16c-.36<1.086\).
+Concavity, as in \cite[Section 4]{cells}, gives a lower bound
+\(g(v)+g(1-v)\), \(v=\min(M,1/2)\). This is nondecreasing up to
+\(1/2\) and equals \(1.10\) at \(v=.22\).
+
+\smallnote{AI-assisted research draft with finite arithmetic checks.
+It has not undergone human peer review or formal proof verification.}
+
+\heading{1}{Cells and mergers}
+Give each component its own identity. Use the flat marking convention
+of \cite[Section 2]{wall}, keeping the corners and reducing unbranched
+internal paths to single edges. Use two marks on an isolated cycle.
+For each cell let \(x\) be its area, \(\alpha=\min(x,1)\), and
+\(\psi(\alpha)=2c\alpha+g(\alpha)\). Its full perimeter \(P=V+W\)
+has internal part \(V\) and wall part \(W\). Count \(N\) edges
+including \(j\) on the wall. Let \(l\) count the corners belonging
+to the cell. Each corner fan stays together.
+
+Orient the boundary walks with the cell on the left. For an internal
+edge let \(z_e\) denote its signed area closed by its chord and put
+\(t=\sum_e\max(-1/2,\min(z_e,1/2))\).
+The local inequality to prove after the mergers is
+\[
+ \begin{split}
+ F=P+ct&\ \ge\ \psi(\alpha)+\gamma(6-N-j)+\lambda W+\nu l,\\
+ (\gamma,\lambda,\nu)&=(.088,.1085,.12).
+ \end{split} \tag{3}
+\]
+On summing, the \(t\)'s cancel and \(\sum(6-N-j)\ge0\) by
+\cite[Section 10]{wall}. Also \(\sum l=3\) and \(\sum W=\widehat p\).
+It remains to ensure that the mergers never increase
+\(\sum(P-\psi(\alpha))\). Initially every \(x_i\le1\) and their
+sum is \(n\), so this proves (2).
+
+\lead{Small cells.} Use the elementary rules of \cite[Section 1]{cells}.
+For \(N=2,3,4,5\) the strict upper thresholds on \(x\) are
+\(.145,.01,.005,.0035\). With \(j=2,\ l=1\), raise the last
+three to \(.12,.03,.013\). Merge into a neighbor sharing the most
+length, retaining every interface with third cells. The shared length
+is at least \(4.0805x\). For two edges use \(\sqrt{\pi x}\)
+as in that proof. Otherwise divide the triangle cut bound
+\(b\sqrt{x}\), \(b=\sqrt{2\pi/3}\), by \(N-j\).
+The profile \cite[Section 1]{poly} gives this cut bound up to
+half area. The slopes of \(\psi\) lie between \(c/2\) and \(8.161\).
+
+\lead{One-side components.} For any cell, merge into it any whole
+edge-connected component of its complement of area \(u\le1.1\)
+meeting at most one side in positive length. This removes all
+interfaces inside the component and against the recipient. By reflection
+the saving is at least
+\(\sqrt{2\pi}(\sum_i\sqrt{x_i}+\sqrt u)\) for constituent areas
+\(x_i\). This pays for all the lost terms since
+\(\psi(\min(x,1))\le\sqrt{2\pi}(\sqrt x+x/\sqrt{1.1})\)
+by checking the knots. Rebuild and repeat both rules until neither
+applies.
+
+\heading{2}{Cells with several wall intervals}
+Put \(q=1-c/(2\sqrt\pi)\). Reflection of the edges with negative
+signed area and the path inequalities of \cite[Section 4]{wall} give
+\[
+  P\ge2\sqrt{\pi(x+2(-t)_+)},\qquad
+  V\ge2\sqrt\pi\,|t|,\qquad F\ge W+qV. \tag{4}
+\]
+In particular \(F-\lambda W\ge qP\).
+The perimeter of a connected polygonal cell dominates that of its
+convex hull. This follows by taking the outer walk and shortcutting
+between successive extreme vertices, or by projection and integration.
+It also dominates twice the distance between any two closure points.
+
+\lead{Two or three corners.} The side length is at least
+\(2\sqrt3\,r\) with \(r\) as on page one. At two corners
+\(P\ge4\sqrt3\,r\) and \(N+j\ge6\). At three,
+\(P\ge16/r\) and again \(N+j\ge6\). In each case \(qP>2c+\nu l\).
+
+\lead{Initial ranges.} For \(l\le1\), (4) suffices if \(W\ge4.5\)
+or \(t\le-2.5\). With \(W>0\), the allowance
+\(\gamma(6-N-j)+\nu l\) is at most \(\max(3\gamma,\gamma+\nu)\),
+and always at most \(4\gamma\). At \(x>n/2\) use \(x\ge4\) in
+(4). Thus suppose \(W<4.5,\ x\le n/2\).
+
+\lead{One corner and at least three wall edges.} Only one pair of
+consecutive wall edges meets at a corner, so \(N\ge j+2\).
+In particular the allowance is at most \(-2\gamma+\nu<0\).
+For \(P\ge8\) use \(qP>2c\). If the cell reaches the opposite
+side then \(P\ge6r>7.44\). On \(7.44\le P\le8\) use
+\[
+     F-\lambda W\ge P-4.5\lambda-cP^2/(8\pi)+c\alpha/2
+                      \ge\psi(\alpha)-2\gamma+\nu .
+\]
+Otherwise some side from the corner has two wall intervals separated
+by a mark of degree at least three. Join interior points of those
+intervals by a simple crosscut through the cell. The intervening
+side segment and crosscut enclose a complementary component, even
+when the gap is just a fan at the mark \cite[Section 3]{wall}.
+It meets at most that side, so its area \(u\) exceeds \(1.1\).
+
+For \(u>3\) we get \(V\ge\sqrt{2\pi u}>4\). Otherwise the remaining
+complement has area between \(1\) and \(n-1\), giving
+\(V\ge\sqrt{2\pi(1.1)}+b>4\). In either case \(W\le P-4\).
+For \(4\le P\le8\) use
+\[
+ F-\lambda W\ge (1-\lambda)P+4\lambda-cP^2/(8\pi)+c\alpha/2
+                  \ge\psi(\alpha).
+\]
+The two quadratic tests use only endpoints in \(P\) and knots in
+\(\alpha\).
+
+
+\heading{3}{A chord across the corner}
+We have ordinary cells with \(l=0\) and corner cells with \(j=2,l=1\).
+Use the reflection tests of \cite[Section 3]{gain}. For \(t\ge.5\)
+use \(F\ge 2\sqrt{\pi\alpha}+c/2\). Otherwise if some \(z_e>1/2\), then \(F\ge 2\sqrt{\pi(\alpha+1-2t)}+ct\).
+These pay the entire allowance, including \(\lambda W\). For
+\(N+j\ge15\) in the ordinary case and \(N+j\ge17\) at a corner,
+(4) suffices. Test the knots and the endpoints of the corresponding
+\(t\) intervals, splitting at zero when needed.
+
+\lead{Corner data.} Join the far ends of the two wall segments of
+lengths \(u,v\). Write \(d\) for their distance and \(Z\) for the
+area of the triangle. Set
+\[
+  W=u+v,\qquad Z=\tfrac{\sqrt3}4uv,\qquad
+  \zeta=Z/W^2\le\sqrt3/16<.108254,\qquad
+  d=W\sqrt{1-4\sqrt3\,\zeta}.
+\]
+In particular \(V\ge d\ge W/2\). The open chain of internal paths
+with any other closed walks inserted by translation has endpoints
+at distance \(d\). Reflect negative internal caps as in (4).
+Closing by the chord gives signed area at least
+\(\alpha+2(-t)_+-Z\), so
+\[
+ V\ge b\sqrt\alpha,\qquad V^2\ge2\pi(\alpha+2(-t)_+-Z).
+\]
+For the second use the path estimate of \cite[Section 4]{wall}.
+
+\lead{Weighted polygon.} The internal chords and the chord across
+the corner form a polygon of \(N-1\) edges with signed area at least
+\(X=\alpha-t-Z\), since the upper clipping is inactive. If there
+are two edges, \(X\le0\). Otherwise, for \(X\ge0\), the weighted
+polygon inequality of \cite[Section 1]{wall} with weight \(1-\rho\)
+on the closing chord and one elsewhere gives
+\[
+                  V\ge2\sqrt{KX}-(1-\rho)d+\Delta . \tag{5}
+\]
+Here \(\Delta\) is the sum of the internal lengths minus their
+chord lengths. With \(E\) an upper bound for each internal length,
+\[
+               \Delta\ge 6t^2/(VE^2)
+\]
+by Cauchy--Schwarz and \(6z_e^2\le\ell_e^3(\ell_e-d_e)\)
+for length \(\ell_e\) and chord \(d_e\).
+We may take \(E=V\). Alternatively put the discount on any one
+internal chord. Adding back its deficit with coefficient \(1-\rho\)
+and the others with coefficient one gives
+\(\rho\ell_e\le V+d-2\sqrt{KX}\).
+
+\heading{4}{An auxiliary triangle}
+The closing chord in (5) can be long even for a small remaining
+area \(X\). Replace it by the two legs of an isosceles triangle
+of height \(H\ge0\) pointing away from the internal chain in the
+signed sense, so the area increases by \(dH/2\). Crossings are
+allowed. Now there are \(N\) edges. Discount both new legs using
+weight \(1-\rho\) and use unit weight on the other chords. Thus
+whenever \(X+dH/2\ge0\),
+\[
+ \boxed{\displaystyle V\ge2\sqrt{K(X+dH/2)}
+             -(1-\rho)\sqrt{d^2+4H^2}+\Delta .} \tag{6}
+\]
+We use (6) for \(N\ge4\). It suffices that a single height and
+discount work on each box tested by this method.
+
+\lead{Parameters.} Use the weights of \cite[Section 9]{wall}.
+For \(s=1,2\) discounted edges out of \(k\), take
+\(a=\pi(1-i/24)/k\) for \(s=2\), \(0\le i<24\).
+For \(s=1\) interpolate \(a\) from \(\pi/k\) to
+\(\pi/(2(k-1))\) in 24 equal steps. Put
+\[
+   v=\frac{\pi-(k-s)a}s,\qquad
+   1-\rho=\frac{\cos v}{\cos a},\qquad
+   K=(k-s)\tan a+s\frac{\sin v\cos v}{\cos^2 a}.
+\]
+The ordinary cells also use the weights with \(s=j\ge3\) as in the
+same reference. For (6) suggest \(H\) by half the mean lower
+vertex chord length times \(\tan v\), rounding down at each step.
+
+\lead{Box test.} A failure of (3) implies
+\[
+       P<P_*=\psi(\alpha)+\gamma(6-N-j)+\lambda W+\nu l-ct.
+\]
+For the basic tests use \cite[Sections 7--9]{wall}, including the
+interior hexagon estimate in \cite[Section 3]{cells}. It applies on
+the stated local range since \(g(\alpha)\le1.64(1-\alpha)\)
+there. At a corner use one combined wall edge in those chord tests,
+retaining \(N,j\) in \(P_*\). Bound \(W-d\) from below by \(W\)
+times an affine minorant of \(1-\sqrt{1-4\sqrt3\zeta}\).
+The next section gives the rounding details for (6).
+All tests hold on entire boxes, using separately concave lower
+differences and checking vertices. In particular the signs of \(t\)
+and the linear pieces of \(g\) are fixed on a box.
+
+\heading{5}{Verifying the cover}
+Use units \(10^{-8}\) and round outward. Set
+\(A_-=6.92820323<4\sqrt3<A_+=6.92820324\).
+For \(d\) use the lower bound \(W\sqrt{1-A_+\zeta}\).
+For the basic tests bound \(d\) above using
+\(\sqrt y\le(y+s^2)/(2s)\) on \(y=1-A_-\zeta\),
+choosing \(s>0\) close to the root at the middle grid point in
+\(\zeta\). This gives the minorant in Section 4.
+
+\lead{Additional test (6).} Bound \(V\) above by the maximum
+\(\bar V\) of \(P_*-W\) at vertices. To bound \(E\), use \(\bar V\)
+and, if \(\min X>0\), the last test of Section 3 with a vertex
+maximum for \(P_*-W+d\) using the affine upper bound on \(d\).
+Use the vertex minimum of \(X\), rounding both \(K\) and
+\(\rho\) down. A nonpositive numerator already excludes a failure.
+Write \(\bar E\) for the smallest upper bound. For \(t_0\) the
+middle grid point, replace \(\Delta\) by
+\(6t_0(2t-t_0)/(\bar V\bar E^2)\).
+
+The lower radicand \(X+WH\sqrt{1-A_+\zeta}/2\) is separately
+concave. For \(W\) fixed at either endpoint, majorize the leg sum
+by the same affine rule for \(y=W^2(1-A_-\zeta)+4H^2\). Use zero
+if \(W=H=0\). Thus interpolation in \(\zeta\) is valid at both
+endpoint values of \(W\). Then interpolate in \(W\) using convexity
+of the actual leg sum. The other two variables enter affinely
+before taking the square root. This proves the test on the box.
+
+\lead{Reproduction.} Run \src{python3 checks/triangle\_corners.py}.
+Use \(N\le14,\ N>j,\ N\ge2\). Ordinary cells need only \(0\le j\le6\)
+since \(N+j\ge15\) otherwise. Split at the knots with the merger
+cutoffs, at zero in \([-2.5,.5]\) for \(t\), with \(0\le W\le4.5\)
+and \(0\le\zeta\le.108254\). Fix \(W=0\) if \(j=0\) and \(\zeta=0\)
+off the corners. Bisect a longest interval after multiplying widths
+in this order by \(10,14,5,62\), taking the first in a tie.
+There are 2,185 ordinary and 2,300 corner boxes, including 252 uses
+of (6). This proves (3) and the theorem. \closer
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{poly} Companion note, \emph{Equal areas in polygons}.
+\bibitem{wall} Companion note, \emph{A finite honeycomb inequality for regular polygons}.
+\bibitem{cells} Companion note, \emph{A perimeter cost for disconnected pieces}.
+\bibitem{gain} Companion note, \emph{Sharper wall estimates with disconnected pieces}.
+\end{thebibliography}
+\endgroup
+\end{document}
+

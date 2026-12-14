@@ -1,0 +1,592 @@
+\documentclass[11pt,letterpaper]{article}
+\newcommand{\runningtitle}{THE HONEYCOMB TERM IN A REGULAR POLYGON}
+\input{proofstyle}
+\hypersetup{pdftitle={A finite honeycomb inequality for regular polygons},
+ pdfsubject={A positive boundary correction at every side and piece count}}
+\newcommand{\Om}{\Omega}
+\newcommand{\ga}{\gamma}
+\newcommand{\la}{\lambda}
+\newcommand{\Tt}{\Theta}
+\newcommand{\ph}{\widehat p}
+\newcommand{\wh}{\widehat s}
+\newcommand{\pos}[1]{(#1)_+}
+\begin{document}
+\opening{RESEARCH DRAFT}{A finite honeycomb inequality\\for regular polygons}
+Let \(P_{m,n}(s)\) denote the minimum sum of full perimeters in a regular
+\(m\)-gon of side \(s\) partitioned into \(n\) measurable regions of equal
+area. We use De Giorgi perimeter and allow disconnected regions. Write
+\(A,p\) for the polygon's area and perimeter and put
+\[
+ H=2\,12^{1/4},\qquad h=\sqrt{A/n}.
+\]
+The perimeter of a regular hexagon of area one is \(H\). The sum for
+\(n\) regular hexagons of area \(A/n\) is therefore \(H\sqrt{An}\).
+
+\lead{Theorem.} For all \(m\ge3\) and \(n\ge2\),
+\[
+ \boxed{\displaystyle
+ P_{m,n}(s)\ \ge\ H\sqrt{An}+\frac p{10}
+   -\min\left\{\frac{4(m-3)}{25},\frac12\right\}h.} \tag{1}
+\]
+In particular, for every such pair,
+\[
+             P_{m,n}(s)>H\sqrt{An}+.04p . \tag{2}
+\]
+For \(n\ge6\) this follows from \(p/h\ge2\sqrt{\pi n}\).
+For \(2\le n\le5\) we prove the stronger \(P_{m,n}(s)>H\sqrt{An}+.1p\).
+
+\lead{Unit square.} With the upper estimate in \cite{rows}, this gives
+\[
+ \boxed{\displaystyle
+     .4-\frac{.16}{\sqrt n}\ \le\ P_{4,n}(1)-H\sqrt n\ <\ 1.5 .}
+ \tag{3}
+\]
+For any fixed regular polygon the lower limit of the excess is at least
+one tenth of its perimeter. In the unit square the upper limit is below
+\(1.418\). These bounds leave open the existence of a limit. The companion
+note \emph{A perimeter cost for disconnected pieces} improves .4 in (3) to .416.
+
+\lead{Idea of the proof.} Following Hales \cite{hales}, we truncate the
+signed areas between interfaces and their chords. Two neighboring cells
+give opposite contributions. A weighted polygon inequality lets us keep
+track of long edges and the cost of replacing chords by paths. We use
+one graph count for few sides, and a second that charges the total turn
+of the wall, always \(2\pi\).
+
+\smallnote{AI-assisted research draft. The proof includes its local
+inequalities and a reproducible integer calculation in
+\src{checks/regular\_wall.py}. The mathematical arguments and finite
+calculations have not undergone human peer review or formal verification.}
+
+\heading{1}{An inequality for a weighted polygon}
+Let a closed polygonal walk have \(N\ge3\) edge lengths \(d_i\) and signed
+area \(Q\). It may cross itself. Give the edges weights \(0\le b_i\le1\).
+For \(0<z\le1\), put \(u_i=\arccos(zb_i)\) and
+\[
+ g(u)=u-\sin u\cos u,\qquad K(z)=\frac{\pi-\sum_i g(u_i)}{z^2}.
+\]
+Whenever \(K(z)>0\),
+\[
+             \sum_i b_i d_i\ \ge\ 2\sqrt{K(z)\pos Q}. \tag{4}
+\]
+
+\lead{Proof.} First take all weights positive. Fix weighted length one.
+After fixing one vertex the signed area has a positive maximum by
+compactness. Omit zero edges of a maximizer, retaining the weights
+of its positive edges. For this shorter list the same polygon is still
+a maximizer, since zero edges can be reinserted. At least three edges
+remain. Scaling makes the length gradient nonzero and gives
+multiplier \(q=2Q>0\). Translation invariance supplies stationarity
+at the fixed vertex.
+
+Write \(J\) for positive quarter-turn. At the vertex between successive
+edge vectors \(a,b\) of weights \(b_a,b_b\), stationarity gives
+\[
+             J(a+b)/2=q\big(b_b b/|b|-b_a a/|a|\big).
+\]
+Thus the midpoint of each edge plus \(q\) times its weight times the
+left unit normal is the same point \(O\) for every edge. All vertices
+lie on one circle of radius \(R_0\) about \(O\). Each edge subtends a
+positive central angle \(2u_i\) smaller than \(\pi\), with
+\(\cos u_i=q b_i/R_0\). The sum of these half-angles is \(k\pi\) for
+an integer \(k\ge1\).
+
+Set \(z_*=q/R_0\), which can exceed one for a shortened list. With sums
+over that list, weighted length one gives
+\[
+ \frac1{4Q}=\frac{\sum_i\sin u_i\cos u_i}{z_*^2}
+     =\frac{k\pi-\sum_i g(u_i)}{z_*^2}.
+\]
+For variable \(z\) with \(zb_i<1\), the derivative of
+\((k\pi-\sum_i g(\arccos(zb_i)))/z^2\) is
+\(2(\sum_i\arccos(zb_i)-k\pi)/z^3\). Hence this expression has its
+maximum at \(z_*\), including endpoints by continuity. At the test value
+\(z\le1\), replacing \(k\) by one and restoring omitted terms can only
+decrease it. This proves (4) by scaling. Let positive weights tend to
+zero for the remaining cases. \closer
+
+\lead{Equal weights.} Taking \(b_i=1,\ z=\cos(\pi/N)\) gives
+\(K=N\tan(\pi/N)\). Taking \(j\) weights smaller than one will control
+the total length of any \(j\) specified edges.
+
+\heading{2}{The partition graph and its marks}
+Scale the polygon to area \(n\), perimeter \(\ph=p/h\) and side length
+\(\wh=s/h\). First suppose \(n\ge6\). By the polygonal density and area
+correction of \cite[Section 5]{poly}, it is enough to treat polygonal
+partitions of exact areas with one label in a neighborhood of each corner.
+Use a conforming triangulation. Treat each component connected across edges
+as one cell. The triangles at each corner form a single fan, so that
+corner still belongs to one cell. Give each cell its own identity.
+In any merger retain all interfaces with cells outside the merger.
+The corner property persists.
+
+Write \(x,P,W\) for the area, full perimeter and wall length of a cell,
+and set
+\[
+ \alpha=\min(x,1),\quad V=P-W,\quad c=12^{1/4},\quad H=2c,\quad
+ \ga=.08,\quad \la=.10,\quad \mu=.1559 .
+\]
+Initially \(\sum\alpha=n\), even for disconnected labels. We will
+perform mergers that never increase \(\sum(P-H\alpha)\).
+
+\lead{Marks.} Include the polygon's outer wall and all edges separating
+cells. Suppress degree-two vertices, retaining the full paths between
+marks. There are two conventions.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item In the \emph{flat} convention, retain all \(m\) corners as marks.
+Each wall edge is straight.
+\item In the \emph{turning} convention, used only for \(m\ge7\), suppress
+corners too. A single wall edge can include several turns.
+\end{itemize}
+Keep two marks on each isolated cycle lacking other vertices. If a cell
+has just one edge, mark its initial point again, adding one zero edge to
+this cell alone. Count \(N\ge2\) edges on all boundary walks of the cell,
+including \(j\) wall edges. Follow the same face sector at each vertex
+in cyclic order, even at a repeated visit by the same face. Let \(\Tt\) be the total turn strictly inside
+these wall edges in the turning convention. Put \(\Tt=0\) in the flat one.
+A cell with no internal edge occupies the whole polygon.
+
+\lead{Elementary mergers.} A cell sharing length at least \(cx\) with a
+neighbor can be merged into it. This decreases \(\sum P\) by at least
+\(2cx\) and \(\sum\alpha\) by at most \(x\). Apply this to
+\[
+           N=2,\quad x<\pi/c^2,\qquad\text{or}\qquad
+           3\le N\le5,\quad x<.01 .
+\]
+In the first case without a wall edge, one of at most two neighbors
+shares at least \(\sqrt{\pi x}\) by isoperimetry. With one straight wall
+edge the rest has length at least \(P/2\), all against one neighbor.
+For a turning edge, use Section 3. In the second case the relative
+profile gives \(V\ge2\sqrt{2/(3\sqrt3)}\sqrt x\) by evaluating its ratio
+to \(\sqrt x\) at half area \cite[Sections 1--2]{poly}. Division by five
+still gives more than \(cx\). Rebuild the graph after every merger.
+
+\heading{3}{Cells with separated wall contacts}
+\lead{Profile for the turning convention.} For \(n\ge6,\ m\ge7\), the
+relative perimeter of any portion of area \(0<x\le n/2\) is at least
+\[
+                        2\sqrt{\min(x,1)}. \tag{5}
+\]
+By \cite[Sections 1--2]{poly} the relative profile increases up to half
+area, and its ratio to the square root of area is nonincreasing. Thus it
+suffices to check area one at \(n=6\). Scaling gives the other \(n\).
+For \(b=\tan(\pi/7)/(\pi/7)\), the squared cut candidates are at least
+\(24G(v)/\pi\) for
+\[
+ G(v)=v\cot(v)/b+v^2-\pi v/3,\qquad 0\le v\le\pi/2 .
+\]
+Indeed \(\tan(\pi/m)/(\pi/m)\le b\) in the profile formula. The value at
+zero is continuous. The function is convex since
+\((v\cot v)''=2\csc^2v(v\cot v-1)\ge-2\), using
+\(v\ge\sin v\cos v\). The tangent at \(.792366\) exceeds \(\pi/6\)
+at both endpoints. This proves (5) and supplies the two-edge merger
+for a turning wall edge.
+
+\lead{Additional merger.} In the turning convention, take the complement
+of any one cell within the polygon. Use edge-connected components of the
+remaining triangles, ignoring their labels. Each such component has its
+entire relative boundary against the chosen cell. If its area \(u\)
+is at most one, merge the whole component into that cell. The decrease
+of \(\sum\alpha\) is at most \(u\), and at least
+\(2\sqrt u\ge cu\) of contact length disappears by (5).
+Repeat this and the elementary mergers until none applies. The number
+of cells decreases strictly.
+
+\lead{Consequence.} Except for a cell owning the whole wall, \(j\ge2\)
+in the turning convention implies \(V\ge4\) and \(N\ge2j\).
+Indeed, join interior points of two of the cell's wall edges by a
+simple crosscut through its interior, using paths through open triangles
+and shared edges. Both open wall arcs contain a mark of degree at least three. Artificial
+wall marks occur only on the excluded isolated outer cycle. Thus each
+side of the crosscut contains a triangle of another cell. Even if two wall intervals meet at just
+one marked vertex, that vertex has an intervening sector of another
+cell, since its degree is at least three. Components on opposite sides
+cannot connect across the crosscut. There are thus at least two
+complementary components, each of area greater than one. The other
+side of each component also has area greater than one, so (5) gives
+at least two internal length units per component. Finally each wall edge
+is followed by an internal edge in the cell's oriented walks, proving
+the count of marks.
+
+A cell owning the whole wall has \(W=\ph\ge2\sqrt{6\pi}\) and is
+handled directly below.
+
+\heading{4}{Signed areas and reflection}
+Orient all walks with the cell on the left. For an edge \(e\), let \(z_e\)
+denote its signed area closed by its chord. Define
+\[
+ \tau(z)=\max(-1/2,\min(z,1/2)),\qquad
+ t=\sum_{e\ {\rm internal}}\tau(z_e),\quad
+ Z=\sum_{e\ {\rm wall}}z_e,\quad F=P+ct .
+\]
+Opposite occurrences of an internal edge cancel in \(\sum t\).
+The goal in both marking conventions is
+\[
+ \boxed{F+\mu\Tt\ \ge\ H\alpha+\ga(6-N-j)+\la W.} \tag{6}
+\]
+
+\lead{Path estimates.} A path of length \(\ell\) with chord length \(d\)
+and signed chord area \(z\) satisfies
+\[
+ |z|\le\ell^2/(2\pi),\qquad
+ |\tau(z)|\le\ell/(2\sqrt\pi),\qquad
+                   6z^2\le\ell^3(\ell-d). \tag{7}
+\]
+For the first, reflect in the chord and return along the reflected
+path. Apply planar isoperimetry to the doubled walk. For signed
+areas, split at crossings into simple loops and sum the bounds, using
+the sum of squares inequality. Overlaps follow by perturbation. Use any
+line through the endpoint when the chord vanishes. The second estimate
+uses \(\min(\ell^2/(2\pi),1/2)\). For the third, use constant speed on
+\([0,1]\) and coordinates \((u,v)\) with horizontal chord on \(v=0\).
+Then
+\[
+ |z|\le\ell\int_0^1|v|\,ds\le\ell\|v'\|_2/\sqrt{12},\qquad
+ \|v'\|_2^2=\ell^2-\|u'\|_2^2\le\ell^2-d^2 .
+\]
+Integrate \(|v|\) by parts against \(s-1/2\) for the middle estimate.
+
+\lead{Reflection.} Reflect every internal edge with \(z_e<0\) in its
+chord, preserving traversal from start to end. Total signed area
+increases by at least \(2y\), where
+\(y=\sum_{\rm internal}\pos{-\tau(z_e)}\ge\pos{-t}\).
+Isoperimetry for the walks and (7) give
+\[
+ P\ge2\sqrt{\pi(\alpha+2y)},\qquad V\ge2\sqrt\pi\,|t|,\qquad
+ F\ge W+\left(1-\frac c{2\sqrt\pi}\right)V . \tag{8}
+\]
+In the turning case with \(j=1\), replace the wall edge by its chord
+after this reflection. The remaining paths have total length \(V\).
+Translate any additional closed walks to a common mark on the open
+chain and insert them there. The first estimate in (7) for the resulting
+path gives
+\[
+            V^2\ge 2\pi\big(\alpha+2\pos{-t}-Z\big). \tag{9}
+\]
+
+\heading{5}{Reducing the ranges}
+\lead{Multiple turning edges.} If \(W\ge4.5\) then
+\((1-\la)W>H+4\ga\), enough by (8). For several wall edges in the
+turning convention, Section 3 now gives \(V\ge4\), \(6-N-j\le0\).
+For \(P\ge8\), use \(F-\la W\ge(1-c/(2\sqrt\pi))P>H\).
+For \(4\le P\le8\), (8) and \(W\le P-4\) give
+\[
+ F-\la W\ \ge\ .9P+.4-\frac{cP^2}{8\pi}+\frac{c\alpha}2
+            \ \ge\ H\alpha.
+\]
+Check the endpoints in \(P\) by concavity, with \(\alpha=1\) hardest.
+We are left with \(j\le1\) in the turning convention.
+
+\lead{Clipping.} If \(t\le-2.5\), (8) gives
+\(F\ge W+(2\sqrt\pi-c)2.5>W+H+4\ga\).
+For \(t\ge.5\), use \(F\ge2\sqrt{\pi\alpha}+c/2\).
+If a positive internal cap exceeds \(1/2\), then \(y\ge1/2-t\), so use
+\[
+ F\ge 2\sqrt{\pi(\alpha+1-2t)}+ct
+              \qquad(-2.5\le t\le.5).
+\]
+In the last two tests the right sides exceed \(H\alpha+3\ga+.45\),
+enough also when \(j=0\), since \(4\ga<3\ga+.45\).
+In the turning convention we may assume \(x\le n/2\), since otherwise
+\(x\ge3\) and the reflection estimate
+\(2\sqrt{\pi(3+2\pos{-t})}+ct\) suffices.
+These comparisons use just the endpoints of \(0\le\alpha\le1\) and
+the indicated \(t\)-intervals by concavity, splitting at zero.
+
+\lead{Chord polygon.} Replace all edges by their chords. Join the resulting
+walks by translation at any one mark of each, without adding an edge.
+The signed polygonal area is at least
+\[
+                         X=\alpha-t-Z, \tag{10}
+\]
+because now \(z_e\le\tau(z_e)\) internally. In particular \(X\le0\)
+if \(N=2\). When \(N+j\ge15\), it suffices to use (8) alone.
+Indeed \(2\sqrt{\pi(\alpha+2\pos{-t})}+ct\ge
+H\alpha-9\ga+.45\) by the endpoint tests just described.
+
+Thus the flat calculation can take \(0\le j\le6\), since \(N\ge j+1\)
+for a proper cell. In this convention \(Z=0\). With \(j=0\) the two
+conventions give the same inequality.
+
+\heading{6}{How much area can the wall enclose?}
+The remaining turning cells have one wall edge of length \(W>0\)
+and chord length \(d\). Put \(\zeta=Z/W^2\). The polygon is convex, so
+\(0\le\zeta\le1/(2\pi)<.16\) by (7). Write \(x_0=\pi/m\), \(r\) for
+the scaled inradius and \(k\) for the number of turns on this edge.
+Then \(\Tt=2kx_0\) and \(\wh=2r\tan x_0\).
+
+\lead{At most one corner.} For \(k=0\) use the flat calculation, since
+\(Z=\Tt=W-d=0\).
+For \(k=1\), let the two wall lengths be \(a,b\). Then
+\(2Z=ab\sin(2x_0)\), so
+\[
+ \zeta\le\sin(2x_0)/8<.098,\quad
+ \Tt\ge 8\zeta+85\zeta^3+2400\zeta^5,\quad
+ W-d\ge8\zeta^2 W . \tag{11}
+\]
+Use the first three terms of \(\arcsin(8\zeta)\). For the last
+inequality, \(W^2-d^2=4Z\tan x_0\) and \(\tan x_0\ge4\zeta\).
+
+\lead{Several corners.} For \(k\ge2\) we use
+\[
+ \begin{aligned}
+ \zeta&\le W\max\{.064,\ .0697(1-3.5\zeta^2)\},\\
+ \Tt&\ge 9\zeta+30\zeta^3,\qquad W-d\ge6\zeta^2 W .
+ \end{aligned}\tag{12}
+\]
+The chord bound is (7). For the others put \(s_i\) equal to the
+arclength parameters of the \(k\) turns. Twice the cap area is the
+integral of the cross product of two unit tangents over ordered pairs
+of parameters. For \(l\) intervening corners the integrand is
+\(\sin(2lx_0)\le l\sin(2x_0)\). Therefore
+\[
+ \zeta\le\frac{\sin(2x_0)}{2W^2}\sum_i s_i(W-s_i)
+ \le\frac{k\sin(2x_0)}{8}
+    \left(1-\frac{(k^2-1)\wh^2}{3W^2}\right).
+ \tag{13}
+\]
+The last step uses the sum of squared deviations from the mean for
+equally spaced points. Since \(W\le(k+1)\wh\), the parenthesis is
+at most \(2(k+2)/(3(k+1))\). For \(k=2,3\) this gives respectively
+\(\Tt\ge2\arcsin(4.5\zeta)\) and
+\(\Tt\ge3\arcsin(3.2\zeta)\). For \(k\ge4\), \(\Tt\ge10\zeta\).
+Using \(\arcsin v\ge v+v^3/6\) and \(\zeta\le.16\) proves the angle
+bound in (12).
+
+\heading{7}{The wall cap and the internal chord loss}
+\lead{Completing (12).} Use \(\sin(2x_0)=\wh\cos^2 x_0/r\)
+in (13). Maximize \(v(1-(k^2-1)v^2/3)\) over \(v=\wh/W\ge0\).
+Since \(r^2=n/(m\tan x_0)\), we obtain
+\[
+ \zeta\le
+ \frac{W\cos^2 x_0}{12r}\frac{k}{\sqrt{k^2-1}}
+ \le \frac{W}{12}\sqrt{\frac{\pi}6}
+            \frac{k}{\sqrt{k^2-1}}\,\cos^{3/2}x_0 .
+\]
+For \(k\ge3\) the coefficient is below \(.064\). For \(k=2\) it
+is at most \(.0697\cos^{3/2}x_0\). Here \(x_0\ge2.25\zeta\)
+from Section 6. On \(0\le x_0\le.45\) we have
+\(\cos^{3/2}x_0\le1-.7x_0^2\), by cubing
+\(1-x_0^2/2+x_0^4/24\) and comparing with \((1-.7x_0^2)^2\).
+This proves (12).
+
+\lead{Internal chord loss.} For \(N\ge3\) let \(e\) bound the longest
+internal path. The deficit \(\Delta\) of the total length of internal
+chords below \(V\) satisfies
+\[
+             \Delta\ge\frac{6t^2}{e^2V} . \tag{14}
+\]
+Indeed (7) and Cauchy--Schwarz give
+\(6t^2\le\Delta\sum_{\rm internal}\ell_i^3\le\Delta e^2V\).
+Use (4) with \(j\) wall weights \(1-\rho\) and all others one.
+Write \(D\) for the sum of the wall chord deficits. For \(X\ge0\),
+\[
+   P\ \ge\ 2\sqrt{K X}+\rho W+(1-\rho)D+\Delta . \tag{15}
+\]
+For \(j=0\) we can just take all weights one. With a single internal
+edge of weight \(1-\rho\), all others one, (4) also gives
+\(P\ge2\sqrt{K X}+\rho\ell_i\) for that edge, since each path has
+length at least its chord. This supplies \(e\) in (14).
+
+\lead{The choices in (4).} For \(q\) equal discounted weights take
+\[
+ u\in\left[\pi\max\{0,(2-q)/(2(N-q))\},\,\pi/N\right],\quad
+ v=\frac{\pi-(N-q)u}{q},\quad z=\cos u,\quad
+ 1-\rho=\frac{\cos v}{\cos u}.
+\]
+Thus \(K=(N-q)\tan u+q\sin v\cos v/\cos^2 u\).
+Here \(1\le q<N\). The right endpoint gives equal weights.
+Use the endpoints and 23 equally spaced interior values, omitting
+\(K=0\). For \(j=0\), taking \(q=1\) is also valid in (15) since
+the weighted chord sum is at most the ordinary one.
+
+\heading{8}{Checking one box of parameters}
+\lead{The interior hexagon.} For \(N=6,\ j=0,\ \alpha\ge.99,\ |t|\le.02\)
+suppose \(P<c(2\alpha-t)<3.76\). Here \(X=\alpha-t\ge.97\).
+For one discounted edge take \(u=2\pi/15\), giving
+\(\rho>.45,\ K>2.74\). Then every internal path has length below
+\(1.2\), since \(2\sqrt{2.74\cdot.97}+.45(1.2)>3.76\).
+Hence \(\Delta\ge t^2\) by (14). Using equal weights in (15) gives
+\(P\ge2c\sqrt X+t^2\). But
+\[
+ c(1-\sqrt X)^2
+ \le\frac{2c\big((1-\alpha)^2+t^2\big)}{(1+\sqrt{.97})^2}
+ \le c(1-\alpha)+t^2 .
+\]
+This contradicts \(P<c(\alpha+X)\), proving (6) on the stated box.
+
+\lead{The general test.} Take boxes in \((\alpha,t,W,\zeta)\), splitting
+the sign of \(t\). Use \(Z=\zeta W^2\) and \(\zeta=0\) in the flat
+convention. To contradict failure of (6), use the upper threshold
+\[
+  P<P_*:=H\alpha+\ga(6-N-j)+\la W-ct-\mu T .
+\]
+Here \(T\) is zero for flat marks. For (11) or (12), use the lower
+polynomial for the angle, replacing each nonlinear power of \(\zeta\)
+by its tangent at the box midpoint. Similarly bound \(D\) from below
+by \(D_*\), using the tangent to \(\zeta^2\) times \(8W\) or \(6W\).
+For flat marks use zero.
+
+It suffices that any one of these upper comparisons hold on the box.
+\[
+ \begin{array}{ll}
+   P_*-W\le 2\sqrt\alpha &\text{turning, by (5)},\\
+   P_*\le2\sqrt{\pi(\alpha+2\pos{-t})} &\text{by (8)},\\
+   P_*-W\le2\sqrt\pi\,|t| &\text{by (8)},\\
+   P_*-W\le\sqrt{2\pi(X+|t|)} &\text{turning, by (9)} .
+ \end{array}
+\]
+Each right side minus the left side is concave in each variable
+separately, since \(X=\alpha-t-\zeta W^2\) is. Thus one common comparison
+at all vertices suffices. Require nonnegative radicands, also checked
+at vertices. For \(N=2\), a strictly positive lower bound on \(X\)
+also suffices.
+
+\heading{9}{The finite calculation}
+For \(N\ge3\) and \(X\ge0\), use (15) and test
+\[
+  P_*-\rho W-(1-\rho)D_*-\Delta_*\ \le\ 2\sqrt{KX}. \tag{16}
+\]
+Try \(\Delta_*=0\) first. For a second test let \(p_0,V_0\) bound
+\(P_*,P_*-W\) above and \(X_0\) bound \(X\) below, using the vertices.
+From Section 7 we can take
+\[
+ e=\min\left\{V_0,\min_{\rho>0}\frac{p_0-2\sqrt{KX_0}}{\rho}\right\},
+ \qquad \Delta_*=\frac{6t_0(2t-t_0)}{e^2V_0}.
+\]
+Use single-edge weights in this minimum and the midpoint \(t_0\) of the
+signed interval. Every numerator in the bound on \(e\) must be positive since
+\(V>0\). Thus rounding \(\rho\) down gives a safe upper bound, and a
+nonpositive numerator excludes the box. Otherwise \(\Delta_*\le\Delta\) by (14). Test (16) at all vertices with
+one common weight choice. This works by separate concavity as before.
+
+\lead{Cover.} Start with \(0\le\alpha\le1\), increasing the lower endpoint
+to \(.906\) when \(N=2\) and \(.01\) when \(3\le N\le5\), by Section 2.
+Use \([-2.5,0]\) and \([0,.5]\) for \(t\), \(0\le W\le4.5\), and
+the ranges for \(\zeta\) in Section 6. Use \(W=0\) when \(j=0\).
+Discard a box violating the first bound in (12) even at the smallest
+\(\zeta\) and largest \(W\). If no test succeeds, bisect a longest
+weighted interval with respective weights \(10,14,5,40\).
+
+\lead{Rounding.} The checker computes (4) by integer interval arithmetic
+on a \(10^{-44}\) grid. Use \(10^{-8}\) units for the cover, rounding
+\(P_*\) up and \(X,D_*,\Delta_*,\rho,K,\pi\) down. Lowering \(\rho\)
+is safe since \(D_*\le W\). Midpoints can round down. Square the positive
+parts of left sides for comparisons with square roots, and round \(e\)
+up using integer square roots.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Wall edges \(j\) & 0&1&2&3&4&5&6\\\midrule
+Flat boxes&87&193&175&136&104&57&27\\\bottomrule
+\end{tabular}
+\end{center}
+With \(j=1\) the turning tests give 460 boxes for (11) and 1,798 for (12).
+For the full calculation run \src{python3 checks/regular\_wall.py}. This verifies
+3,037 terminal boxes, including the local ones. It uses
+\(N=\max(2,j+1),\ldots,16\).
+Section 5 already covers \(N+j\ge15\). This finishes (6).
+
+\heading{10}{Euler's formula and the perimeter sum}
+Write \(a,b,l\) for the numbers of cells, graph components and isolated
+cycles with two retained marks. Let \(s_0=m\) for flat marks and \(s_0=0\)
+for turning marks. Take \(Y=\sum_{\deg v\ge3}(\deg v-3)\). The degree
+sum and Euler's formula give the number of actual edges
+\[
+                      E=3(a-b)+s_0+2l-Y .
+\]
+There are no bridges since the faces on opposite sides of each edge
+are distinct, counting the exterior. A one-edge cell uses a loop at a
+vertex of degree at least four. At degree three the remaining edge would
+be a bridge. At degree \(d\ge4\) there are at most \(d/2\le2(d-3)\)
+loops. A loop bounds at most one such cell. Thus at most \(2Y\) zero
+edges have been added to the local counts.
+
+Each wall edge contributes once to \(\sum N\) and once to \(\sum j\).
+It follows that
+\[
+                    \sum(6-N-j)\ge6b-2s_0-4l .
+\]
+With flat marks \(l\le b-1\), giving at least \(6-2m\).
+With turning marks we get at least 6 unless the whole wall is an
+isolated cycle. Even then \(l\le b\), and the wall cell, with \(N,j\ge2\),
+has unused margin in (6) at least
+\(.9\ph-H-2\ga>4\ga\). This pays for the possible shortfall.
+
+\lead{Summation.} In (6), \(\sum t=0\) and \(\sum W=\ph\).
+Flat marks give
+\(\sum(P-H\alpha)\ge .1\ph+.48-.16m\).
+Turning marks use \(\sum\Tt\le2\pi\) and give
+\[
+      \sum(P-H\alpha)\ge .1\ph+.48-2\pi\mu>.1\ph-.50 .
+\]
+Use flat marks for \(m\le6\) and turning marks for \(m\ge7\).
+All mergers decreased or preserved the sum on the left. Its initial
+value was the total perimeter minus \(Hn\). Passing to general
+partitions and scaling back proves (1) for \(n\ge6\).
+
+\lead{Two through five pieces.} Put \(y=\sqrt{m\tan(\pi/m)}\).
+At area \(n\) the inradius is \(\sqrt n/y\). Let \(D\) be the least
+internal length at inradius one. The companion proofs give
+\(D\ge .964n\), as detailed on the next page. Thus
+\[
+       P_{m,n}(s)/h-.1\ph
+       =2\sqrt n(.9y+D/y)\ \ge\ 4\sqrt{.9nD}\ >\ Hn ,
+\]
+since \(.9(.964)>\sqrt3/2\). This proves both assertions. \closer
+
+\heading{11}{Small-count inputs and references}
+Here are the lower bounds on \(D\) used in Section 10. Each uses
+inradius one. They are intentionally rounded down.
+
+\begin{center}
+\begin{tabular}{@{}crl@{}}
+\toprule
+\(n\)& Lower bound on \(D\) & Source for the bound\\\midrule
+2&\(2\)& \cite[Section 2]{poly}\\
+3&\(3\)& \cite[Sections 3--4]{poly}\\
+4&\(3.94\)& \cite{tri,four,regfour}\\
+5&\(4.82\)& \cite{square,five,reduce}\\\bottomrule
+\end{tabular}
+\end{center}
+
+For two pieces, in the odd case use \(t\cot t+t^2\ge1\) for
+\(0\le t\le\pi/6\). Indeed \(\sin t-t\cos t=\int_0^t z\sin z\,dz
+\le t^2\sin t/2\). The three-piece estimate needs only the lower
+bound in \cite{poly}.
+
+For four, use the values in \cite{tri,four} for the triangle and square
+and the table in \cite[Section 1]{regfour} up to 12 sides. For
+\(m\ge13\), Section 11 there gives at least \(2(1.972)\) even before
+comparing the possible central links. For five, the square uses
+\cite{square}, the other cases up to eight sides use the initial table
+in \cite{five}, and \cite[Section 12]{reduce} gives more than \(4.829\)
+for all remaining side counts.
+
+\lead{Dependencies.} For \(n\ge6\), only the relative profile and
+polygonal approximation in \cite{poly} are needed from the companion
+proofs. The truncation and counting method is due to Hales. We prove
+the numerical local bounds used here directly, including at zero
+deficit for the regular hexagon.
+
+\begingroup\small
+\renewcommand{\refname}{\large\color{deep}References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{hales} T. C. Hales.
+\href{https://arxiv.org/abs/math/9906042}{The honeycomb conjecture}.
+\emph{Discrete Comput. Geom.} \textbf{25} (2001), 1--22.
+\bibitem{poly} \emph{Equal areas in polygons}. Companion research draft.
+\bibitem{rows} \emph{Equal-area rows in a square}. Companion research draft.
+\bibitem{tri} \emph{Four equal areas in an equilateral triangle}. Companion research draft.
+\bibitem{four} \href{https://github.com/aishvar/square-partition}{\emph{The least perimeter of four equal-area regions in a square}}.
+Research note, revision 3.
+\bibitem{regfour} \emph{Four equal areas in regular polygons and the disk}. Companion research draft.
+\bibitem{square} \emph{Three and five equal areas in a square}. Companion research draft.
+\bibitem{five} \emph{Five equal areas in regular polygons with up to eight sides}. Companion research draft.
+\bibitem{reduce} \emph{Five regions in regular polygons with at least nine sides}. Companion research draft.
+\end{thebibliography}
+\endgroup
+\end{document}

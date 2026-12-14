@@ -1,0 +1,452 @@
+\documentclass[11pt,letterpaper]{article}
+\newcommand{\runningtitle}{THREE REGIONS IN A REGULAR POLYGON}
+\input{proofstyle}
+\hypersetup{pdftitle={Three equal areas in a regular polygon},
+ pdfsubject={A closed expression for the least perimeter of three equal regions}}
+\newcommand{\Om}{\Omega}
+\newcommand{\LL}{L_*}
+\newcommand{\XX}{X_*}
+\newcommand{\DD}{D_*}
+\newcommand{\ang}{\varepsilon}
+\newcommand{\Y}{\mathcal Y}
+\begin{document}
+\opening{RESEARCH DRAFT}{Three equal areas in a regular polygon}
+\lead{Claim.} For a regular \(m\)-gon of perimeter \(p\) and inradius \(r\), the
+least sum of full perimeters of three equal-area regions is
+\[
+ \boxed{P_3=p+2r\LL .}
+\]
+Here \(\LL\) is the minimum internal length in the polygon scaled to
+inradius one. We allow disconnected sets and use De Giorgi perimeter.
+If \(3\mid m\), then \(\LL=3\) by \cite[Sections 3--4]{polygon}.
+For a square, \(\LL=4/3+\pi/3+\sqrt3/2\) by \cite[Section 5]{square}.
+We treat all remaining \(m\) below.
+
+\fig{.97}{thirds.pdf}
+\smallnote{In each picture the distinguished side is on the right.
+Its midpoint is joined to the junction by a straight segment.
+The other two paths are circular arcs, straight in the divisible case.}
+
+\lead{Formula for \(m\ge5,\ 3\nmid m\).} Define
+\[
+ x=\pi/m,\quad \tau=\tan x,\quad c=x/\tau,\quad
+ q=\lfloor m/3+1/2\rfloor,\quad \beta=2qx,\quad \ang=\beta-2\pi/3,
+\]
+\[
+ b=-\cos\beta,\quad S=\sin\beta,\quad
+ C=\frac{\ang-\sin\ang\cos\ang}{2\sin^2\ang}.
+\]
+In particular \(\ang=\pm 2x/3\). The answer is given by positive square roots
+and elementary functions.
+\[
+ \DD=\sqrt{\frac{S+b\ang/c}{S+2bC}},\qquad
+ \XX=\frac{\DD-1}{b},\qquad
+ \boxed{\LL=1-\XX+2\DD\,\frac{\ang}{\sin\ang}.}
+\]
+For example \(\LL=3.1367983871\ldots\) for the pentagon and
+\(3.0655352611\ldots\) for the heptagon. For side one use
+\(p=m\) and \(r=1/(2\tau)\).
+
+\lead{Strategy.} The three wall intervals of the competing regions could
+start on many different triples of sides. Measuring signed area as a
+change of angle gives a cost for using sides that are poorly spaced. Only
+the side gaps \(q,q,m-2q\) remain. For those sides we adjust the weights
+on the two area constraints as the junction moves. This compensates for
+possible shortening of the paths and yields the displayed value.
+
+\smallnote{This AI-assisted draft relies on two companion notes for the relative
+isoperimetric profile, polygonal density and a signed-area estimate. It has
+not undergone human peer review or formal verification.}
+
+\heading{1}{The symmetric construction}
+The side with outward normal \(n_0=(1,0)\) is distinguished. The other two
+normals are \(n_\pm=(-b,\pm S)\), at angles \(\pm\beta\).
+Write \(A=m\tau=\pi/c,\ a=A/3\). For a trial junction \(U=(X,0)\),
+let \(D=1+bX\). The area swept between the perpendiculars to sides
+\(0,+\) is, with signs,
+\[
+ \alpha(X)=q\tau-SX-\tfrac12 S b X^2
+          =a+\ang/(2c)-SX-\tfrac12 S b X^2 .
+\]
+This follows from Green's formula as in Section 4. Replacing the upper
+perpendicular by a circular arc with signed area correction \(-D^2 C\)
+gives area \(a\) exactly when
+\begin{equation}
+ g(X):=a-\alpha(X)=-D^2 C .
+ \label{area}
+\end{equation}
+Since \(g(X)= S(D^2-1)/(2b)-\ang/(2c)\), this yields \(D=\DD\).
+
+\lead{Location.} In all cases \(0<\XX/\ang<.30\). Write \(X=\ang y\).
+After division by \(\ang\), the equation is
+\[
+ S y(1+b\ang y/2)+(1+b\ang y)^2 C/\ang=1/(2c).
+\]
+We have \(1/3\le C/\ang=\int_0^1(\sin(t\ang)/\sin\ang)^2dt<.355\)
+by concavity and the upper bound \(1/[3(1-.42^2/6)^2]\).
+The left side at zero is too small.
+At \(y=.30\) it is too large by the bounds below. A root on this interval has
+\(D>0\). Also \(S+2bC>0\) since \(S>.58,\ b<.81\), so this is the unique
+positive-\(D\) solution.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Case & Lower bound at \(y=.30\) & Upper bound on \(1/(2c)\)\\\midrule
+\(m=5\) & \(.587(.30)(1+.80(.418)(.15))+(1+.80(.418)(.30))^2/3\)& .579\\
+\(\ang>0,\ m\ge8\)& \(.707(.30)+1/3\)&.528\\
+\(\ang<0,\ m\ge7\)& \(.866(.30)(1-.15(.15))+(1-.15(.30))^2/3\)&.537\\\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{The paths.} Join \(U=(\XX,0)\) straight to \((1,0)\). In coordinates
+\(Z=(1-d)n_++t n_+^\perp\), \(n^\perp\) denoting rotation by \(\pi/2\),
+the upper arc is
+\[
+ t(d)=-S\XX-\DD\tan(\ang/2)+
+ \frac{1-\sqrt{1-\lambda^2d^2}}{\lambda},
+ \quad \lambda=\sin\ang/\DD,\quad 0\le d\le\DD .
+\]
+Its signed area relative to the perpendicular is
+\(\int_0^{\DD}(t(d)+S\XX)\,dd=-\DD^2 C\). Reflect for the lower arc.
+Here \(|t(d)|\le .30|\ang|+1.103\tan(|\ang|/2)<.90|\ang|<\tau\)
+and \(1-d\ge-.103\). The part with \(1-d\le0\) lies in the unit disk.
+The rest lies in the convex hull of the side and its projection on the
+tangent direction through the origin. That projection is inside the disk
+since \(\tau<1\). The vertical coordinate decreases strictly to zero
+because its derivative is \(-S-bt'(d)<0\), using
+\(|t'|\le\tan .42\). Thus the arms fit and do not cross. Their lengths give
+\(\LL\) on page 1.
+
+\heading{2}{From arbitrary partitions to three paths}
+\lead{Size of the target.} We shall use
+\begin{equation}
+ \LL<3+.95\ang^2,\qquad \LL<3.14,\qquad
+ \LL<3.07\ \text{ if }m\ge7 .
+ \label{target}
+\end{equation}
+Indeed \(2b-1=\sqrt3\sin\ang+\cos\ang-1\), so
+\((2b-1)/\ang\le\sqrt3+.15\), using \(|\ang|\le .30\) when negative.
+Therefore
+\[
+ \frac{\LL-3}{\ang^2}
+ =\frac{2b-1}{\ang}\frac{\XX}{\ang}
+      +2\DD\,\frac{\ang/\sin\ang-1}{\ang^2}
+ \le(\sqrt3+.15)(.30)+\frac{2(1.103)}{6(1-.42^2/6)}<.95 .
+\]
+For \(m\ge8\) this suffices. For \(m=5,7\), the equation in Section 1
+brackets \(\XX/\ang\) between .276 and .277, and between .215 and .216,
+respectively. Substitution gives \(\LL<3.138\) and \(\LL<3.066\).
+The accompanying rational checks include these trigonometric bounds.
+
+\lead{Fragmentation.} It suffices to prove \(L\ge\LL\) for polygonal
+partitions of exact areas with single-label neighborhoods at vertices,
+by \cite[Section 5]{polygon}. Take \(L\le3.14\) and, for \(m\ge7\),
+\(L\le3.07\). In fractions of \(a\), let the largest edge-connected piece
+of label \(i\) have size \(m_i\). Put \(M=\sum_i(1-m_i)\). The uniform
+estimate of \cite[Section 3]{polygon} gives relative perimeter at least
+\(1.87\sqrt z\) for a piece of fraction \(z\le1\). Thus
+\[
+ M<.24\quad\text{and, for }m\ge7,\quad M<.15 .
+\]
+Indeed use \(h=.24\) or \(h=.15\) respectively. A label with \(m_i\le1-h\)
+would contribute at least \(\sqrt h+\sqrt{1-h}\) to the sum of square roots
+by concavity and the cap. If instead \(m_i>1-h\) for all \(i\) and \(M\ge h\),
+the same excess follows by combining the three losses, since
+\(\sqrt u+\sqrt{1-u}-1\) is increasing and concave on \([0,h]\) and vanishes
+at zero. In either case \(2L\ge1.87(2+\sqrt h+\sqrt{1-h})\), a contradiction.
+
+\lead{Merging.} Retain the largest pieces and give each connected group
+of discarded pieces to the retained neighbor sharing the most length.
+Write \(L_G\) for the new total length, \(a_i\) for the new areas. As in
+\cite[Section 3]{polygon}, the saving is at least one third the sum of
+discarded relative perimeters, whence
+\[
+ L-L_G\ge\frac{1.87}{3\sqrt{.24}}M\ge1.27M,
+ \qquad \sum_i(a_i-a)_+\le aM .
+\]
+A missing wall label would have perimeter at least
+\(2\sqrt{.76\pi a}>3.14\). Every merged area is in
+\([(1-h)a,(1+h)a]\) with \(1+h<3/2\), so its relative perimeter is at
+least \(1.87\sqrt{1-h}\) by monotonicity. A path adjacency graph would
+give \(L_G\ge2(1.87)\sqrt{1-h}>3.14\).
+Hence all three pairs meet. By the collar and tree argument of \cite{polygon},
+there are just three wall-to-junction paths. Each has length
+\(\ell\le L-1.87\sqrt{1-h}<1.52\), or \(<1.35\) for \(m\ge7\).
+
+\heading{3}{Only the nearest three directions are possible}
+Assume \(L\le\LL\). Read the wall endpoints counterclockwise, with side
+normal angles \(\eta_i\) lifted in order. Write \(Z=e_{\eta_i}+t e_{\eta_i}^\perp\)
+at the start of arm \(i\), with \(|t|\le\tau\). Begin an angle there at
+\(\phi_i=\eta_i+ct\) and propagate it along the path toward \(U\) by
+\(d\phi_i=c Z\times dZ\). Consecutive terminal angles differ by \(2ca_i\),
+where \(a_i\) is the intervening area. This is Green's formula, with a full
+turn added in the last gap. Now shift the whole angle on path \(i\) by
+\(\delta_i\), choosing \(\sum\delta_i=0\) and
+\(\delta_{i+1}-\delta_i=2\pi/3-2ca_i\). The shifted terminal angles
+\(\psi_i\) are equally spaced, and
+\[
+ \sum_i\delta_i^2
+ =\tfrac13\sum_i(\delta_{i+1}-\delta_i)^2
+ \le (8\pi^2/27)M^2.
+\]
+Indeed the positive and negative area errors each total at most \(aM\)
+in magnitude. Set \(z_i=\psi_i-\eta_i\).
+
+\lead{Cost of angle change.} Along one path write \(\phi\) for the shifted
+angle and \(F=Z\cdot e_\phi\).
+The two coordinates of \(Z\) in the rotating frame have squared
+differential norm
+\[
+ |dZ|^2-(2/c-|Z|^2)(d\phi)^2 .
+\]
+This follows by expanding \(|dZ-Z^\perp d\phi|^2\). Since
+\(c|Z|^2\le 2x/\sin(2x)\le1.322\), we have \(2/c-|Z|^2\ge .678\).
+At unit speed \(1+F'\ge(1-(F')^2)/2\ge .339(\phi')^2\). Integration
+and Cauchy--Schwarz give
+\[
+ \ell\ge F_{\rm start}-U\cdot e_{\psi_i}
+            +.22(z_i-ct-\delta_i)^2 ,
+\]
+using \(\ell\le1.52\). Zero-length paths satisfy this directly.
+
+At the unshifted start the frame coordinates are
+\(F_0=\cos(ct)+t\sin(ct)\), \(G_0=t\cos(ct)-\sin(ct)\).
+Using \(.864<c\le1,\ |ct|\le\pi/5\), we have \(F_0\ge1+.42t^2\)
+from the quadratic cosine and cubic sine bounds. Also
+\(|G_0|\le(1-c)|t|\le.136|t|\) by \(\arctan |t|\ge c|t|\).
+As \(F_0\le\sec(\pi/5)<1.237\), we obtain
+\[
+ F_{\rm start}=F_0\cos\delta_i+G_0\sin\delta_i
+ \ge1+.37t^2-.72\delta_i^2 .
+\]
+Minimizing \(.37t^2+.22(z_i-ct-\delta_i)^2\) over \(t\) gives at least
+\(.137(z_i-\delta_i)^2\ge.12z_i^2-.97\delta_i^2\). The terminal vectors
+sum to zero. Thus \(L\ge3+.12\sum z_i^2+1.27M-1.7(8\pi^2/27)M^2
+\ge3+.12\sum z_i^2\).
+
+Let \(k_i\) count the side steps between endpoints \(i,i+1\). Then
+\((z_{i+1}-z_i)/|\ang|=m-3k_i\). The integers \((z_i-z_1)/|\ang|\)
+have distinct residues modulo three. Unless consecutive they have range at
+least four, giving \(\sum z_i^2\ge8\ang^2\), contrary to \eqref{target}.
+Thus the cyclic increments are \(1,1,-2\) or \(-1,-1,2\) in some order.
+The side gaps are \(q,q,m-2q\) as in Section 1.
+
+\heading{4}{The area constraints on the selected sides}
+Let \(U=(X,Y)\) be the junction. Put
+\[
+ d_0=1-X,\quad D=1+bX,\quad d_\pm=D\mp S Y,\quad W=1+b-S^2 X .
+\]
+These \(d_i\) are the distances to the respective supporting lines, so
+\(0\le d_i\le\ell_i<1.52\). In particular \(-.52<X\le1\).
+Let \(a_+\) be the area between arms \(0,+\), and \(a_-\) its lower counterpart.
+For path \(i\) oriented from its wall endpoint \(B_i\) to \(U\), let
+\[
+ v_i=U\cdot n_i^\perp,\qquad t_i=B_i\cdot n_i^\perp,\qquad
+ \gamma_i=\tfrac12\left(t_i+\int_{B_i}^U Z\times dZ-v_i(1+d_i)\right).
+\]
+This is signed area relative to the perpendicular through \(U\), closed
+along the supporting line. Indeed the perpendicular integral from that
+line to \(U\) is \(v_i d_i\). These definitions require no monotonicity of
+the competing paths. Integrating along the wall from \(B_0\) to \(B_+\)
+gives \(2q\tau+t_+-t_0\). It follows that
+\begin{align*}
+ a_+ &= q\tau+[v_+(1+d_+)-v_0(1+d_0)]/2+\gamma_+-\gamma_0\\
+     &=\alpha(X)+\tfrac12 S bY^2-WY+\gamma_+-\gamma_0 ,\\
+ a_- &=\alpha(X)+\tfrac12 S bY^2+WY+\gamma_0-\gamma_- .
+\end{align*}
+The signs in the last line result from reflection.
+
+\lead{Area weights.} For two real numbers \(p_+,p_-\) put \(p_0=p_--p_+\).
+We shall always have \(\max_i |p_i|\le .71\), and \(|p_i|d_i\le5/6\).
+We use the wall path estimate
+\[
+ \ell-t\gamma\ge F_t(d),\qquad
+ F_t(d)=\int_0^d\sqrt{1-t^2u^2}\,du ,
+ \qquad |t|\le.71,\quad |t|d\le5/6 .
+\]
+Indeed put \(u=1-Z\cdot n,\ w=Z\cdot n^\perp\). Integration by parts
+in the cap formula gives \(\gamma=-\int u\,dw\). Along the path,
+\(|t|\max u\le |t|(\ell+d)/2\le[.71(1.52)+5/6]/2<1\).
+Projecting \((du,dw)\) onto the unit vector \((\sqrt{1-t^2u^2},-tu)\)
+and integrating proves the estimate even for paths that double back. Use
+weights \(p_0,p_+,-p_-\) on the three oriented paths.
+The area errors in \(p_+ a_++p_- a_-\) cost at most
+\[
+ aM\big(\max(0,p_+,p_-)-\min(0,p_+,p_-)\big)
+       \le .71a M<1.27 M\quad (M>0),
+\]
+since \(a=\pi/(3c)<1.213\). The merge saving pays this cost. We obtain
+\begin{align}
+ L\ \ge\ &F_{p_0}(d_0)+F_{p_+}(d_+)+F_{p_-}(d_-) \notag\\
+ &+(p_++p_-)\big[g(X)-\tfrac12 S bY^2\big]
+       +(p_+-p_-) WY . \label{price}
+\end{align}
+Here \(g=a-\alpha\) is as in \eqref{area}, and \(F_t=F_{-t}\).
+In particular the expression at \(Y=0\) for equal weights \(p_\pm=P\) is
+\[
+ J(X,P)=1-X+2F_P(D)+2P g(X).
+\]
+
+\heading{5}{The junction on the symmetry axis}
+Define \(P_*=-\sin\ang/\DD\). We have
+\[
+ J(\XX,P_*)=\LL,\qquad J_X(\XX,P_*)=J_P(\XX,P_*)=0.
+\]
+Indeed the signed caps and circular arcs give equality in the wall
+inequality. For verification, at \((D,P)=(\DD,P_*)\),
+\[
+ \partial_D F_P(D)=\cos\ang,\qquad
+ \partial_P F_P(D)=-\int_0^D\frac{P u^2}{\sqrt{1-P^2u^2}}\,du
+                =\DD^2 C=-g(\XX).
+\]
+Also \(g'(X)=SD\), so the first derivative in \(X\) vanishes by
+\(2(b\cos\ang-S\sin\ang)=1\).
+
+\lead{Case \(\ang>0\).} Here \(m=5,8,11,\ldots\). Use
+\(p_\pm=P(X)=-\sin\ang/D\).
+Since \(D>1-.81(.52)\), \(|P|<.71\). As \(d_\pm\le2D\), we have
+\(|P|d_\pm\le2\sin\ang<.814<5/6\).
+In \(J(X,P(X))\), \(F_P(D)\) is linear in \(D\), and
+\[
+ 2P g(X)=-\frac{S\sin\ang}{b}D
+            +\frac{\sin\ang}{D}\left(\frac S b+\frac{\ang}c\right).
+\]
+Consequently the restricted function is strictly convex in \(D>0\), with
+minimum at \(\DD\) by stationarity. The variation in \(Y\) is harmless.
+For fixed \(P\), \(F_P''(d)=-P^2d/\sqrt{1-P^2d^2}\), where primes here
+refer to the distance. Integration of this second derivative symmetrically
+about \(D\) gives
+\[
+ F_P(d_+)+F_P(d_-)-2F_P(D)
+ \ge-\frac{P^2 D S^2 Y^2}{\sqrt{1-4\sin^2\ang}} .
+\]
+The linear numerators average to \(D\) at opposite offsets. This loss is
+covered by \(-P S b Y^2\) in \eqref{price}, since
+\(b\sqrt{1-4\sin^2\ang}>S\sin\ang\).
+For \(m=5\) use \(b>.80,\ S<.59,\ \sin\ang<.407\).
+For \(m\ge8\) use \(b\ge.5,\ S\le1,\ \sin\ang<.26\).
+This proves the result for \(\ang>0\).
+
+\lead{Case \(\ang<0\).} Here \(m=7,10,13,\ldots\).
+On the symmetry axis take \(P=P_*>0\) fixed. We have
+\[
+ .22<b<.5,\quad S>.866,\quad 0<P<.31,\quad
+ 0<D\le1.35,\qquad \sqrt{1-P^2D^2}>.90.
+\]
+The bound on \(P\) follows from
+\(\DD\ge1-.5(.30)^2=.955\) and \(|\sin\ang|<.295\).
+A second derivative gives
+\[
+ J_{XX}(X,P)=2bP\left(S-\frac{bPD}{\sqrt{1-P^2D^2}}\right)>0.
+\]
+Thus the on-axis lower bound again has its minimum at \(\XX\).
+For displacements off this axis we vary the two weights separately.
+
+\heading{6}{The last transverse estimate}
+Continue with \(\ang<0\). Since \(d_0,d_\pm<1.35\), we have
+\(-.35<X\le1\) and
+\[
+ |Y|\le (1.35-D)/S<.61 .
+\]
+Choose \(h=.30\) and \(p_\pm=P\pm hY\). Thus \(|p_\pm|<.493\) and
+\(|p_0|<.366\), with every product \(|p_i|d_i<.67\).
+For \(|t|d\le.67\),
+\[
+ -\partial_{tt} F_t(d)=\int_0^d\frac{u^2\,du}{(1-t^2u^2)^{3/2}}
+ \le d^3\left[\frac13+\frac{(1-.67^2)^{-3/2}-1}{5}\right]<.63d^3
+\]
+when \(d>0\), with zero at \(d=0\). The estimate follows by bounding
+\((1-.67^2z)^{-3/2}\) by its secant on \([0,1]\) at \(z=(u/d)^2\).
+
+Taylor expansion in \(t\) at \(P\) for the two side paths gives a linear
+gain of at least \(2hPS D^2 Y^2\), since
+\[
+ hY\big[\partial_P F_P(d_+)-\partial_P F_P(d_-)\big]
+   =hY\int_{D-SY}^{D+SY}\frac{Pu^2}{\sqrt{1-P^2u^2}}\,du
+   \ \ge\ 2hPS D^2Y^2 .
+\]
+The quadratic loss is at most \(.63(1.35)^3 h^2Y^2\).
+For the change in distance at fixed \(P\), the symmetric estimate on the
+previous page now gives a loss at most \(P^2 D S^2Y^2/.90\).
+Finally \(|p_0|d_0<.5\). The integrated polynomial bound from
+\cite[Section 9]{square} gives \(F_{p_0}(d_0)\ge d_0-.76h^2Y^2d_0^3\).
+Combining in \eqref{price} yields
+\[
+ L\ge J(X,P)+Y^2 K,\quad
+ K=.6 W+P S\left(.6D^2-b-\frac{PSD}{.90}\right)
+       -.09\left[.63(1.35)^3+.76(1-X)^3\right].
+\]
+
+\lead{Positivity.} For \(X\ge .6\), \(W\ge b(1+b)>.22(1.22)\).
+The middle bracket is positive since \(D\ge1+.6b\) and
+\[
+ .6(1+.6b)^2-b-.345(1+.6b)\ge .065
+ \qquad(.22\le b\le.5).
+\]
+Hence \(K>.6(.22)(1.22)-.09[.63(1.35)^3+.76(.4)^3]>0\).
+For \(0\le X\le.6\), \(W\ge.62\) and \(.6D^2-.345D\ge.255\), so
+\(K\ge.6(.62)-.31(.245)-.09[.63(1.35)^3+.76]>0\).
+For \(-.35\le X\le0\), \(W\ge1.22,\ D\le1\), giving
+\(K\ge.6(1.22)-.31(.845)-.09(1.39)(1.35)^3>0\).
+
+Thus \(L\ge J(\XX,P_*)=\LL\) also in the last case. Polygonal density with
+exact area correction gives the full result. \closer
+
+\heading{7}{Using the formula}
+For calculations near \(\ang=0\), rationalize the small difference in the
+junction position. One equivalent expression is
+\[
+ \XX=\frac{\ang/c-2C}{(S+2bC)(1+\DD)},\qquad
+ C=\frac{\ang}{3}+\frac{2\ang^3}{45}
+    +\frac{2\ang^5}{315}+O(\ang^7).
+\]
+For \(3\nmid m\), this also gives
+\[
+ \XX=\frac{\ang}{3\sqrt3}+O(\ang^2),\qquad
+ \LL=3+\frac23\ang^2+O(|\ang|^3)
+     =3+\frac{8\pi^2}{27m^2}+O(m^{-3}).
+\]
+In particular the excess over a centered triple of unit radii is quadratic
+in the angular mismatch.
+
+\lead{Scale and examples.} The table uses inradius one in both columns.
+The exterior perimeter is \(2m\tan(\pi/m)\).
+\begin{center}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{@{}rrrl@{}}
+\toprule
+Sides& Internal length \(\LL\)& Full sum \(P_3\)& Geometry\\\midrule
+3& 3.00000000& 16.39230485& Three radii\\
+4& 3.24655629& 14.49311258& Two arcs and a segment\\
+5& 3.13679839& 13.53902205& Two arcs and a segment\\
+6& 3.00000000& 12.92820323& Three radii\\
+7& 3.06553526& 12.87311519& Two arcs and a segment\\
+8& 3.04838398& 12.72418495& Two arcs and a segment\\
+9& 3.00000000& 12.55146422& Three radii\\
+10& 3.03063642& 12.55966676& Two arcs and a segment\\
+20& 3.00736635& 12.35011031& Two arcs and a segment\\
+50& 3.00117044& 12.29380761& Two arcs and a segment\\
+100& 3.00029270& 12.28583861& Two arcs and a segment\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Checks.} The scalar script \src{checks/thirds.py} uses rational
+bounds on \(\pi\), sine and cosine. It verifies the numerical cutoffs for
+the exceptional small values of \(m\) and the uniform estimates used above.
+The argument is analytic, with no numerical minimization over junctions.
+The scripts and the illustrated partitions treat the number of sides and
+the number of regions as independent inputs.
+
+\begingroup\small
+\renewcommand{\refname}{\large\color{deep}Companion proofs}
+\begin{thebibliography}{2}
+\setlength{\itemsep}{5pt}\setlength{\parskip}{0pt}
+\bibitem{polygon} \emph{Equal areas in polygons}. Research draft, December 2026.
+Sections 1--5 give the relative isoperimetric profile, uniform lower estimate,
+three-path reduction, the divisible case and polygonal approximation.
+\bibitem{square} \emph{Three and five equal areas in a square}. Research draft,
+December 2026. Sections 3--5 and 9 give the interface tree, signed-area
+inequality, square case and polynomial integrated bound.
+\end{thebibliography}\endgroup
+\end{document}

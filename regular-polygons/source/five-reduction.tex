@@ -1,0 +1,664 @@
+\documentclass[11pt,letterpaper]{article}
+\newcommand{\runningtitle}{FIVE REGIONS IN POLYGONS WITH AT LEAST NINE SIDES}
+\input{proofstyle}
+\hypersetup{pdftitle={Five regions in regular polygons with at least nine sides. The reduction},
+ pdfsubject={Component control, wall geometry and comparison with a curved metric}}
+\newcommand{\LL}{L_*}
+\newcommand{\Om}{\Omega}
+\newcommand{\dd}{\delta}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\ta}{\tau}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\is}{\mathrm i}
+\newcommand{\rad}{\mathcal R}
+\begin{document}
+\opening{RESEARCH DRAFT}{Five regions in regular polygons\\with at least nine sides}
+We work at inradius one and count internal interfaces once. For a regular
+\(m\)-gon with \(m\ge9\), put
+\[
+ x=\pi/m,\quad \ta=\tan x,\quad c=x/\ta,\quad S=1/\sqrt c,\quad
+ A=m\ta=\pi S^2,\quad a=A/5.
+\]
+The least sum of the full perimeters at side length \(s\) is
+\(ms+s\LL/\ta\), where \(\LL\) is the minimum internal length here.
+All area conditions concern measurable sets and the perimeter is that of
+De Giorgi. A label may have multiple components.
+
+\lead{Reduction theorem.} Take a polygonal partition of length \(L\) with five labels of area \(a\) each, one label near each corner, and suppose
+\[
+ L\le T,\qquad T=\begin{cases}4.860&9\le m\le15,\\
+                             4.846&m\ge16.\end{cases}
+\]
+Retain a largest connected piece of each label. Let \(M\) be the total
+area of all remaining pieces divided by \(a\). They can be reassigned
+to produce a tree of length \(L_G\) with five leaves on the boundary,
+three triple junctions and two links between junctions. Zero lengths
+are allowed. If \(a_i\) are the five resulting areas, then
+\[
+ \boxed{\displaystyle
+   M<.012,\qquad \sum_i(a-a_i)_+\le aM,\qquad L\ge L_G+.421\sqrt M .}
+ \tag{1}
+\]
+The reduction suffices for lower bounds on arbitrary finite-perimeter
+partitions by the polygonal approximation in \cite[Section 5]{poly}.
+It imposes no hypothesis on existence, smoothness or topology of an optimum.
+
+\lead{An immediate bound.} The same proof gives \(\LL>4.829\) uniformly
+in \(m\), as detailed in the last section. Its use here is to localize
+the geometry. We do not claim that this decimal is sharp.
+
+\lead{Strategy.} A contact graph first rules out repeated boundary labels
+and interior regions. To pay for area changed in the reassignment,
+we use a surface whose angular coordinate records signed area. The tree
+then connects five points with prescribed angular gaps up to an explicit
+wall correction. On this surface the logarithm based at any point
+contracts distances. This lets three balanced tangent vectors at each
+junction give a lower bound even when a competing junction is far away.
+
+\smallnote{AI-assisted research draft. The finite comparisons are reproducible
+with the accompanying Python scripts. No human peer review or formal
+verification is claimed.}
+
+\heading{1}{A budget for disconnected pieces}
+Use a conforming triangulation. Pieces are maximal collections of triangles
+of one label connected across edges. For label \(i\), let \(q_i\) be the
+discarded area divided by \(a\), let \(y_i\) be the sum of the square roots
+of the individual discarded areas divided by \(\sqrt a\), and set
+\[
+ d_i=1-\sqrt{1-q_i},\qquad Y=\sum_i y_i,\qquad D=\sum_i d_i,\qquad M=\sum_i q_i .
+\]
+The full piece perimeters sum to \(2A+2L\). Planar isoperimetry gives
+\[
+                    Y-D\le(A+T)/\sqrt{\pi a}-5<.687.
+\]
+For fixed total area with each piece at most \(1-q\) in units of \(a\),
+the least sum of square roots is attained by filling that cap repeatedly
+and using one remainder, by concavity. This sum increases with \(q\).
+At \(q=.58\) the excess over one is \(2\sqrt{.42}+\sqrt{.16}-1>.687\).
+Thus \(q_i<.58\) and \(y_i\ge y(q_i)\), where
+\[
+ y(q)=\begin{cases}
+       \sqrt q&0\le q\le.5,\\
+       \sqrt{1-q}+\sqrt{2q-1}&.5\le q\le.58.
+       \end{cases}
+\]
+The function \(y(q)+\sqrt{1-q}-1\) increases and is concave on each
+branch. If \(M\ge.61\), first reduce entries to sum .61 and move pairs
+to branch endpoints until at most one entry is interior, without increasing
+the total. The smallest choices reduce to the already excluded endpoint
+.58 or the pair \(.5,.11\), whose total excess also exceeds .687. Hence
+\(M<.61\). The branch endpoints give \(Y\ge(1+\sqrt2)D\).
+
+\lead{Relative perimeters.} Write \(I(z)\) for the least relative perimeter
+of a set of area \(az\). This is symmetric about \(2.5\), nondecreasing up
+to that point, and concave \cite[Sections 1--2]{poly}. The following entries
+are lower bounds.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\(z\)&.42&.5&1&1.39&2\\ \midrule
+\(I(z)\)&1.142&1.230&1.620&1.800&1.962\\
+\bottomrule
+\end{tabular}
+\end{center}
+Put \(B=I(1),\ B'=\sqrt2 I(.5),\ C=2\sqrt{\pi a}\).
+We have \(B'>1.739\) and \(I(z)\ge B'\sqrt z\) up to .5.
+For the finite comparisons the candidates for \(I(z)^2/4\) are
+\[
+  v\cot v+c^{-1}v\big(v-(1/2-z/5)\pi\big),\qquad
+  v=\pi/2-jx,\quad 1\le j\le m/2 ,
+\]
+with continuous value one at zero. The same-side candidate is dominated.
+For \(m\ge16\) we may bound over all \(0\le v\le\pi/2,\ 1\le c^{-1}\le1.0131\),
+giving also \(B>1.622,\ B'>1.745\).
+
+\heading{2}{Making five connected regions}
+Group the discarded triangles by edge connectivity, ignoring their labels.
+Assign each group to the retained label with which it shares the greatest
+length. The five resulting regions are connected across edges. The total
+positive area error is at most \(aM\). All discarded-to-retained contacts
+originally separate distinct labels by maximality of pieces. Thus, with
+\(J=L-L_G\) the saving,
+\[
+ J\ge B'\max\{Y/5,\max_i y_i/4\}\ge B'\sqrt{M/17}>.421\sqrt M
+ \quad(M>0). \tag{2}
+\]
+Indeed all interfaces within discarded groups disappear, and at least a
+fifth of their contact with retained pieces does. For the discarded pieces
+of a single label at most four retained labels share their boundary.
+Thus the best assignment saves at least a fourth of this latter contact
+and erases all internal edges. Each discarded piece has area at most \(a/2\).
+For the second inequality, put \(v=\max q_i/M\). Above \(16/17\) use
+\(\max y_i\ge\sqrt{vM}\). From \(1/2\) to \(16/17\), use
+\(Y\ge\sqrt M(\sqrt v+\sqrt{1-v})\). Below \(1/2\) use
+\(Y\ge\sqrt M/\sqrt v\). For \(M=0\) all savings are zero.
+
+\lead{No repeated run.} Extend the wall labels across a thin collar by
+radial dilation, retaining every wall transition. At every corner the incident triangles constitute one edge-connected
+fan of a single label, so the corner stays monochromatic. Count wall
+runs by intervals of positive length and contacts by shared edges of
+positive length, including collar edges. Take separating paths away
+from triangulation vertices. Only original lengths are charged. A label with two separated wall runs would
+separate the other four labels into nonempty groups with no edge contact
+between them, by the alternating-ends argument in \cite[Section 3]{sq}.
+Indeed a path in the repeated label between the two runs prevents a path
+in the others between the intervening wall intervals. The repeated label's
+relative perimeter is the sum of the two groups' relative perimeters.
+
+For \(q=\max q_i\) and \(r=M-q\), a single merged label has relative
+perimeter at least
+\[
+              1.620-.78q_i-.32(q_i-.5)_+ ,
+\]
+by interpolation in Section 1. Each pair has area in units of \(a\)
+between \(2-M\) and \(2+M\). By symmetry, its relative perimeter
+is at least \(I(2-M)\ge1.962-.266M\) by the table.
+For a split into two pairs we get
+\[
+          2L\ge4(1.620)-1.10M+2(1.800)+.842\sqrt M>9.720
+\]
+by checking \(M=0,.61\).
+For a singleton and a triple, count the singleton twice. The triple has
+the same relative perimeter as the complementary pair. This gives
+\[
+ 2L\ge10.062-.78(M+q)-.64(q-.5)_+-.266M+2J .
+\]
+At most one \(q_i\) exceeds .5. For \(r\le.031\) use \(2J\ge.869y(q)\).
+For \(r\ge.031\) use \(2J\ge.695(y(q)+\sqrt r)\).
+The right side exceeds \(9.720\) on each part by concavity and the vertices
+of \(0\le q\le.58,\ 0\le r,\ q+r\le.61\), split also at \(q=.5\).
+
+\heading{3}{If a label is missing from the wall}
+In the original partition a retained piece of such a label has relative
+perimeter at least \(C(1-d_i)\). Every other retained piece contributes
+at least \(B(1-d_i)\). Since \(B'(1+\sqrt2)>C\), discarded pieces cover
+all the losses. Two missing labels are impossible as \(2C+3B>2T\).
+With one missing label we get the stronger estimate
+\[
+ 2L\ \ge\ C+4B+\sum_i\{B'y(q_i)-C d_i\}.
+\]
+Each term in braces is nonnegative. If \(M\ge.1\), the sum is at least
+the least single term at \(q=.1,.5,.58\). For any \(q_i\ge.1\) use
+concavity on each branch, and if all are smaller interpolate from zero.
+For each of those three values
+\[
+                C\sqrt{1-q}+4B+B'y(q)>2T,
+\]
+verified separately for \(9\le m\le15\) and with the uniform bounds for
+\(m\ge16\). Thus \(M<.1\) if a label is missing.
+
+\lead{Two contact graphs.} Denote the four wall labels in cyclic order by
+\(0,1,2,3\), the interior label by 4. The collar ensures contacts of every
+consecutive pair. Both diagonals cannot occur as disjoint paths cannot join
+alternating boundary intervals. With no diagonal the contact graph is a
+subgraph of the wheel, the four-cycle plus all edges to 4.
+With diagonal \(13\), region 4 cannot touch both 0 and 2, again by
+alternating paths. Up to relabeling we need only the four-cycle with
+\(13,04,14,34\) added. Call this the chord graph.
+
+\lead{Wulff witnesses.} Assign each label a convex polygon \(K_i\),
+possibly a point or segment. Require every distance between points in
+different bodies to be at most one whenever the labels are adjacent
+in the specified graph. Put \(b_i=\min(1.5,\sqrt{|K_i|})\).
+The Wulff inequality applied to each merged full perimeter, with the
+wall charges subtracted, gives
+\[
+ L\ \ge\ 2\sqrt a\sum_i b_i-W+J-3\sqrt aD,\qquad
+ W=\sum_i\int_{\text{wall of }i} h_{K_i}(n)\,ds .
+\]
+Here \(h_K(n)=\max_{z\in K}n\cdot z\).
+Indeed opposing support charges on a shared edge sum to at most its
+length. Use \(\sqrt{a_i}\ge\sqrt a(1-d_i)\), as in \cite[Section 6]{sq}.
+Since \(M<.1\), \(D\le M/(1+\sqrt{.9})\) and (2) pays the last loss.
+It remains only to show \(2\sqrt a\sum b_i-W>T\).
+We do so for the two graphs in Sections 4--5.
+
+\heading{4}{A wall estimate uniform in the number of sides}
+For the wheel with \(9\le m\le15\) it suffices to use the side steps
+between the four transitions. Rotate so the first transition is on side
+zero. Choose the smallest step count first and the smaller neighboring
+count second, reflecting the configuration if necessary. Count crossed corners with lifted side indices, allowing zero or a full circuit for endpoints on the same side. Thus the counts are
+\((i,j,k,m-i-j-k)\), each at least \(i\), and the last at least \(j\).
+The wall term \(W\) is at most the sum over sides of the full side length
+times the maximum support of the labels present, including both end sides
+of each run. For each row of counts the data supply one witness.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\(m\)&9&10&11&12&13&14&15\\\midrule
+Placements&44&56&68&84&100&120&140\\
+Lower bound&4.8621&4.8774&4.8917&4.8669&4.8678&4.8788&4.8848\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Continuous ranges.} For the remaining wheel cases set \(m_0=16\).
+For the chord graph set \(m_0=9\). Work in turns, writing
+\(e(t)=(\cos 2\pi t,\sin 2\pi t)\). Let \(\rad=\sec(\pi/m_0)\).
+Rotate the polygon so that the four transition points \(P_i\) have
+successive polar angles \(0,u,v,w\) in turns. Point \(P_i\) starts run \(i\) counterclockwise. The radii lie in
+\([1,\rad]\), and the normal directions of the incident sides differ
+from those angles by at most \(1/(2m_0)\). For one box let the four
+closed ranges be \([l_i,r_i]\), with the first range \([0,0]\).
+Put \(l_4=r_4=1,\ P_4=P_0\).
+
+Follow a supporting vertex of \(K_i\) as the normal rotates
+counterclockwise from \(l_i-\epsilon\) to \(r_{i+1}+\epsilon\),
+where \(\epsilon=1/(2m_0)+10^{-8}\).
+Write \(U_i,V_i\) for the initial and final vertices and \(d_i'\)
+for the distance traveled on the body boundary, counting complete
+circuits. On a segment, alternate endpoints at the two normal changes.
+For \(Q^\perp=(-Q_2,Q_1)\), the wall estimate is
+\[
+ W\le \rad\sum_i d_i'
+    +\sum_{i=0}^3 P_i\cdot(V_{i-1}-U_i)^\perp . \tag{3}
+\]
+In fact append stationary turns at the run endpoints to include the
+entire extended range. The wall integral along a run is the integral
+of \(dP\cdot Z^\perp\) with \(Z\) a supporting vertex. Integration by
+parts gives the endpoint terms in (3). At a supporting jump \(e\) the
+other term is \(-P\cdot e^\perp\le\rad |e|\).
+The same computation holds at simultaneous jumps, by keeping \(P\) fixed.
+
+\heading{5}{The continuous check and the remaining tree}
+For a range \([l,r]\) of width at most \(1/8\) turn, maximize the linear
+term in (3) over the following five points, using the appropriate range
+for each \(P_i\).
+\[
+ e(l),\quad e(r),\quad\rad e(l),\quad\rad e(r),\quad
+              \rad\sec\big(\pi(r-l)\big)e\big((l+r)/2\big).
+\]
+Their convex hull contains the annular sector. The outer three points
+give the two endpoint tangents to the radius-\(\rad\) circle and the
+inner edge is the unit chord. At zero width use the radial segment.
+
+\lead{Covering the angles.} Start at the unit cube for \((u,v,w)\) and
+bisect a longest interval, with ties broken from the first. Discard
+boxes disjoint from \(0\le u\le v\le w\le1\) when detected by the
+endpoint comparisons. For the wheel orient and start so the first
+polar gap is least and the second is no greater than the last. Thus
+\[
+  u\le1/4,\quad 2u\le v,\quad u+v\le w,\quad
+  u+w\le1,\quad v+w\le1+u,\quad v\le1/2 .
+\]
+Discard also boxes violating one of these comparisons throughout.
+On the other boxes use (3), \(a\ge\pi/5\) and the supplied witnesses.
+The checker follows the support vertex in increments of at most one
+quarter turn. The endpoints of each increment have unique supporting
+vertices, and no complete traversal with coinciding endpoints is possible
+on such an increment for a nontrivial body.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Graph&\(m_0\)&Boxes&Lower bound\\\midrule
+Wheel&16&152&4.84606\\
+Chord&9&208&4.86328\\
+\bottomrule
+\end{tabular}
+\end{center}
+This completes the exclusion of missing wall labels. The computations
+in Sections 1--5 use \src{checks/five\_interior.py} and
+\src{checks/five-interior.json}. Its rational interval operations are
+described in Section 12. For the continuous profile in Section 1 use
+16,000 subintervals, bounding \(v\cot v\) by the value at the right end.
+
+\lead{Tree.} All labels have one run. The collar network is a tree by
+\cite[Section 3]{sq}. A cycle would enclose a face missing the wall,
+and separate components would force a repeated wall run. There are five
+leaves. Suppress degree-two vertices, then split those of degree above three in cyclic order with zero
+length links. This gives three trivalent vertices, in a chain. Remove
+the collar, retaining any collapsed paths. Start the cyclic leaf order
+at the wall path attached to the middle junction. Then the next two
+leaves share a junction, and so do the final two. Use this order below.
+
+
+\heading{6}{A change of coordinates along a tree}
+Return to radians. Write \(Z\) for a point in the physical plane
+divided by \(S\). On the tree integrate the real phase
+\[
+                d\psi=Z\times dZ,\qquad W=e^{-\is\psi}Z ,
+\]
+with an arbitrary common additive constant. We identify the plane with
+the complex numbers, and \(P\times Q=P_1Q_2-P_2Q_1\). Having no cycle
+makes the integration unambiguous, even if different abstract vertices
+coincide geometrically.
+
+Let the consecutive wall normals have lifted angles \(\theta_i\).
+Write the actual endpoints in unscaled physical coordinates as
+\(e^{\is\theta_i}(1+\is w_i)\), \(|w_i|\le\ta\).
+Number the intervening regions by the starting endpoint of the wall
+interval, from 0 through 4. By Green's formula, as in
+\cite[Section 5]{four},
+\[
+ 2ca_i=\theta_{i+1}-\theta_i+c(w_{i+1}-w_i)-(\psi_{i+1}-\psi_i).
+\]
+Indeed one whole side contributes \(2c\ta=2x\) to the scaled cross
+integral. The path through the tree closes the wall interval with the
+opposite orientation. Use the collar before passing to zero thickness.
+The endpoints in the \(W\)-plane have radii and angles
+\[
+ r_i'=\sqrt c\sqrt{1+w_i^2},\qquad
+ \beta_i+\arctan w_i-cw_i,\qquad
+ \beta_{i+1}-\beta_i=2ca_i. \tag{4}
+\]
+The \(\beta_i\) have a common free rotation.
+
+\lead{A shorter metric.} In polar coordinates \((r,\beta)\) in the
+\(W\)-plane set
+\[
+ f(r)=\frac r{1-r^2}\quad(0\le r<1),\qquad
+ F(r)=\begin{cases}
+ f(r)&0\le r\le.9,\\
+ f(.9)+f'(.9)(r-.9)&r\ge.9.
+ \end{cases}
+\]
+Use the length element \(ds^2=dr^2+F(r)^2\,d\beta^2\).
+Physical length divided by \(S\) bounds this length from above.
+In fact \(W\) has the same radius as \(Z\) and its angle changes by
+\(1-r^2\) times the angular change of \(Z\). Below radius one use
+\(F\le f\), by convexity. Above one we have
+\(r\le\sqrt{2x/\sin(2x)}<1.0423\) and
+\(F(1.0423)<1.0423/(1.0423^2-1)\). At one the angular change vanishes.
+At the origin use Cartesian coordinates.
+
+The metric is complete and has nonpositive curvature, since \(F\) is
+convex. The next section describes exactly the comparison properties
+we use.
+
+\heading{7}{Balanced vectors give a lower bound}
+Write \(d\) for distance in this metric and \(\Log_X Y\) for the initial
+velocity of the geodesic from \(X\) to \(Y\) in unit time. We use
+\[
+ \begin{aligned}
+ |\Log_X Y-\Log_X Y'|&\le d(Y,Y'),\\
+ d(Y,Y')&\ge d(X,X')-\ip{u}{\Log_XY}-\ip{u'}{\Log_{X'}Y'},
+ \end{aligned} \tag{5}
+\]
+where \(X\ne X'\) and \(u,u'\) are the unit tangents of the reference
+segment directed from their respective endpoints toward the other.
+
+For a smooth convex radial coefficient agreeing with \(f\) near zero,
+these are the usual comparisons on a Hadamard surface
+\cite[Chapter II.1]{bh}. In detail, the Gaussian curvature is \(-F''/F\).
+The exponential is a diffeomorphism by Cartan--Hadamard. In geodesic
+polar coordinates about any point the angular Jacobi coefficient
+starts at zero with derivative one, and has nonnegative second derivative,
+so it is at least the radial coordinate. This gives the first inequality.
+Distance is convex along a pair of geodesics by nonpositive curvature.
+Taking its derivative at the reference endpoints gives the second by
+first variation.
+
+For the join at .9, smooth the nonnegative second derivative across an
+interval shrinking to .9, leaving it unchanged elsewhere, and integrate
+twice with the initial data at zero. The coefficients converge locally
+in \(C^1\) with locally bounded second derivatives. Geodesics for bounded
+initial data on a fixed time interval converge by the geodesic equation,
+whose limiting coefficients are locally Lipschitz. Distances converge
+by uniform metric comparison on compact disks, since bounded-length
+paths stay in such disks. Every limiting geodesic is minimizing by the
+same comparison. The first inequality applied before passage to the
+limit to two fixed initial vectors shows injectivity of the limiting
+exponential map. Existence between fixed endpoints follows by compactness
+of bounded initial velocities. This also proves convergence of logarithms,
+so both assertions in (5) hold.
+
+\lead{A reference tree.} Take two positive geodesic links between
+three junctions. At each junction use three outgoing unit vectors at
+\(120^\circ\), with the link vectors directed along their links.
+Let \(e_i\) be the vector of the \(i\)-th wall arm at junction \(X_i\).
+For the actual \(W\)-tree let the corresponding leaf be \(Y_i\).
+If \(b_1,b_2\) are the two reference link lengths, then
+\[
+                L_G/S\ \ge\ b_1+b_2+
+           \sum_{i=0}^4\ip{e_i}{\Log_{X_i}Y_i}. \tag{6}
+\]
+Indeed apply the second inequality in (5) to the links and the first
+to each arm, projecting on \(e_i\). Terms at every actual junction
+cancel since the three corresponding vectors sum to zero.
+
+\heading{8}{Following a geodesic by a circular arc}
+Here we compute the logarithm needed in (6). First use \(f\) without
+the linear continuation, up to radius one. At a reference junction take
+the physical coordinates \(X\) already divided by \(S\), with radius
+\(r=|X|\le.55\). Set the initial phase to zero locally. A nonzero inherited
+phase just rotates the whole picture back by its negative.
+
+\lead{The lift.} For an outgoing Euclidean unit vector \(e\), set
+\[
+                         k=\frac{X\times e}{1-r^2}.
+\]
+Follow the physical unit-speed circle of curvature \(-2k\), or a segment
+at zero. Its image under the transformation of Section 6 is a unit-speed
+geodesic. Indeed along this circle
+\(Z\times Z'=k(1-|Z|^2)\) by differentiation, so in the new coordinates
+\(f(r)^2\beta'=k\) and the radial equation is
+\(r''=k^2 f'(r)/f(r)^3\), now using the running radius.
+At the origin the geodesic is radial. The differential along the lift
+identifies the physical unit vectors at a given point isometrically
+with the tangent circle of the metric. Thus the \(120^\circ\) condition
+may be imposed in the physical frame.
+
+\lead{The ideal endpoint.} For an arbitrary outgoing direction of angle
+\(\chi\) relative to the radius \(X\), use \(X=r\) in local complex
+coordinates and \(e=e^{\is\chi}\). Set
+\[
+ a_0=r\cos\chi,\quad p=r\sin\chi,\quad T_0=1-r^2,\quad
+ g=1+r^2+2a_0,\quad d_0=T_0/\sqrt g,\quad u=p/\sqrt g=k d_0.
+\]
+The ray meets the physical unit circle normally at
+\(N=(X+e)/(1+\overline X e)\), with turn \(-2\arcsin u\).
+Indeed \(N-X=T_0 e/(1+\overline X e)\) and \(|u|\le r\).
+The radius increases at arrival, having at most one interior minimum.
+With the usual continuous extensions, put
+\[
+ A_0(v)=\frac{\arcsin\sqrt v}{\sqrt v},\qquad
+ B(u)=\frac{\arcsin u-u\sqrt{1-u^2}}{2u^2}.
+\]
+The distance along the ray and the final angle in the new coordinates are
+\[
+ D(\chi)=d_0 A_0(u^2),\qquad
+ \alpha(\chi)=\chi-2\arcsin u-X\times N+d_0^2B(u). \tag{7}
+\]
+The cross integral on a circular arc from \(X\) to \(Y\), of signed
+turn \(\gamma\) and curvature \(\kappa\), is
+\(X\times Y+(\gamma-\sin\gamma)/\kappa^2\) by direct integration.
+Use the straight limit at zero. In a general frame add the angle of \(X\) and subtract the
+inherited phase from \(\alpha\). At \(X=0\) choose any fixed axes.
+
+\heading{9}{A one-dimensional comparison at the ideal endpoint}
+Let \(v=u^2,\ H(v)=2A_0'(v),\ Q_0=T_0^2/g\). Direct differentiation
+in (7) gives
+\[
+ b:=\frac{d\alpha}{d\chi}
+ =Q_0\left(\frac1{1+a_0}+\frac{a_0 H(v)}{\sqrt g}\right),\qquad
+ \frac{dD}{d\chi}=kb .
+\]
+The formulas include \(p=0\) by continuity. Throughout \(r\le.55\),
+the scalar calculation below shows \(b>0\). Thus \(\alpha\) increases
+by one full turn when \(\chi\) does, and we can differentiate with
+respect to \(\alpha\).
+
+For the vector function \(V(\alpha)=(D+.045)e^{\is\chi}\) we obtain
+\[
+                     |V''(\alpha)|\le\frac{1.70}{(1-r)^3}. \tag{8}
+\]
+Indeed write \(U=b/Q_0\), and \(b_a\) for the derivative with respect to
+\(a_0\) with \(r\) fixed, using \(v=(r^2-a_0^2)/g\).
+Then
+\[
+\begin{aligned}
+ b_a&=Q_0\left(-\frac{2U}g-\frac1{(1+a_0)^2}
+   +\frac{H(v)(1-a_0/g)-2a_0H'(v)(a_0+v)/g}{\sqrt g}\right),\\
+ |V''|^2&=\left(\frac{a_0}{T_0 b}-\frac{D+.045}{b^2}\right)^2
+    +p^2\left(\frac2{T_0 b}+\frac{(D+.045)b_a}{b^3}\right)^2 .
+\end{aligned}
+\]
+The last formula uses \(dk/d\chi=a_0/T_0\) and \(db/d\chi=-p b_a\).
+
+The script \src{five\_metric.py} checks \(b>0\) and (8) on 194 boxes in
+\(0\le r\le.55,\ -1\le\cos\chi\le1\). Use
+\(A_0(v)=\sum_{j\ge0}4^{-j}\binom{2j}j v^j/(2j+1)\), differentiating
+termwise. For \(A_0,H\) the coefficients are at most one. For \(H'\)
+they are at most \(j+1\) at index \(j\). At \(v\le.42\) the tails
+starting at \(j=14\) are less than .0002. Split a box if the ranges
+used here or the final comparisons are not certified.
+
+\lead{Projecting in a fixed direction.} Fix the reference outgoing
+direction \(\chi_0\), with data \(D_0,\alpha_0,k_0\).
+Taylor's theorem along the angle axis, followed by projection on that
+direction, gives
+\[
+ (D+.045)\cos(\chi-\chi_0)\ge D_0+.045+
+ k_0(\alpha-\alpha_0)-\frac{.85}{(1-r)^3}(\alpha-\alpha_0)^2 .
+ \tag{9}
+\]
+This holds for any consistent lifts, including extra full turns.
+
+\heading{10}{Continuing to the actual wall}
+The terminal radius \(r'\) in (4) is between .979 and 1.0423.
+Follow the actual metric geodesic from the reference junction to that
+endpoint, and let \(\chi\) be its initial angle. Up to radius .9 on
+the outward part it agrees with the ideal ray of Section 8.
+Beyond that radius it uses the linear continuation \(F\) instead of \(f\).
+Let the changes of angle and length from the ideal endpoint of that ray
+be \(E\) and \(D'-D\). The radial equations give, with \(g_1\) equal
+to \(F\) or \(f\), the integrands for angle and length
+\[
+    \frac{k/g_1^2}{\sqrt{1-k^2/g_1^2}},\qquad
+    \frac1{\sqrt{1-k^2/g_1^2}} .
+\]
+Integrate from .9 to \(r'\) for \(F\), and subtract the integral from .9
+to one for \(f\). This gives
+\[
+             |E|\le.0013|k|,\qquad r'-1\le D'-D\le.045 .
+\]
+For detail, \(|k|\le f(.55)<.8\), so \(z=k^2/g_1^2<.03\).
+Use \(1+z/2\le (1-z)^{-1/2}\le1+.513z\le1.016\).
+The integral of \(1/f^2\) on its range is \(1/.9+1.8-.9^3/3-8/3\).
+That of \(1/F^2\) is
+\((1/f(.9)-1/F(r'))/f'(.9)\). The two endpoints for \(r'\) suffice.
+
+\lead{The wall error.} For this leaf take \(z_0=\beta_i-\alpha_0\) in
+the common frame. From (4) the angle difference in (9) is \(z_0+\eta\),
+where \(\eta=\arctan w_i-cw_i-E\).
+Since \(c\ge.959\) and \(\arctan w_i/w_i\in[c,1]\),
+\[
+ |\eta|\le.041|w_i|+.0013 f(r),\qquad
+ r'\ge1/S+.47w_i^2 .
+\]
+The last follows from \(|w_i|\le.365\). To replace \(D+.045\) by \(D'\) in (9),
+the projected term loses at most \(D+.045-D'\), since this difference
+is nonnegative. Thus (9) yields
+\[
+ \boxed{\displaystyle
+ \ip{e_i}{\Log_{X_i}Y_i}\ge
+ D_0+k_0z_0-\frac{1.063}{(1-r)^3}z_0^2-.0032 f(r)^2+1/S-1 .} \tag{10}
+\]
+Indeed \(k_0\eta\ge-.25w_i^2-(.041^2+.0013)f(r)^2\).
+Use \((z_0+\eta)^2\le1.25z_0^2+5\eta^2\),
+\(\eta^2\le2(.041^2w_i^2+.0013^2 f(r)^2)\), and
+\(.85/(1-r)^3<10\). The radial gain covers all \(w_i^2\) terms.
+
+\heading{11}{A comparison for every distribution of the errors}
+Write \(\dd_i=a_i/a-1\), \(d=\sum(\dd_i)_+\le M\).
+Suppose \(M\ge.012\). We show that \(L>4.860\), a contradiction.
+By (2) we can use the following lower bounds for \(J\).
+\[
+ \begin{array}{cl}
+ 0\le d\le.012 & .421\sqrt{.012}\\
+ .012\le d\le.53 & .421\sqrt d\\
+ .53\le d\le.61 & .3478(\sqrt{.5}+\sqrt{d-.5})
+ \end{array} \tag{11}
+\]
+For the last bound, each discarded piece has area at most \(a/2\),
+so \(Y\ge\sqrt{.5}+\sqrt{M-.5}\) by filling that cap.
+At a shared endpoint the smaller lower value may be used.
+
+\lead{Summing (10).} For a fixed reference tree use its two link lengths
+and five reference triples \((D_i,\alpha_i,k_i)\). Put \(C_i=1.063/(1-r_i)^3\)
+where \(r_i\) is the reference junction radius. Start with \(\beta_0=0\)
+and let \(\beta_{i+1}-\beta_i=2\pi(1+\dd_i)/5\).
+Subtract the \(C_i\)-weighted mean of the five differences
+\(\beta_i-\alpha_i\) from each difference, giving \(z_i\).
+This is an allowed choice of the free rotation in (4). Set
+\[
+ V=b_1+b_2+\sum_i\big(D_i+k_i z_i-C_i z_i^2-.0032 f(r_i)^2\big).
+\]
+As \(1\le S\le1.022\), (6) and (10) give
+\[
+              L\ge\min\{V,\,5+1.022(V-5)\}+J . \tag{12}
+\]
+After using the corresponding lower bound (11) for \(J\), this is concave in the errors on each fixed-sign set and each range. In fact \(z_i\) are affine, \(d\) is linear there and
+each branch in (11) is concave.
+
+\lead{Subdividing by sign.} For \(d>0\) the vector \(\dd/d\) is a
+probability vector on the receiving indices minus one on the donating
+indices. Take an ordered bipartition of the five indices into nonempty donor and receiver sets, assigning zeros arbitrarily. For each such choice the possible pairs of probability vectors form a product of
+two simplexes, of total dimension three. Order each index list increasingly.
+Use the four vertices from any monotone staircase along the two lists,
+advancing one index at a time from their first pair to their last.
+Here a pair \((i,j)\) means the receiver vector \(e_j\) minus the donor
+vector \(e_i\). These tetrahedra cover the product. To see this, place the
+two lists of cumulative probabilities on the same unit interval. The
+successive overlaps give a staircase with the overlap lengths as weights.
+At \(d=0\) the choice of the pair of probability vectors is immaterial.
+
+\heading{12}{The finite certificate}
+Start with all 70 staircases and split the \(d\)-range at
+\[
+            0,\quad .012,\quad .16,\quad .34,\quad .50,\quad .53,\quad .61.
+\]
+A tetrahedron together with a closed range for \(d\) gives a set of
+error vectors obtained by scaling the tetrahedron by \(d\).
+It lies in the convex hull of the eight combinations of an endpoint
+and a vertex. At each step either bisect the \(d\)-range, bisect an
+edge of the tetrahedron to make two tetrahedra, or use one reference
+tree at all eight corners. The data provide 961 such reference trees.
+All 7,931 terminal sets have lower bound (12) above \(4.8607\)
+by (11) and the vertex checks. Hence \(M<.012\).
+
+\lead{Independent specification of the trees.} Each record gives
+\(X=(w,h)\), a direction offset \(t\), and the two link lengths, all in
+millionths. Start the central wall arm at \(X\) with angle
+\(t-\pi/2\). Take the link directions by adding \(2\pi/3,4\pi/3\).
+For a link of length \(b\), initial angle \(\nu\) and momentum \(k\)
+as in Section 8, set \(u=-kb,\ D=b\sin u/u\).
+Its physical endpoint and accumulated phase are
+\[
+              Y=X+D e^{\is(\nu+u)},\qquad
+              \psi=X\times Y+D^2 B(\sin u) .
+\]
+Use \(\nu+2u\pm\pi/3\) for the two arm directions there, in increasing
+order. All junction radii are below .55 and \(|X|+b<.9\).
+These choices give the exact balance in Section 7 for each reference.
+No approximate equilibrium equation needs to be assumed.
+
+\lead{Uniform bound.} For \(M<.012\) use the single record
+\((0,-109268,0,251431,251431)\), in millionths. Apply (12)
+with \(J\ge.421\sqrt d\) and check \(d=0,.012\) on the same staircases.
+The resulting lower bound exceeds \(4.8294\). This proves (1) and the
+uniform lower bound by passage to polygonal approximants. \closer
+
+\lead{Reproduction.} Run \src{checks/five\_interior.py} and
+\src{checks/five\_calibration.py}. The second calls \src{five\_metric.py}
+and reads \src{five-references.json}. All bounds use integer operations
+or enclosing intervals in units of \(10^{-44}\) from \src{four\_common.py},
+with \(\pi\) from Machin's formula and trigonometry by Taylor expansion.
+For (7), use 50 terms for \(A_0\) and
+\(B(u)=u\sum_{j\ge0}4^{-j}\binom{2j}j u^{2j}/(2j+3)\),
+adding absolute tail \(10^{-21}\) before multiplying by \(u\) when
+\(u^2<.35\).
+
+\begingroup\small
+\renewcommand{\refname}{\large\color{deep}References}
+\begin{thebibliography}{5}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{bh} M. R. Bridson and A. Haefliger. \emph{Metric Spaces of
+Non-Positive Curvature}. Springer, 1999, Part II.
+\bibitem{poly} Companion note, \emph{Equal areas in polygons}.
+\bibitem{sq} Companion note, \emph{Three and five equal areas in a square}.
+\bibitem{four} Companion note, \emph{Four equal areas in regular polygons and the disk}.
+\end{thebibliography}\endgroup
+\end{document}

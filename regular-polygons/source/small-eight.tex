@@ -1,0 +1,464 @@
+\documentclass[11pt,letterpaper]{article}
+\newcommand{\runningtitle}{EIGHT REGIONS \enspace/\enspace PENTAGON AND HEXAGON}
+\input{proofstyle}
+\hypersetup{pdftitle={Eight equal areas in a regular pentagon or hexagon},
+ pdfsubject={Junction positions from shifted support inequalities and two interior regions}}
+\newcommand{\Ja}{\mathcal J}
+\newcommand{\Tc}{T_{\mathrm c}}
+\newcommand{\kk}{\kappa}
+\newcommand{\epsi}{\varepsilon_i}
+\begin{document}
+\opening{RESEARCH DRAFT}{Eight equal areas in a regular\\pentagon or hexagon}
+\lead{Theorem.} The least sum of full perimeters of eight equal areas
+in either regular polygon is attained by the seven-contact wheel of
+\cite[Section 1]{main}. In particular, for side length one,
+\[
+ \boxed{\begin{aligned}
+ 14.6471610074&<P_{5,8}(1)<14.6471610075,\\
+ 17.8834631447&<P_{6,8}(1)<17.8834631448 .
+ \end{aligned}}
+\]
+For side \(s\) multiply by \(s\). The pieces may be disconnected
+measurable sets, with full De Giorgi perimeter. The minimizer is unique
+up to symmetries, labels and null sets.
+
+\fig{.94}{small-eight-layouts.pdf}
+\smallnote{The yellow region has seven neighbors. The numbers count
+corners in successive outer regions, starting at the left contact on
+the bottom side and proceeding counterclockwise.}
+
+\lead{What remains to prove.} The contact reduction \cite{red} leaves
+the indicated wheel and five more possibilities across these two
+polygons. We exclude the latter at the reduction cutoffs. The
+wheel construction, sharp comparison and equality proof in
+\cite[Sections 1--5 and 9]{main} then give the theorem. In particular
+only those portions of \cite{main} conditional on the wheel are used
+here.
+
+\lead{A way to bound junction positions.} A support inequality charges
+each path at most its length. Translating the difference of two
+supporting bodies adds a term linear in the path's endpoints. With
+suitable translations these terms measure just one junction
+coordinate. This also works for the displacement of one junction
+relative to another, which we use when two regions miss the wall.
+
+\smallnote{AI-assisted research draft. The proofs and computer certificates
+have not undergone human peer review or formal verification.}
+
+\heading{1}{Five ordinary completions}
+Use the reduction of \cite{red}, measuring discarded area \(M\) and
+surplus \(d\) in units of one target area. We have \(d\le M<U\).
+Measure lengths here at inradius one. Set
+\[
+ x=\pi/m,\quad a=m\tan x/8,\quad r=\sqrt a,\quad \Tc=rT .
+\]
+Thus one target area is \(a\) in our coordinates. Let \(L,L_G\)
+be the original and reassigned internal lengths in these coordinates.
+Suppose \(L\le\Tc\). For each ordinary completion use
+\(L-L_G\ge r\kk\sqrt M\), with \(\kk=B/(D+1)\) and \(D\) the
+maximum wall degree in the completion. This bounds the actual degree from above, and (2) of \cite{red} gives this rate at \(D=4,5\).
+The values of \((T,U,B)\) for the pentagon and hexagon are
+\[
+             (10.4014,.181,1.940),\qquad(10.4264,.170,2.046).
+\]
+
+\fig{.97}{small-eight-contacts.pdf}
+\smallnote{Vertices denote regions and edges denote contacts, including
+contacts in the exterior collar. Outer labels start at 0 on the right.
+The brown edge in the middle drawing may be absent.}
+
+Write \(w_i\) for the corner count of run \(i\). The remaining ordinary
+completions of \cite[Section 6]{red} are as follows. A dash indicates
+a case already excluded there.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Class&\(D\)&Pentagon&Hexagon\\\midrule
+7-24&5&1101101&---\\
+7-26&4&0111011&0111111\\
+6-52&4&011111&111111\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first row is excluded by a single higher resolution body
+inequality in Section 3. Delete any subset of the non-rim edges
+of each of the last two rows. Discard the result if, at that same
+corner word, it has a completion already excluded up to allowed
+relabeling. Use all disk graphs of \cite[Section 4]{red} and keep
+the wheel among unexcluded completions. In 7-26 the only surviving
+deletions are the empty set and \(\{02\}\). In 6-52 all edges
+are necessary. Section 8 specifies the checks.
+
+\heading{2}{Recovering the paths}
+Work with the interfaces in the collared polygon. Each wall run gives
+one leaf at its start. The rank of the cycle space of the plane
+interface graph is the number of faces missing the wall. Indeed all
+wall faces communicate with the exterior upon removal of the polygon
+boundary. Each bounded face is one of the connected interior regions.
+
+\lead{One interior region.} In 7-26 the unique cycle bounds label 7.
+A component missing the wall would have minimum degree two and
+would therefore be a bare cycle. Its exterior collar would give
+7 only one neighbor. So every component reaches the wall. With
+\(c\) components, Euler's formula in the disk gives \(1+7-c+1=8\),
+hence \(c=1\). As in \cite[Section 7]{square}, branches from the
+cycle end in consecutive blocks of leaves in order. The intervening
+faces give the six cycle neighbors \(0,2,3,4,5,6\) of 7.
+
+Arm \(i\) points inward before run \(i\), with label \(i-1\) on
+its left and \(i\) on its right. Arms 1 and 2 meet at \(X_1\), followed by a link to \(X_2\) on the cycle.
+If \(02\) is absent the two points coincide. Each other arm \(i\)
+ends at \(X_i\). Write \((u,v;i,j)\) for a link \(X_u\to X_v\)
+with \(i\) on its left and \(j\) on its right. The full list is
+\[
+  (1,2;0,2),\quad (2,0;0,7),\quad
+   (3,2;2,7),\ (4,3;3,7),\ (5,4;4,7),\ (6,5;5,7),\ (0,6;6,7).
+\]
+
+\lead{Two interior regions.} In 6-52 the cycle rank is two.
+A component missing the wall would have a single exterior collar
+label. At least one interior region lies inside its outer boundary
+and would have at most one wall neighbor. Each actually has four.
+Euler's count gives \(1+6-c+2=8\), so again \(c=1\). Suppress
+degree-two vertices, which preserve the incident labels. The excess
+\(\sum_{\deg v\ge3}(\deg v-2)\) is eight. There are at most eight
+junctions and fifteen paths, hence exactly these numbers since
+there are fifteen contacts. Every junction is trivalent, and each
+contact occurs on exactly one path.
+
+The dual is the indicated triangulation. Each rim edge lies in just
+one possible triangle with the other two incident contacts, fixing
+the junction of arm \(i\) as \(X_i\). The two remaining triples
+\(067,367\) give \(X_6,X_7\). Reading the incident labels gives
+\[
+\begin{aligned}
+ &(1,6;0,6),\ (6,0;0,7),\ (2,1;1,6),\ (3,2;2,6),\\
+ &(4,7;3,7),\ (7,3;3,6),\ (5,4;4,7),\ (0,5;5,7),\ (7,6;6,7).
+\end{aligned}
+\]
+In both cases remove only terminal radial segments of the collar.
+An arm of length zero has zero signed cap area.
+
+\heading{3}{Marked lengths and translated differences}
+For each label take a convex polygon \(K_i\), possibly a point or
+segment. Write \(b_i=\sqrt{|K_i|}\), \(b_+=\max b_i\),
+\(b_-=\min b_i\), and
+\[
+  H(z)=\sum b_i-b_+(1-\sqrt{1-z})+b_-(\sqrt{1+z}-1).
+\]
+Let \(W\) be the upper wall charge of \cite[Section 6]{red}. On
+each side multiply its length by the largest support on that normal
+among the labels charged there, and sum. Write \(\Ja\) for positive
+quarter-turn.
+
+\lead{Endpoint inequality.} On each oriented path \(e:P\to Q\) with
+labels \(i,j\) on the left and right, choose a vector \(v_e\).
+For a common \(\lambda>0\) suppose
+\[
+             |y-z-\Ja v_e|\le\lambda\qquad(y\in K_i,\ z\in K_j).
+\]
+Then
+\[
+ \boxed{\lambda L\ge
+       2rH(M)-W+\lambda r\kk\sqrt M+\sum_e v_e\cdot(Q-P).} \tag{1}
+\]
+Indeed, if \(\tau\) is the path tangent, the two outward normals are
+\(-\Ja\tau,\Ja\tau\). The sum of supports is at most
+\(\lambda-v_e\cdot\tau\). Integrate and sum the Wulff inequalities
+as in \cite[Section 5]{red}. Bounding the donor and recipient terms in the area transfers there
+gives \(H(d)\ge H(M)\). This proves (1), including collapsed paths.
+The mass terms are concave, so test the two ends of any mass interval.
+
+\lead{First tests.} For zero vectors, \(\lambda=1\), even before
+recovering paths, the test is just (4) of \cite{red}. Use \(M=0,U\)
+to exclude 7-24, with excess greater than .00035. For the other rows
+the following are valid upper bounds \(M_0\), using the two endpoints
+\(M_0,U\) if \(M_0<U\).
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Class&Pentagon&Hexagon\\\midrule
+7-26&.015&.005\\
+6-52&.050&.170\\\bottomrule
+\end{tabular}
+\end{center}
+Mark one pair, reducing its cross-distance cap to \(l<1\) and adding
+\(1-l\) times its contact length to (1). At the path caps listed
+in Section 8 the excesses exceed .0007 at \(M=0,U\).
+
+\heading{4}{Bounding coordinates and charging areas}
+Let \(N_i\) be the outward normal at arm \(i\), of angle
+\(2x\sum_{j<i}w_j\). Use \(v_e=c_i N_i\) on this arm. It contributes
+\(c_i(N_i\cdot X-1)\) with \(X\) its inner endpoint, independent of
+where on the side the arm starts. On links take arbitrary vectors.
+To prove \(c+\sum_j h_j\cdot X_j<0\), collect the endpoint sum in
+(1) as \(-\sum c_i+\sum_j h'_j\cdot X_j\). It suffices to check
+\[
+ 2rH(M)-W+\lambda r\kk\sqrt M-\lambda\Tc-\sum c_i-c
+                      -2\sum_j\|h'_j-h_j\|_1>0 . \tag{2}
+\]
+Indeed each point has radius below two. Apply (2) at \(0,M_0\).
+The 124 tests bound both coordinates of every junction and one
+difference in Section 6. Every margin exceeds .00012.
+
+\lead{Signed areas.} Give the regions prices \(p_i\), of span \(w\)
+with \(wr\sqrt{M_0}\le\kk\). Then for the reassigned areas \(a_i'\),
+\[
+             \sum_i p_i(a-a_i')\le awd\le r\kk\sqrt M\le L-L_G.
+\]
+Let \(t\) be the left price minus the right price on each oriented
+path. For an arm to \(X\) on side normal \(N\), write \(D=1-N\cdot X\)
+and \(u=N\times X=(\Ja N)\cdot X\). For a link \(X\to Z\) use
+\(e=|Z-X|/2\). Put \(F_t(z)=\int_0^z\sqrt{1-t^2v^2}\,dv\) for
+\(z\ge0\), and \(F_t(z)=z\) for \(z<0\). With path lengths
+\(\ell\) require \(|t|\ell\le2.08,\ |t|D\le.83\) or
+\(|t|e\le.83\) as appropriate. Then
+\[
+\begin{aligned}
+ L\ge {}&\sum_i p_i(a-w_i\tan x)\\
+ &+\sum_{\rm arms}\left[F_t(D)-t(1+D)u/2\right]\\
+ &+\sum_{\rm links}\left[2F_t(e)-t X\times Z/2\right].
+\end{aligned}\tag{3}
+\]
+Set \(w_i=0\) for labels missing the wall. This is the signed
+curve comparison of \cite[Section 8]{square} with outer corner
+integral \(\tan x\) and perpendicular closures on the supporting
+lines. Specifically the price-weighted signed cap terms in the
+length bounds, added to \(\sum p_i(a-a_i')\), give the displayed
+constant and chord terms by summation of triangle boundaries.
+
+
+\heading{5}{A single comparison for each one-center case}
+For class 7-26 take Cartesian coordinates at \(X_1,X_2\).
+At the other five points use \(D_i,u_i\), so
+\[
+                  X_i=(1-D_i)N_i+u_i\Ja N_i .
+\]
+The following intervals, in hundredths, come from (2).
+\begin{center}\small
+\begin{tabular}{@{}rcc@{}}
+\toprule
+Point&Pentagon&Hexagon\\\midrule
+0&\([50,73]\times[-35,-14]\)&\([60,78]\times[-31,-14]\)\\
+1&\([18,39]\times[21,44]\)&\([19,36]\times[18,39]\)\\
+2&\([6,30]\times[8,33]\)&\([6,26]\times[6,28]\)\\
+3&\([48,71]\times[-5,20]\)&\([53,74]\times[1,25]\)\\
+4&\([51,75]\times[-34,-12]\)&\([41,59]\times[-5,13]\)\\
+5&\([48,72]\times[17,39]\)&\([38,56]\times[-11,6]\)\\
+6&\([34,57]\times[-8,13]\)&\([43,61]\times[-18,-1]\)\\\bottomrule
+\end{tabular}
+\end{center}
+Set \(p_7=0\). In units of \(10^{-5}\) the other seven prices are
+\[
+\begin{array}{@{}rrrrrrr@{}}
+9394&34632&-69314&-13017&53797&6024&-7853\\
+29819&71123&-37859&-15515&-3416&5003&15817 .
+\end{array}
+\]
+On each link choose a fixed vector \(n\) of norm at most one.
+In (3) replace \(e\) by \(n\cdot(Z-X)/2\). This gives a lower
+bound by monotonicity. Check the products at the projected vertices
+and use the length cap on the physical half chord.
+
+All primitive terms are separately concave because their distance
+arguments are affine and the prices are constant. Every chord cross
+term is separately affine, as are the ordinary arm area terms.
+Arm 1 has \(N_1=(1,0)\) and gives the same conclusion. Write
+\(X_1=(h,v)\), \(N_2=(c,s)\). The remaining arm has area term
+\[
+            -(p_1-p_2)(2-ch-sv)(cv-sh)/2 .
+\]
+Its pure second derivatives are \(-(p_1-p_2)cs\) in \(h\) and
+\((p_1-p_2)cs\) in \(v\). Thus from the least of the \(4^7\)
+vertex values subtract only \((p_1-p_2)cs\) times the squared width
+in \(v\) divided by eight. This follows by successive interpolation
+on each coordinate. The resulting margins over \(\Tc\) exceed
+.065 and .032, respectively. This excludes both cases.
+
+\heading{6}{The price of moving the central interface}
+For class 6-52 use \(D_i,u_i\) as above for the six arm junctions.
+Write \(Z_0=X_6,\ Z_3=X_7\) for the ends of the link between the
+two interior regions. In run \(i\) take the frame at angle
+\(2x\sum_{j<i}w_j+xw_i\). At runs 0 and 3 the frames are opposite.
+Write \(Z_i=(a_i,b_i)\) in its own frame. The coordinate tests (2)
+give
+\[
+        U_*=(b_0-b_3)/2,\qquad
+        |U_*|<.12\ (m=5),\quad |U_*|<.14\ (m=6).
+\]
+Choose \(p_6=U_*,\ p_7=-U_*\). Allow each other price in
+\([-1.60,.70]\) and \([-1.33,.16]\), respectively.
+Both ranges pass the span test in Section 4.
+
+\lead{Separating the two ends.} The central link runs from \(Z_3\)
+to \(Z_0\) with price difference \(2U_*\). Its length is at most
+.87 by Section 8. With \(l=|Z_0-Z_3|\), integration of
+\(1-\sqrt{1-z^2}=z^2/(1+\sqrt{1-z^2})\) gives
+\[
+ l-2F_{2U_*}(l/2)
+   \le \frac{U_*^2 l^3}{3(1+\sqrt{1-U_*^2 l^2})}\le .12 U_*^2 .
+\]
+Also \(l\ge a_0+a_3+.45(b_0+b_3)^2\), by
+\(l^2=(a_0+a_3)^2+(b_0+b_3)^2\) and \(2l\le1.74\).
+These bounds include \(l=0\).
+
+Put \(\epsi=1\) for \(i=0,1,2\), and \(-1\) for \(i=3,4,5\).
+Set \(v_i=\epsi U_*\). For \(i=0,3\) define
+\[
+        C_i=a_i+.9b_i^2-(.9+a_i)v_i b_i+(2a_i-.06)v_i^2 .
+\]
+Substitution of \(2U_*=b_0-b_3\) gives
+\[
+\begin{aligned}
+ C_0+C_3
+ &=a_0+a_3+.45(b_0+b_3)^2-.12U_*^2+U_*(a_3b_0-a_0b_3)\\
+ &\le 2F_{2U_*}(l/2)-U_* Z_3\times Z_0 .
+\end{aligned}
+\]
+Thus the charge of the central link can be split between its two
+ends. The other terms in (3) can now be grouped by the six wall runs.
+We will allow \(U_*\) to vary over its full interval independently
+in each comparison. The identity above is used only on summing,
+with its actual value common to all six runs.
+
+\heading{7}{The six inequalities around the rim}
+Write \(j=i+1\) modulo six. For a link with chord from \(Y\) to
+\(Z\) define
+\[
+        B(Y,Z;t)=2F_t(|Z-Y|/2)-tY\times Z/2 .
+\]
+For the arm end at \(X_i\), with reference \((d_i^0,u_i^0)\)
+and constant \(\beta_i\) in Section 8, set
+\[
+ h_i=D_i-d_i^0,\quad k_i=u_i-u_i^0,\qquad \lambda_i=\beta_i-h_i/2 .
+\]
+Define
+\[
+ \begin{aligned}
+ A_i(q)={}&q\left(a-w_i\tan x+
+              \tfrac12\big((1+D_i)u_i-(1+D_j)u_j\big)\right)\\
+          &+\tfrac12 F_{2(\lambda_i-q)}(D_i)
+           +\tfrac12 F_{2(q-\lambda_j)}(D_j).
+ \end{aligned}
+\]
+When \(i=1,2,4,5\), put \(f_i(q)=A_i(q)+B(X_j,X_i;q-v_i)\).
+When \(i=0,3\), use instead
+\[
+ f_i(q)=A_i(q)+B(Z_i,X_i;q+v_i)+B(X_j,Z_i;q-v_i)+C_i .
+\]
+Let \(V_i\) be the polynomial in \(h_i,k_i,U_*\) specified in
+Section 8. For each feasible configuration, every run lies in an
+accepted subdivision box. On that box one constant price \(q\)
+from Section 6 passes all path tests and satisfies
+\[
+              \boxed{ f_i(q)+V_i-V_j>c_i+s_i U_* .} \tag{4}
+\]
+This is the only subdivision check in this note.
+
+\lead{Summation.} Set \(p_i\) equal to the chosen \(q\) for each run.
+At an arm the two primitive arguments in price average to the
+physical price difference. The tests pass for that average.
+Concavity of \(F\) in price shows that the two half-weight terms
+sum to at most the physical term. Arm area terms telescope to the
+ones in (3). The prices of the two interior labels have sum zero,
+and the central link estimate applies. Thus
+\[
+ L\ge\sum_i f_i(p_i)>\sum_i c_i+U_*\sum_i s_i =
+ \begin{cases}
+ 7.01182>7.009102>\Tc,&m=5,\\
+ 6.86106>6.860958>\Tc,&m=6 .
+ \end{cases}
+\]
+This excludes both two-interior-region cases, proving the theorem.
+\closer
+
+\heading{8}{Data, path caps and interpolation}
+Run \src{python3 checks/small\_eight.py} to reproduce the numerical
+comparisons. Each record in \src{small-eight.json} uses \(m\) and the
+last two digits of the class as its key. Use the graph enumeration
+of \cite{red}. All subgraphs keep the rim, and all completions are
+tested under boundary symmetries and interior permutations.
+
+\lead{Body data.} Test convex orientation and cross-distances on all
+vertices. Round square roots of body areas down in millionths and
+add one unit to the upper estimate of \(b_+\). Wall supports and
+trigonometric constants use the grid \(10^{-44}\) of \cite{red}.
+For (2), \(\lambda,c_i\), link vectors and body coordinates are in
+millionths. For the distance tests enlarge each shift component
+to its adjacent integer endpoints in these units. Take both signs
+of the coordinate tests in point order, lower first, then the
+difference in Section 6. For 6-52 the boxes are under \src{boxes}
+in hundredths with \(X_6,X_7\) in their separate frames.
+
+\lead{Length caps.} Use the arms in order then the links of Section 2.
+Each marked record gives cap, reduced coefficient (both in hundredths)
+and body list. The caps are
+\begin{center}\footnotesize
+\begin{tabular}{@{}lcll@{}}
+\toprule
+Class&\(m\)&Arms&Links\\\midrule
+7-26&5&74 85 74 72 79 76 57&30 62 71 37 65 49 47\\
+7-26&6&79 85 75 74 59 56 61&29 54 60 48 56 54 39\\
+6-52&5&74 74 48 59 59 48&53 53 68 77 66 66 77 68 76\\
+6-52&6&74 74 58 74 74 58&61 61 80 80 61 61 80 80 87\\\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Polynomials.} In 7-26 the support vectors have entries in
+hundred-thousandths. In 6-52 each row of \src{potentials} gives
+\(d_i^0,u_i^0,\beta_i\), then coefficients of \(V_i\) on
+\[
+        h_i,\ k_i,\ h_i^2,\ h_i k_i,\ k_i^2,\ h_i U_*,\ k_i U_*,\ U_*^2 .
+\]
+The \src{thresholds} rows give \(c_i,s_i\). Both tables use \(10^{-5}\).
+
+\lead{Arithmetic.} Use the integrated binomial series as in
+\cite[Section 11]{five}, rounding losses upward and using a geometric
+tail of ratio .7 at the first omitted term. Section 5 uses 24 terms
+on the \(10^{-44}\) grid. For (4) use the \(2^{-50}\) grid and
+\src{five\_interval.hpp}, with C++20 signed 128-bit products.
+No floating point choice is used without a subsequent integer test.
+
+\heading{9}{Checking a five- or seven-variable box}
+Use the variables \(D_i,u_i,D_j,u_j\), then \(a_i,b_i\) when
+present, then \(U_*\). Exclude a box when a link chord is necessarily
+longer than its cap. Otherwise propose a single price \(q\) by the
+sign of the price derivative at midpoint estimates, using bisection
+if needed. Use a projection as in Section 5 for each link of
+\(f_i\), suggested by the midpoint of the chord enclosure.
+Check norms of the support vectors, allowable prices, products
+on the whole box and the length caps for unprojected half chords.
+When a test fails, bisect a longest interval, first in case of a tie.
+
+\lead{Second derivatives.} At constant \(q\), a projected primitive
+is separately concave since each coordinate changes only price or
+only distance. The cross terms with these prices are separately
+affine. In either half-weight wall primitive use evenness to put
+\(t=2(\lambda-q)\), of slope \(-1\) in \(D\). An upper bound on
+its second derivative in \(D\) is
+\[
+                    [-t^2D+2tD^2]_+ .
+\]
+Indeed drop the nonpositive second derivative in price and use
+\(1/\sqrt{1-(tD)^2}<2\). For \(C_i\) include \(1.8\) in \(b_i\)
+and \(4a_i-.12\) in \(U_*\). Include the signed second derivatives
+of \(V_i-V_j\). No other positive allowances are needed.
+
+With \(K_j\) the summed upper bounds and \(l_j\) the widths, check
+the lower margin in (4) exceeds \(\sum_j (K_j)_+l_j^2/8\) at every
+vertex. Successive interpolation gives (4) on the box. At a fork,
+fix the vertex of \(a_i,b_i,U_*\). The remaining two pairs of
+coordinates separate, so take the sum of their independent minima.
+One run of \src{small\_eight\_boxes.cpp} gave 44,382 excluded boxes
+and 4,178,183 positive boxes.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{main} Companion note, \emph{Eight equal areas in regular polygons. The seven-contact wheel}.
+\bibitem{red} Companion note, \emph{Eight equal areas in regular polygons. Wall and contact reduction}.
+\bibitem{square} Companion note, \emph{Eight equal areas in a square}.
+\bibitem{five} Companion note, \emph{Five equal areas in regular polygons with up to eight sides}.
+\end{thebibliography}
+\endgroup
+\end{document}
+

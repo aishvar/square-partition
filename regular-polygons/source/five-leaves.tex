@@ -1,0 +1,579 @@
+\documentclass[11pt,letterpaper]{article}
+\newcommand{\runningtitle}{FIVE REGIONS IN REGULAR POLYGONS}
+\input{proofstyle}
+\hypersetup{pdftitle={Five equal areas in regular polygons with up to eight sides},
+ pdfsubject={Five-leaf trees, a ten-variable critical point and finite certificates}}
+\newcommand{\LL}{L_\star}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\Ph}{\Phi}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\ttt}[1]{\texttt{#1}}
+\begin{document}
+\opening{RESEARCH DRAFT}{Five equal areas in regular polygons\\with up to eight sides}
+\lead{Theorem.} In a regular \(m\)-gon of inradius \(r\) and outer perimeter
+\(p_{\rm out}\), let \(P_5\) be the least sum of the full perimeters of
+five measurable sets of equal area forming a partition. Use De Giorgi
+perimeter and allow disconnected sets. Then
+\[
+ \boxed{P_5=p_{\rm out}+2r\LL.}
+\]
+Here \(\LL\) is the minimum internal length at inradius one, with each
+shared interface counted once. For \(m=3,5,6,7,8\) the exact value is the
+critical value specified in Section 1. For \(m=4\), \cite{sq} gives
+\(\LL=4+4\sqrt{(1+\pi/3-\sqrt3)/5}\).
+
+\fig{.98}{fifths.pdf}
+\smallnote{Attaining partitions. Each has three junctions, five paths to
+the boundary and two paths between junctions. The square is different.
+Its optimal partition has one region entirely in the interior.}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}lcrr@{}}
+\toprule
+Regular polygon & Side steps & \(\LL\) & \(P_5\) at side one\\ \midrule
+Triangle & \ttt{0111} & 5.489075913692 & 6.169119456373\\
+Square & --- & 5.004225860854 & 9.004225860854\\
+Pentagon & \ttt{1111} & 4.850856127294 &11.676630672414\\
+Hexagon & \ttt{1211} & 4.976193776862 &14.619020449834\\
+Heptagon & \ttt{1212} & 4.896998285103 &17.168721717994\\
+Octagon & \ttt{2212} & 4.877435354942 &19.775170583499\\
+\bottomrule
+\end{tabular}
+\end{center}
+The values are rounded. For a given side length \(s\) multiply the last
+column by \(s\). The first four shapes in the table can be compared with
+Cox and Flikkema's numerical candidates \cite{cox}, using their scale and
+counting convention. No symmetry of a competitor is imposed.
+
+\smallnote{This AI-assisted proof uses finite graph and interval calculations.
+It has not undergone human peer review or formal verification.}
+
+\heading{1}{The critical value}
+Work at inradius one. Put \(x=\pi/m,\ \tau=\tan x,\ a=m\tau/5\).
+Index the side normals by
+\[
+ n_j=(\sin(2jx),-\cos(2jx)).
+\]
+Read the four digits on page one as \((l,e,l',e')\). The central path
+ends on side zero. Traveling counterclockwise from that endpoint, the
+wall labels are \(1,2,0,3,4\). They pass through
+\(l,e,m-l-e-l'-e',e',l'\) corners respectively.
+The next two transitions are on sides \(l,l+e\). On reflecting the left
+side in the vertical axis we use the same convention with \(l',e'\).
+
+For one side put \(X=(u,v),\ Z=(w,h),\ n=n_l,\ N=n_{l+e}\).
+Write \(n^\perp\) for a counterclockwise quarter-turn, and define
+\[
+\begin{aligned}
+ D_n(X)&=(2-X\cdot n)X\cdot n^\perp,\qquad
+ F_t(d)=\int_0^d\sqrt{1-t^2s^2}\,ds,\\
+ b&=1-X\cdot N,\quad c=1-X\cdot n,\quad d=|X-Z|/2,\\
+ G&=a-e\tau-\tfrac12(D_N(X)-D_n(X)),\\
+ H&=a-l\tau-\tfrac12(D_n(X)-(2+h)w+uh-vw),\\
+ \GG_{le}(u,v,w,h,p,q)&=F_p(b)+F_{p-q}(c)+2F_q(d)+pG+qH .
+\end{aligned}
+\]
+For \(z=(u,v,U,V,w,h,p,q,P,Q)\) let
+\[
+ \Ph(z)=\GG_{le}(u,v,w,h,p,q)+\GG_{l'e'}(U,V,-w,h,P,Q)+F_{q-Q}(1+h).
+\]
+The three junctions are \((u,v),(-U,V),(w,h)\). The last four variables
+are prices for \(2,1,3,4\), with zero price for region \(0\).
+
+\lead{Exact formula.} Take the unique zero \(z_\star\) of
+\(\nabla\Ph=0\) in the closed box of maximum-norm radius \(10^{-5}\)
+about the listed center. Set \(\LL=\Ph(z_\star)\).
+The following centers are in millionths. The vertical line separates
+coordinates from prices.
+\begin{center}
+\begingroup\scriptsize
+\setlength{\tabcolsep}{2.9pt}
+\begin{tabular}{@{}r rrrrrr|rrrr@{}}
+\toprule
+\(m\)&\(u\)&\(v\)&\(U\)&\(V\)&\(w\)&\(h\)&\(p\)&\(q\)&\(P\)&\(Q\)\\\midrule
+3&393439&-219324&433635&349381&-370868&52786&115187&228642&-118384&-434459\\
+5&197650&16758&197650&16758&0&-89097&614758&284535&614758&284535\\
+6&270297&111438&167008&6056&56844&-59020&127909&266237&801841&463438\\
+7&238959&70532&238959&70532&0&-49580&392669&432248&392669&432248\\
+8&244753&66838&226339&-35060&89959&-95670&303263&-7207&452623&304009\\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}
+Section 8 checks the critical box and the attaining arcs. In the lower
+bound, prices are chosen anew for each box of possible junctions.
+
+\heading{2}{How much area can be disconnected?}
+Use the polygonal approximation in \cite[Section 5]{pol}, including
+exact volume correction and one label on a small neighborhood of each
+corner. A piece is a maximal set of triangles of one label connected
+across edges in a conforming triangulation.
+
+\lead{Temporary scale.} For Sections 2--6 take the total area to be five,
+so the inradius is \(R=1/\sqrt a\), outer perimeter \(p_o=10/R\) and
+the desired lower bound on internal length \(L\) is \(R\LL\). We can
+assume \(L\le T\), since \(R\LL<T\). The constants below are rational.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\(m\)&\(T\)&\(D_0\)&\(b_0\)&\(\beta_*\)&\(d_0\)\\\midrule
+3&5.385&.43&1.447&.445&.017\\
+5&5.692&.32&1.941&.250&.005\\
+6&5.979&.39&2.046&.340&.016\\
+7&5.965&.35&2.118&.320&.006\\
+8&5.9914&.35&2.170&.330&.004\\\bottomrule
+\end{tabular}
+\end{center}
+For each label \(i\) retain a largest piece of area \(m_i\). Let
+\(y_i\) be the sum of square roots of all its discarded areas. Put
+\[
+ d_i=1-\sqrt{m_i},\quad D=\sum d_i,\quad Y=\sum y_i,\quad M=\sum(1-m_i).
+\]
+Full perimeters add over pieces. We claim
+\[
+ D<D_0,\qquad Y\ge\max\{(1+\sqrt2)D,\sqrt M\},\qquad
+ 2D-D^2\le M\le2D. \tag{1}
+\]
+The last estimates follow from \(M=2D-\sum d_i^2\) and subadditivity
+of the square root. Planar isoperimetry gives
+\[
+ Y-D\le(t_0:=(p_o/2+T)/\sqrt\pi-5).
+\]
+With a common upper bound on summands of fixed total, their square roots
+have least sum by filling the bound repeatedly, with one remainder.
+This follows by concavity. Hence \(y_i-d_i\ge f(d_i)\), where
+\[
+ f(t)=j(1-t)+\sqrt{1-j(1-t)^2}-1
+\]
+between \(1-1/\sqrt j\) and \(1-1/\sqrt{j+1}\).
+These branches are increasing and concave. The endpoint values imply
+\(y_i\ge(1+\sqrt2)d_i\).
+
+\heading{3}{Wall cost and reassignment}
+If \(D\ge D_0\), reduce entries to have sum \(D_0\), then move pairs to
+endpoints of their branches until at most one is interior, without increasing
+the sum of \(f\). Since \(D_0<2v_2\) for \(v_j=1-1/\sqrt j\),
+\[
+ Y-D\ge \min_{v_j\le D_0}\{f(v_j)+f(D_0-v_j)\}.
+\]
+For \(m\ge5\) this exceeds \(t_0\). For the triangle it exceeds .782 and
+\(t_0<.915\). The total excess of full piece perimeters over their disk
+bounds is then at most \(E=2\sqrt\pi(t_0-.782)\).
+Each piece has full perimeter at most \(2\sqrt\pi+E<p_o/2\), so cannot
+touch all three sides. Indeed, a triangle of contact points \(X_i\) on
+the respective walls has perimeter at least
+\(\sum_i(X_i-X_{i+1})\cdot(n_i-n_{i+1})/\sqrt3=3\sqrt3R=p_o/2\).
+The outer walk of the piece bounds the perimeter of its convex hull.
+As in \cite[Section 3]{six}, the excess of a piece of perimeter \(p\)
+with contacts \(s_j\) on its walls is at least \(.84\sum s_j^3/p^2\).
+There are at most two such terms per piece. H\"older's inequality gives
+at least \(.84p_o^3/[2(p_o+2T)]^2>E\), proving (1).
+
+\lead{Relative perimeter.} Every discarded piece has area \(z\le1/2\)
+and perimeter inside the polygon at least \(b_0\sqrt z\).
+By the profile in \cite[Sections 1--2]{pol} the squared ratio is
+nonincreasing. At \(z=1/2\) the candidates are \(2\pi\) and
+\(8R^2[v\cot v+(\tau/x)v(v-2\pi/5)]\) for \(v=\pi/2-jx\),
+\(1\le j\le m/2\), with continuous values at zero.
+
+\lead{Assignment.} Group discarded triangles by edge connectivity, ignoring
+their labels. For group \(U\) write \(I_U\) for the length of its internal
+interfaces, \(H_U\) for its contact with retained pieces and \(k_U\ge1\)
+for their number of distinct labels. Assign \(U\) uniformly to one of
+these neighbors, independently over groups. All contacts with retained
+pieces originally separate different labels by maximality. Write \(L_G\)
+for the new length. By the profile, reflection in one wall or ordinary
+isoperimetry respectively,
+\[
+ \Ex(L-L_G)=\sum_U(I_U+H_U/k_U),\qquad
+ b_0Y\le\sum_U(2I_U+H_U)/c_U ,
+\]
+where \(c_U=1,\sqrt{2\pi}/b_0,2\sqrt\pi/b_0\) for at least two, one,
+or zero contacted walls. The latter two bounds follow by applying each
+estimate separately to every discarded piece of the group.
+
+
+\heading{4}{The finite contact calculation}
+Each resulting region is connected across edges. The sum of the positive
+area errors is at most \(M\). We will give every pattern a number
+\(\beta\in[0,.5]\) such that
+\[
+ L_G+\beta b_0Y\ge R\LL. \tag{2}
+\]
+With all assignments but one fixed, the sum of the rates over the choices
+for \(U\) will be at most \(c_U\). Then
+\(\Ex\beta\le c_U/k_U\) for every group. Thus
+\(\Ex(\beta b_0Y)\le\sum_U(I_U+H_U/k_U)\), since also
+\(\Ex\beta\le.5\le c_U/2\). Taking expectations in (2) proves the theorem.
+With no discarded groups, (2) suffices directly.
+
+\lead{Enumeration.} Fix a radial subdivision of a thin collar before
+assignments. Each collar cell inherits the current label of its original
+boundary triangle. A contact in the graph includes
+an edge inside the polygon or in this collar. Use only the original
+lengths and areas in estimates. Record the wall runs, ignoring isolated
+points, in cyclic order starting at a corner. For any division of the
+five labels into two connected induced subgraphs, the word switches
+between them at most twice. Otherwise disjoint paths join alternating
+boundary intervals, contradicting Jordan separation. Summing over the
+four cuts of a spanning tree bounds the word length by eight
+\cite[Section 3]{sq}.
+
+List the words with labels numbered by first appearance. Try every
+connected graph \(e\) on five labels containing the consecutive pairs
+and passing all split tests. Place the remaining corners, allowing
+repetitions, in nondecreasing run order. The first run reappears at the
+end. Record the labels \(F_j\) along side \(j\), including the end runs.
+Take classes up to relabeling and polygon symmetry. The counts below use
+all such choices, with one placement for a one-letter word.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(m\)&Choices&Classes&Ordinary witnesses&Remaining classes\\\midrule
+3&10,577&1,431&97&1\\
+5&53,404&4,827&498&1\\
+6&108,094&8,435&1,088&4\\
+7&207,032&13,978&2,140&1\\
+8&378,212&22,735&4,039&2\\\bottomrule
+\end{tabular}
+\end{center}
+The classes record the wall sets and graph. We verify the order in
+the exceptional cases in Section 6.
+
+\heading{5}{Convex bodies and conditional sums}
+Give each label a convex polygon \(K_i\), possibly a point or a segment.
+For \(ik\in e\) require \(|X-Y|\le1\) whenever \(X\in K_i,\ Y\in K_k\).
+With \(b_i=\sqrt{|K_i|}\), \(b_{\max}=\max b_i\) and \(N_j\) the outward
+side normals, put
+\[
+ B=2\sum b_i-2R\tau\sum_j\max_{i\in F_j,\ X\in K_i}X\cdot N_j .
+\]
+The checker rotates all normals and bodies by \(\pi/2\) relative to Section 1. The Wulff inequality on each
+full merged region of area \(a_i\) gives \(2b_i\sqrt{a_i}\), and
+\(\sqrt{a_i}\ge 1-d_i\). Subtract the wall supports. The sum of the two
+support charges on a shared edge is at most its length by the distance
+condition. Thus \cite[Section 6]{sq} gives
+\[
+ L_G\ge B-2b_{\max}D . \tag{3}
+\]
+A witness remains valid for subsets of its graph and wall incidences.
+For every ordinary witness choose a nonnegative multiple of .001 with
+\[
+ B>T,\qquad B+D_0[2.414b_0\beta-2b_{\max}]>T.
+\]
+By (1) and interpolation, the smallest such available rate proves (2).
+Give the remaining cases the rate \(\beta_*\) from Section 2.
+
+\lead{Checking one assignment at a time.} In the collar graph give
+the varying group a temporary label with neighbor set \(A\), possibly
+including additional neighbors. Assigning it to \(j\in A\) adds a star
+on \(A\) centered at \(j\) to the fixed contacts and adds \(j\) to the
+touched wall sets. As in \cite[Section 6]{six}, from every class with
+rate above .2 try every current recipient and every such set \(A\)
+consistent with its star. Try all subsets of that star already present
+elsewhere, and all subsets of the recipient's wall appearances made by
+the group, allowing any of those to be present elsewhere too. Repeat
+the star and wall additions with each \(j\in A\). Count absent classes
+as zero. This overestimates the actual sum. Two choices or rates all
+at most .2 already suffice, since there are at most five neighbors.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+ & &\multicolumn{3}{c}{Maximum sum in thousandths}\\
+ \(m\)&Families&No walls&One wall&At least two\\\midrule
+3&13,952&1780&1652&936\\
+5&1,080&1250&676&614\\
+6&10,440&1700&894&918\\
+7&10,620&1104&640&608\\
+8&21,528&1320&660&691\\\bottomrule
+\end{tabular}
+\end{center}
+All entries meet their respective limits \(1000c_U\).
+
+\heading{6}{The remaining networks}
+In every remaining class the labels and orientations can be chosen so
+the graph is the five-cycle \(1,2,0,3,4\) with edges \(01,04\) added.
+One hexagon class lacks \(04\). Each label meets the wall, and deleting
+any one leaves a connected graph. Each therefore has a single wall run by
+separation. The boundary cycle is forced, since after deleting \(0\)
+there is just the path \(2,1,4,3\). The adopted wall sets have consecutive
+intersections of size one, determining all corner labels. In the triangle
+the two labels with no corner are placed by this same cycle. This gives
+the side steps of Section 1, listed below.
+
+The extended internal network is a tree with five leaves by
+\cite[Section 3]{sq}. Interior edges separate the two runs at the gaps
+between the two blocks of leaves cut off by that edge. Thus the additional
+edges are the two links from the ear junctions to the central junction.
+Distinct branches induce distinct leaf splits since each intervening
+junction has a third branch leading to a leaf. The two gap labels
+determine the split, excluding duplicate contacts. The exceptional
+hexagon with steps \ttt{2111} and no \(04\) has a degree-four junction
+of \(01,03,34,14\). Split off \(03,34\) with a virtual \(04\) of length
+zero. Remove the collar, keeping any zero-length paths.
+
+\lead{Length caps.} Suppose \(L_G+\beta_* b_0Y\le T\) at area five.
+Use one more witness per tree, including the virtual link. The checker
+verifies
+\[
+ B-2b_{\max}D+\beta_*b_0\max\{\sqrt{2D-D^2},(1+\sqrt2)D\}>T
+ \quad(d_0\le D\le D_0)
+\]
+at \(d_0,1-1/\sqrt2,D_0\). The two branches of the maximum switch at
+the middle point and are concave separately. Thus \(D<d_0,\ M<2d_0\).
+For an individual path, reduce the allowed interbody distance for its
+two labels to \(\lambda<1\). This adds \((1-\lambda)\ell\) to (3) if
+the path length in this scale is \(\ell\). Check for each listed cap \(c\)
+\[
+ \beta_*b_0\sqrt{2-d_0}>2b_{\max}\sqrt{d_0},
+ \qquad B+(1-\lambda)Rc>T .
+\]
+The first inequality pays for the \(D\) term using (1). Thus the path
+length at inradius one is at most \(c\). The order below is
+\(02,12,01,03,34,04,14\) and entries are in hundredths.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rcrrrrrrr@{}}
+\toprule
+\(m\)&Steps&02&12&01&03&34&04&14\\\midrule
+3&0111&92&122&103&137&76&74&142\\
+5&1111&107&91&42&107&91&42&97\\
+6&1211&111&101&51&109&98&44&115\\
+6&2111&120&120&60&120&120&60&125\\
+6&1111&125&125&60&125&125&60&130\\
+7&1212&120&120&60&120&120&60&120\\
+8&2212, 1212&120&120&60&120&120&60&120\\\bottomrule
+\end{tabular}
+\end{center}
+
+\heading{7}{Signed caps reduce the problem to six positions}
+Return to inradius one. Each actual merged area is denoted by \(a_i\)
+in this scale, and \(\sum (a-a_i)_+\le aM\).
+Consider the two wall paths of Section 1, oriented toward \(X\).
+Close by the perpendicular and the wall to get signed areas
+\(\gamma_N,\gamma_n\), positive counterclockwise. Close the link from
+\(X\) to \(Z\) by its chord and denote its signed area by \(\delta\).
+Use this convention on the reflected left half as well. Write
+\(\gamma_0\) for the bottom path's signed area in the right frame.
+
+Replacing wall paths by perpendiculars and links by chords gives reference
+areas \(a-G,a-H\). Indeed, with the area form
+\(\frac12(X_1\,dX_2-X_2\,dX_1)\), a full wall side contributes \(\tau\).
+An endpoint on the wall of normal \(n\), followed by a perpendicular to
+\(X\), adds \(D_n(X)/2\) relative to the midpoint. The link contributes
+\((uh-vw)/2\). Adding back the caps gives
+\[
+ a_2=a-G+\gamma_N-\gamma_n,\qquad
+ a_1=a-H+\gamma_n-\gamma_0+\delta.
+\]
+On the other side interchange \(2,1\) with \(3,4\), use the reflected
+variables, and reverse the bottom sign. These formulas also follow by
+letting collar thickness tend to zero. They need no assumption on the
+simplicity of a reference path.
+
+Assign prices \(p,q,P,Q\) as in Section 1. For the right half the cap
+coefficients are \(p,q-p,q\) and for the bottom path the coefficient is
+\(Q-q\). By the signed curve estimate in \cite[Section 4]{sq}, a path of
+length \(s\) and signed cap \(C\) satisfies
+\[
+ s-tC\ge F_t(b)\quad\text{at a wall},\qquad
+ s-tC\ge 2F_t(d)\quad\text{on a link}.
+\]
+Here \(b\) is the wall distance and \(d\) half the endpoint distance.
+We require \(|t|s\le 2.08<2\pi/3\) and \(|t|b\) or \(|t|d\)
+at most \(.83<5/6\). Thus for prices of magnitude at most 1.4,
+\[
+ L_G/R\ \ge\ \Ph(z)+\sum_i p_i(a_i-a)
+             \ \ge\ \Ph(z)-2.8aM ,
+\]
+where \(p_0=0\) and \(L_G\) still denotes length at area five.
+Since \(\beta_* b_0R>2.8\sqrt{2d_0}\) and \(Y\ge\sqrt M\),
+the error is paid for by \(\beta_* b_0Y/R\).
+It remains to find admissible prices giving \(\Ph(z)\ge\LL\)
+for every possible set of junctions. Sections 8--9 do this.
+
+
+\heading{8}{Attainment and a strictly convex local comparison}
+For a wall path with signed coefficient \(t\) and perpendicular distance
+\(b\), take the short circular arc of signed curvature \(t\), starting
+inward normally. Its initial wall coordinate, measured along \(n^\perp\)
+from the midpoint, is
+\[
+ X\cdot n^\perp+\frac{t b^2}{1+\sqrt{1-t^2b^2}} .
+\]
+For each link from \(X\) to \(Z\) take the minor arc of curvature \(q\).
+Apply the same rules in the reflected frame. Use \(Q-q\) for the bottom
+arc, and use segments at zero curvature. The signed cap is
+\(-\partial_t F_t(b)\) at a wall and
+\(-2\partial_t F_t(d)\) for a link, by direct integration.
+Consequently the four price derivatives of \(\Ph\) are exactly the
+four target areas minus the respective enclosed areas. At the critical
+point all five areas are \(a\), and the arc lengths add to \(\LL\).
+
+\fig{.78}{fifths-more.pdf}
+\smallnote{The heptagon and octagon. The first has a straight path from
+the bottom wall. In the second that path is curved.}
+
+\lead{Fit.} A minor arc from \(A\) to \(B\) lies in the triangle with
+base \(AB\) and apex the intersection of the endpoint tangents. Writing
+\(y=t|B-A|/2\), that apex is
+\[
+ (A+B)/2-\frac{y}{2\sqrt{1-y^2}}(B-A)^\perp .
+\]
+At \(t=0\) use the midpoint. The interval tests place all wall starts on
+the indicated open sides in order, and the other vertices strictly
+inside. They separate nonincident triangles by a line and the interiors
+of incident triangles by a line through the shared vertex, with all
+other vertices strictly separated.
+
+\lead{Local comparison.} Near the critical point let \(\xi\) denote
+the six coordinates and \(\eta\) the four prices. Write \(J\) for
+the full Hessian of \(\Ph\). Choose a fixed rational matrix \(C\) close
+to \(-J_{\eta\eta}^{-1}J_{\eta\xi}\) there. Substitute
+\(\eta=\eta_\star+C(\xi-\xi_\star)\). On the closed box of radius .001
+the price tests hold and the resulting Hessian is positive definite by
+interval elimination. The gradient at the center vanishes. Hence
+\(\Ph\ge\LL\) throughout this box.
+
+\heading{9}{A global inequality on boxes of junction coordinates}
+Use all trees listed in Section 6. Each coordinate lies in
+\([-2,2]\) for \(m=3\), or \([-1.3,1.3]\) otherwise, by the circumradius.
+Intersect the range of \(1+h\) with the bottom length range. Bisect
+a longest coordinate interval whenever none of the following tests succeeds.
+
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item A wall distance is negative throughout or a wall or link distance
+exceeds its cap throughout. Use the affine wall distances and the minimum
+separation of the two coordinate boxes for a link.
+\item For the winning side steps, the box lies in the local neighborhood
+of Section 8.
+\item Choose four constant prices with magnitudes at most 1.4 and check
+the curve hypotheses of Section 7. The caps of Section 6 bound lengths.
+For wall distances take their maxima on the box, and for each link the
+largest separation of the two coordinate boxes. Use the vertex test below.
+\end{enumerate}
+
+\lead{The link term.} For each link fix a vector \(n\) of norm at most one.
+Use \(b'=n\cdot(X-Z)/2\) in place of \(|X-Z|/2\) throughout the box.
+For negative arguments extend \(F_t(b)\) by \(b\).
+The extension is increasing and concave on the range tested. Thus this
+replacement gives a lower bound. At infeasible vertices, the affine
+extension of a negative wall distance uses the same convention.
+
+\lead{Vertex test.} The new curve terms are concave separately in
+every coordinate because each argument is affine. With
+\(n_l=(c,s),\ n_{l+e}=(C,S)\), the polynomial terms in Section 1 have
+pure quadratic coefficients \(A,-A\) for \(u,v\) respectively, where
+\[
+ A=\big[(p-q)cs-pCS\big]/2.
+\]
+There are no pure squares in \(w,h\). Subtract
+\[
+ \frac{A_+(\Delta u)^2+(-A)_+(\Delta v)^2}{4}
+\]
+and its left counterpart from the minimum over all 64 corners.
+This lower bound follows by successive linear interpolation in each
+coordinate, since \(x^2\) is at most one quarter of the squared interval
+width below its chord. For fixed \(w,h\) the four choices of \(u,v\)
+and four of \(U,V\) can be minimized separately. Every box accepted by the vertex test
+has corrected lower bound strictly above \(\LL\).
+
+These tests cover the full initial box. They give (2) for all remaining
+patterns, and the attaining arcs give equality for the stated partition.
+This proves the theorem. \closer
+
+\heading{10}{Reproducing the finite checks}
+Use the three scripts in the \ttt{checks} directory with Python 3.9
+or later. They require only the standard library.
+
+\lead{Graph data.} \ttt{five\_graphs.py} checks the scalar estimates
+and enumerates the graphs and conditional assignments. For each polygon
+symmetry form the sorted list of five wall incidence codes, one bit
+per side. Minimize this list, and then minimize the edge mask over
+all labelings attaining the first minimum. In the files
+\ttt{five-3.json} through \ttt{five-8.json}, omitting 4, the integer
+body coordinates are in millionths. The program checks convexity,
+all interbody vertex distances, support terms and shoelace areas.
+Square roots of areas are rounded out in millionths. Every witness
+is tested independently of how it was found.
+
+\lead{Critical points.} \ttt{five\_local.py} uses enclosing intervals in
+units of \(10^{-44}\), with trigonometry from \ttt{four\_common.py}.
+For \(z=td\), set \(f(z)=F_t(d)/d\), using the continuous value
+at zero. With \(a_j=4^{-j}\binom{2j}{j}/(2j+3)\) use
+\[
+ -f'(z)=z\sum_{j\ge0}a_jz^{2j},\quad
+ -f''(z)=\sum_{j\ge0}(2j+1)a_jz^{2j},\quad
+ f=\sqrt{1-z^2}-zf'.
+\]
+Both series have coefficients bounded by one, so use geometric tails
+for \(|z|<.85\). Second-order product and chain rules enclose all
+derivatives.
+
+Take four approximate Newton steps from Section 1's center, then
+freeze a rational approximate inverse \(B\) of the resulting Hessian.
+For the map \(z\mapsto z-B\nabla\Ph(z)\) the infinity operator norm of
+the derivative is below \(1/2\) on the displayed box and on a smaller
+box of radius \(10^{-26}\) centered at the numerical iterate. The
+displacement of the latter center is below \(10^{-26}/4\), so the
+smaller box maps into itself. It lies in the larger box. The norm test
+also implies \(B\) is invertible, proving existence and uniqueness of
+the specified zero. All fit and length tests use its enclosure.
+For Section 8 the matrix \(C\) uses coefficients rounded to thousandths.
+Positive interval pivots certify positive definiteness.
+
+\heading{11}{Integer arithmetic for the global comparison}
+\ttt{five\_boxes.py} uses units \(\epsilon=10^{-16}\) for coordinates,
+price choices, directions and constants. Only suggestions for these
+choices can use floating point. The tests use integers and do not depend
+on the quality of the suggestions.
+
+\lead{Series.} For \(z=(td)^2\le.7\), write
+\(F_t(d)=d(1-\sum_{j\ge1}b_j z^j)\), where
+\[
+ b_1=1/6,\qquad
+ b_{j+1}/b_j=\frac{(2j-1)(2j+1)}{(2j+2)(2j+3)} .
+\]
+Round the nonnegative loss up throughout, multiplying the final retained
+coefficient by \(10/3\) to cover its tail. Round the result for \(F_t\)
+down. This can only weaken the lower estimate.
+
+\lead{Allowances.} The rounded trigonometric constants and the three
+constant area terms on each side are within \(\epsilon\). With coordinates
+of magnitude at most two, the affine wall distance error after flooring
+is at most \(5\epsilon\). Allow \(20\epsilon\) in exclusion and upper
+distance tests. The product cutoffs are .829 for distance and 2.07 for
+length, with integer division downward. The link projection is rounded
+down, and its direction has squared norm at most one by integer comparison.
+
+On these ranges each factor in \(D_n\) has magnitude below seven.
+Its total error after rounding is below \(100\epsilon\) by the product
+rule for differences. Thus each doubled area term has error below
+\(210\epsilon\). The error in \(A\) is below \(10\epsilon\), and every
+interval width is at most four. Since \(F_t\) is 1-Lipschitz in its
+argument and all prices have magnitude at most 1.4, the total possible
+overestimate, including the two interpolation corrections and the rounding
+of \(\LL\), is below \(3000\epsilon\). The program reserves \(10^{-10}\).
+Local inclusion uses a radius reduced by \(4\epsilon\).
+The output reports the numbers of terminal boxes of each kind.
+
+\begingroup\small
+\renewcommand{\refname}{\large\color{deep}References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{cox} S.~J. Cox and E. Flikkema,
+\href{https://doi.org/10.37236/317}{The minimal perimeter for \(N\) confined
+deformable bubbles of equal area}. \emph{Electron. J. Combin.} 17 (2010),
+R45, Figure 1 and Table 1.
+\bibitem{pol} Companion note, \emph{Equal areas in polygons}, Sections 1, 2 and 5.
+\bibitem{sq} Companion note, \emph{Three and five equal areas in a square},
+Sections 3, 4 and 6.
+\bibitem{six} Companion note, \emph{Six equal areas in a square}, Sections 2--6.
+\end{thebibliography}
+\endgroup
+\end{document}

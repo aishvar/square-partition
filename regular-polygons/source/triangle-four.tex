@@ -1,0 +1,438 @@
+\documentclass[11pt,letterpaper]{article}
+\newcommand{\runningtitle}{FOUR REGIONS IN AN EQUILATERAL TRIANGLE}
+\input{proofstyle}
+\hypersetup{pdftitle={Four equal areas in an equilateral triangle},
+ pdfsubject={A sharp perimeter estimate using five circular arcs}}
+\newcommand{\Ls}{L_\star}
+\newcommand{\Fs}{\Phi_\star}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\uZ}{u_\star}
+\newcommand{\sZ}{s_\star}
+\newcommand{\rZ}{r_\star}
+\newcommand{\tZ}{t_\star}
+\newcommand{\pZ}{p_\star}
+\newcommand{\FB}{\overline F}
+\begin{document}
+\opening{RESEARCH DRAFT}{Four equal areas in an equilateral triangle}
+\lead{Theorem.} Among partitions of an equilateral triangle of side one
+into four measurable sets of equal area, the least sum of full perimeters is
+\[
+ \boxed{P_4=3+2\Fs/\sqrt3=5.6102261037929965\ldots .}
+\]
+We use De Giorgi perimeter and allow disconnected regions.
+The diagram shows an attaining partition, with the topology suggested by
+the numerical results of Cox and Flikkema \cite{cox}.
+\fig{.92}{triangle.pdf}
+\smallnote{Two junctions and five circular arcs. Each lower corner is cut
+off by two arcs. The dashed lines are perpendiculars to the supporting sides.}
+
+\lead{Exact value.} Enlarge the triangle to inradius one. Its vertices
+are \((0,2),(\pm\sqrt3,-1)\). Write \(a=3\sqrt3/4\) for the target area.
+The right junction has coordinates \((u,s-1)\), with \(r,s\) its distances
+from the right and bottom walls. Set
+\[
+\begin{aligned}
+ F_w(d)&=\int_0^d\sqrt{1-w^2q^2}\,dq,\qquad u=(3-2r-s)/\sqrt3,\\
+ G&=a-(r^2+4rs+s^2)/(2\sqrt3),\qquad H=2us-a-G,\\
+ \Phi(r,s,p,t)&=F_{p-t}(r)+F_{p+t}(s)+F_{2t}(u)+pG+tH .
+\end{aligned}
+\]
+Use a star for the unique critical point of \(\Phi\) in the closed box
+of maximum-norm radius \(10^{-7}\) about
+\[
+ (.52038989,\ 1.37489598,\ .16321608,\ -.36201162),
+\]
+and for its value \(\Fs\). Section 6 certifies the root and the drawing.
+In this scale half the sum of relative perimeters is the length \(L\)
+of the internal interfaces, each counted once. We prove \(L\ge\Ls=2\Fs\),
+where \(4.521044231012<\Ls<T=4.5211\).
+
+\smallnote{This AI-assisted proof uses finite graph and interval checks.
+It has not undergone human peer review or formal verification. The square
+and the other regular polygons are treated in \cite{sq,four}.}
+
+\heading{1}{The area lost by retaining one piece}
+It suffices to consider \(L\le T\). Use polygonal partitions with exact
+areas and one label near each corner, by \cite[Section 5]{pol}. In a
+conforming triangulation, a piece is a maximal collection of triangles
+of one label joined across edges. For each label \(i\), retain a largest
+piece of area \(a m_i\) and put
+\[
+ d_i=1-\sqrt{m_i},\quad y_i=\sum_U\sqrt{|U|/a},\quad
+ D=\sum_i d_i,\quad Y=\sum_i y_i,\quad M=\sum_i(1-m_i),
+\]
+where \(U\) ranges over discarded pieces of label \(i\). Full perimeters
+add over pieces. With \(p_{\rm out}=6\sqrt3\), planar isoperimetry gives
+\[
+ 0\le Y-D\le(p_{\rm out}/2+T)/\sqrt{\pi a}-4<.811 .
+\]
+Under a cap on positive numbers of fixed sum, their square roots have
+smallest sum when the cap is filled repeatedly, with one remainder.
+This follows by concavity. Thus \(m_i>.325\), since
+\(3\sqrt{.325}+\sqrt{.025}-1>.811\).
+Write \(h=1-1/\sqrt2,\ k=1-1/\sqrt3\). The same cap comparison gives
+\[
+ y_i-d_i\ge f(d_i),\qquad f(d)=j(1-d)+\sqrt{1-j(1-d)^2}-1 ,
+\]
+where \(j=1,2,3\) on the consecutive intervals with endpoints
+\(0,h,k,1-\sqrt{.325}\). The branches are increasing and concave and
+agree at their endpoints. In particular \(y_i\ge2.414d_i\), by checking
+the endpoints. Also \(Y\ge\sqrt M\) and
+\(2D-D^2\le M\le2D\).
+
+\lead{A gain from the walls.} If \(D\ge .425\), reduce the entries to
+total .425 and move pairs to endpoints of their respective branches until
+at most one is interior. Since \(k<.425<\min(2h,1-\sqrt{.325})\),
+\[
+ Y-D\ge\min\{f(.425),f(h)+f(.425-h),f(k)+f(.425-k)\}>.77.
+\]
+The sum of the full perimeters in excess of their disk bounds would be
+below \(2\sqrt{\pi a}(.811-.77)<.166\).
+For a piece of full perimeter \(P\) and total contact lengths \(l_i\)
+on the three sides, its excess is at least \(.84\sum_i l_i^3/P^2\).
+Indeed attach the exterior triangles of height \(l_i^2/(2P)\)
+to the convex hull as in \cite[Section 3]{six}. The exterior strips
+are disjoint up to boundary, since each projects to its own side by
+nearest-point projection onto the convex triangle. Summing by H\"older
+gives at least
+\[
+ .84p_{\rm out}^3/[3(p_{\rm out}+2T)]^2>.277.
+\]
+This contradiction proves \(D<.425\).
+
+\heading{2}{Assigning discarded pieces}
+The triangle's relative isoperimetric profile for \(0\le x\le2a\)
+is \(\sqrt{2\pi x/3}\), by \cite[Section 1]{pol}.
+Put \(b=\sqrt{2\pi a/3}>1.649\). Group discarded pieces by edge
+connectivity, ignoring labels. For a group \(U\) let \(I_U\) be its
+internal interface length, \(H_U\) its total length of contact with
+retained pieces, and \(k_U\) the number of distinct such neighbors.
+Each group has at least one neighbor. Assign it uniformly to one of
+them, independently over groups. The resulting four regions \(G_i\)
+are edge-connected, with areas \(a_i\ge a(1-d_i)^2\). The sum of
+the positive area errors is at most \(a M\).
+
+All discarded-to-retained edges separate distinct original labels by
+maximality of pieces. Thus with \(L_G\) the resulting internal length,
+\[
+ \Ex(L-L_G)=\sum_U (I_U+H_U/k_U),\qquad
+ bY\le\sum_U(2I_U+H_U)/c_U,
+\]
+where \(c_U=\sqrt6,\sqrt3,1\) for groups meeting zero, one or at least
+two walls along intervals. For the second estimate apply planar
+isoperimetry, reflection across the one wall, or the triangle profile
+to each discarded piece.
+
+\lead{Rates.} We show that each resulting contact pattern admits a
+number \(\beta\in[0,.48]\) with
+\[
+ L_G+\beta bY\ge\Ls . \tag{1}
+\]
+For any \(U\), with the other choices fixed, the sum of these numbers over
+its possible assignments will be at most \(.995 c_U\). This implies
+\(\Ex\beta\le.995 c_U/k_U\) for every group. Consequently
+\[
+ L\ge\Ex(L_G+\beta bY)+.04\sum_U I_U+
+      \frac{.005}{4}\sum_U H_U\ge\Ls ,
+\]
+as in \cite[Section 4]{six}. The statement includes the case of no groups.
+
+\lead{Contacts.} Take a thin collar by dilation about the incenter,
+extending all wall labels radially. The contact graph \(e\) on the four
+labels includes both shared edges and consecutive labels on the boundary.
+Lengths and areas throughout exclude the collar. The three sets \(F_j\)
+record labels present along intervals on each wall. A run is a maximal
+cyclic sequence of wall edges carrying one label.
+For every split into two groups with connected induced subgraphs of \(e\),
+the cyclic word changes groups at most twice. Otherwise two disjoint
+interior paths would join alternating pairs of boundary intervals.
+Applying this to a spanning tree gives at most six runs
+\cite[Section 3]{five}.
+
+
+\heading{3}{The finite contact calculation}
+Give each label a convex polygon \(K_i\), possibly a point or segment,
+and put \(q_i=\sqrt{|K_i|}\). For \(ij\in e\) require every distance
+between \(K_i,K_j\) to be at most one. Let \(n_j\) be the three outward
+wall normals. The Wulff estimate of \cite[Section 6]{five} gives
+\[
+ L_G\ge B-2\sqrt a\,q_{\max} D,\qquad
+ B=2\sqrt a\sum q_i-2\sqrt3\sum_{j=1}^3\max_{i\in F_j,z\in K_i}n_j\cdot z .
+\]
+Indeed sum the four anisotropic bounds \(2q_i\sqrt{a_i}\), subtracting
+the wall supports. Each internal edge contributes at most its length.
+
+Enumerate cyclic words starting at a chosen corner, labeling in order
+of first appearance. Try each connected graph among \(2^6\) possibilities
+containing all consecutive pairs and passing the split tests in Section 2.
+Insert the other two corners in nondecreasing run order, allowing the
+first run at the end. A side includes both end runs.
+This gives 692 choices and 151 classes under relabeling and triangle symmetry.
+
+Use 34 witnesses with \(B>T\). For each take the least nonnegative multiple
+of .001 passing
+\[
+ B+.425\big[1.649(2.414)\beta-2\sqrt a\,q_{\max}\big]>T.
+\]
+This proves (1) by linear interpolation in \(D\).
+Use the lowest rate from all witnesses covering the pattern, allowing
+subsets of the listed contacts. The only remaining class has rate .48 and
+\[
+ (F_1,F_2,F_3)=(01,02,123),\qquad e=\{01,02,03,13,23\} . \tag{2}
+\]
+Here a string denotes the set of its labels. We prove (1) for it below.
+
+\lead{Conditional sums.} Build the collar before making assignments.
+Freeze all groups but one. Call the varying group a temporary label
+with neighbor set \(A\) in the collar graph, including all actual
+recipients. Assignment to \(j\in A\) adds a star on \(A\) centered at \(j\)
+to the other contacts, and adds \(j\) to every wall touched by the group.
+For at most two actual choices the sum is at most .96. Otherwise try every
+possible current recipient, neighbor set, subset of its star already present
+elsewhere and subset of wall appearances due to this group, as in
+\cite[Section 6]{six}. Sum over \(A\), giving zero to patterns absent from
+the enumeration. This dominates the actual sum. The 49,092 tests give
+the following maxima, in thousandths.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ &No walls&One wall&At least two\\\midrule
+\(|A|=3\)&1440&1299&963\\
+\(|A|=4\)&1546&1256&988\\\bottomrule
+\end{tabular}
+\end{center}
+All meet the required bound.
+
+\heading{4}{The remaining tree and its signed areas}
+Assume (2) and \(L_G+.48bY\le T\). Every label has connected complement
+in the contact graph, hence a single wall run by separation.
+The wall sets force the three corners to have labels \(0,1,2\), with
+\(3\) between \(1,2\) on the bottom. The tree argument of
+\cite[Section 3]{five} gives the incidence pattern on page one.
+The link separates \(0,3\) by the required edge \(03\). Remove the collar,
+retaining any constant wall paths. No symmetry is assumed.
+
+A witness gives \(B>4.331,\ q_{\max}<.511\). Consequently
+\[
+ T\ge4.331-2\sqrt a(.511)D+.791\max(2.414D,\sqrt{2D-D^2}).
+\]
+The linear bound excludes \([.26,.425]\), and the square root excludes
+\([.06,.26]\) by concavity. So \(D<.06,\ M<.12\).
+The two lower corner regions have relative perimeters at least
+\(b(1-d_i)\) each by the profile and \(a_i\le a(1+M)<2a\).
+Since \(.48Y\ge D\), the link length is at most \(T-2b<1.23\).
+
+Two more witnesses reduce the allowed interbody distance to .4 for
+\(01\) or \(13\), respectively. They have \(q_{\max}<.81\), and give
+\(B+.6>T\) or \(B+.6(1.6)>T\), respectively.
+The marked edge of length \(\ell\) adds \(.6\ell\) to the lower bound
+for \(L_G\). Since \(.791Y\ge .791\sqrt D\ge2\sqrt a(.81)D\),
+the upper wall paths have lengths at most one, the lower at most 1.6,
+also using reflection.
+
+\lead{Reference areas.} Use \(r_j,s_j,u_j\) from page one, reflecting
+in the vertical axis for the left junction. The junctions are therefore
+\((u_1,s_1-1),(-u_2,s_2-1)\). Close each wall path, oriented toward
+its junction, by the perpendicular and wall. Write \(\gamma_{j+}\)
+and \(\gamma_{j-}\) for the signed areas on the upper and lower paths.
+Use \(A_0\) for the link's signed area closed by its chord, traversing
+the link from the second junction to the first. Areas are positive
+counterclockwise, using the reflected frame for the left wall paths.
+Replacing curves by perpendiculars and the link by its chord gives
+reference signed areas
+\[
+ a_j^0=(r_j^2+4r_js_j+s_j^2)/(2\sqrt3)=a-G_j\quad(j=1,2),
+ \qquad a_3^0=(u_1+u_2)(s_1+s_2)/2.
+\]
+These follow from the two corner triangles and the lower trapezoid,
+or from the shoelace formula even when the replacement paths cross.
+In particular
+\(a_3^0-a_0^0=H_1+H_2-(u_1-u_2)(s_1-s_2)\).
+
+\heading{5}{A common price for the link}
+Green's formula gives
+\[
+ \begin{aligned}
+ a_j&=a_j^0+\gamma_{j+}-\gamma_{j-},\\
+ a_0-a_3&=a_0^0-a_3^0-\sum_j(\gamma_{j+}+\gamma_{j-})+2A_0 .
+ \end{aligned}
+\]
+One may first integrate in the collar and then let its thickness tend to
+zero. Take prices \(p_1,p_2,t,-t\) for the corners \(1,2\), top \(0\)
+and bottom \(3\), respectively, where
+\[
+ |p_j|\le.85,\quad |t|\le.533,\quad |p_j|+|t|\le1.2,\quad
+ |p_j-t|r_j,\ |p_j+t|s_j\le.83 .
+\]
+Their area errors cost at most \(1.7aM\le.791\sqrt M\le.48 bY\).
+The action estimate \cite[Section 4]{five} bounds each wall length below
+by \(F_{p_j\mp t}(d)\pm(p_j\mp t)\gamma_{j\pm}\), where \(d=r_j,s_j\)
+respectively. The link has length at least \(2F_{2t}(d_0)+2t A_0\),
+where
+\[
+ d_0=\tfrac12\sqrt{(u_1+u_2)^2+(s_1-s_2)^2}\le R=.615.
+\]
+Indeed the absolute weight times length is below \(2\pi/3\) on all
+paths, and the arguments in the square roots obey the \(5/6\) condition.
+
+Extend \(F_{2t}\) from \([0,R]\) to a concave function \(\FB_{2t}\)
+by its two tangent lines. Its slope is at least .75. Since
+\(d_0-(u_1+u_2)/2\ge(s_1-s_2)^2/(8R)\), we have
+\[
+ 2F_{2t}(d_0)\ge\sum_j\FB_{2t}(u_j)+.29(s_1-s_2)^2 .
+\]
+Put \(z=(s_1+s_2)/2,\ Z=\max(.6,z)-\sZ,\ t=\tZ+.22Z\).
+For each end define, suppressing the index,
+\[
+ \begin{aligned}
+ \mathcal A={}& F_{p-t}(r)+F_{p+t}(s)+\FB_{2t}(u)+pG+tH\\
+ &+.58(s-z)^2+[-2t(u-\uZ)-.15Z](s-z).
+ \end{aligned} \tag{3}
+\]
+Adding the path bounds and using the area identities yields
+\(L_G+.48 bY\ge\mathcal A_1+\mathcal A_2\).
+Indeed the added linear terms with coefficients \(2t\uZ-.15Z\) cancel,
+leaving the cross term \(-t(u_1-u_2)(s_1-s_2)\).
+It remains to find an admissible \(p\) with \(\mathcal A\ge\Fs\) for
+each end. The choice of \(t\) is shared.
+
+
+\heading{6}{The root, the local comparison and attainment}
+Use the interval operations of \cite[Section 16]{four} with
+\(10^{-44}\) rounding. Starting from the displayed vector on page one,
+make four Newton steps with rational midpoints. At the final point \(h\)
+take \(B\) to be the midpoint approximation to the inverse Hessian
+there, as in \cite[Section 12]{four}. On the box of radius \(10^{-24}\)
+about \(h\) we verify
+\[
+ \|I-B\Phi''\|_\infty<1/2,\qquad
+ \|B\nabla\Phi(h)\|_\infty<10^{-24}/4 .
+\]
+These are maximum row-sum and maximum vector norms.
+This proves existence by contraction. The small box lies inside the one
+on page one, where the same derivative estimate proves uniqueness.
+It also implies that \(B\) is invertible. Interval evaluation gives the
+stated length.
+
+\lead{Local inequality.} For \(r,s,z\) within .005 of
+\(\rZ,\sZ,\sZ\) respectively choose
+\[
+ p=\pZ-2.08(r-\rZ)-1.03(s-\sZ)-.20(z-\sZ).
+\]
+Here \(0<u<R\), and the price conditions hold. At the center of this
+box \(\mathcal A=\Fs\), and its gradient in \(r,s,z\) vanishes since
+\(\nabla\Phi=0\) and the additional terms vanish to second order.
+Symmetric interval elimination on the Hessian of (3) gives all three
+pivots above .082. Thus the required inequality holds throughout this box.
+
+\lead{Attainment.} At the critical values, put the junctions at
+\((\pm u,s-1)\). Write \(g_w(d)=wd^2/(1+\sqrt{1-w^2d^2})\).
+For \(U=(u,s-1)\) use \(w=p-it\). Take the upper normal
+\(n=(\sqrt3/2,1/2)\) with \(i=1,\ d=r\), and the lower normal
+\(n=(0,-1)\) with \(i=-1,\ d=s\). The path is
+\[
+ (1-q)n+\big[U\cdot n^\perp+i(g_w(d)-g_w(q))\big]n^\perp,
+ \qquad 0\le q\le d .
+\]
+Here \(n^\perp\) is the positive quarter turn. The wall offsets lie in
+\((.22,.24),(.52,.54)\). Going outward from \(U\), the horizontal
+coordinate increases on both arms, while the vertical coordinate
+increases on the upper arm and decreases on the lower. This follows from
+\(.52<p-t<.53,\ -.20<p+t<-.19\). The arms lie in the triangle by
+their wall distances and coordinate ranges. Reflect for the left pair.
+The link \(y=s-1+g_{2t}(x)-g_{2t}(u)\), \(|x|\le u<.338\), lies between
+heights .374 and .43. These arcs have disjoint interiors.
+
+\heading{7}{Global comparison and reproduction}
+For the model in Section 6, the cap identities
+\(\gamma_i=-i\,\partial_w F_w(d)|_{w=p-it}\) and
+\(A_0=-\partial_t F_{2t}(u)\) follow by direct integration.
+Hence \(\Phi_p=a-a_1,\ \Phi_t=-(a_0-a_3)/2\) by mirror symmetry.
+Both vanish, so all areas agree. The path bounds of Section 5 are
+equalities and give \(L=2\Fs\).
+
+\lead{Global inequality.} Cover \(0\le r\le1,\ 0\le s,z\le1.6\),
+splitting at \(z=.6\). Discard boxes if \(2z-s\notin[0,1.6]\) or
+\(|s-z|>R\) throughout. These are impossible by the other wall distance
+and the chord bound. Apply Section 6 when available. Otherwise try
+a constant \(p\), checking the price bounds on the whole box.
+
+For fixed \(p\) on each of the two \(z\)-strips the three primitives in (3)
+are separately concave in each variable.
+For \(z\) this uses concavity in the weight, including for \(u>R\),
+where the continuation is \(F_{2t}(R)+(u-R)\sqrt{1-4t^2R^2}\).
+In the remaining polynomial the pure quadratic coefficients in \(r,s\)
+are \((t-p)/(2\sqrt3)\) and \((t-p)/(2\sqrt3)+.58\).
+In \(z\) the coefficient is .58 below .6 and
+\(.73+.44(u-\uZ)\) above it. Thus for box widths \(l_r,l_s,l_z\),
+the minimum exceeds \(\Fs\) if all eight vertices exceed
+\[
+ \Fs+(.35l_r^2+.93l_s^2+1.35l_z^2)/4.
+\]
+This follows by one-variable interpolation, successively. Bisect the
+longest side on failure. One run finished with 1,085 successful boxes,
+30 local ones and 19 exclusions. This proves (1), hence the theorem.
+\closer
+
+\lead{Checks.} In \src{checks}, run the three Python files
+\src{triangle\_graphs.py}, \src{triangle\_local.py} and
+\src{triangle\_boxes.py}. Standard Python 3.9 or later suffices.
+The first checks convexity, areas, distances and supports for the 37
+entries of \src{triangle-bodies.json} in millionths, rounding the
+area square roots down for \(B\) and up for \(q_{\max}\).
+The last file uses floating point only to propose \(p\). For the lower
+primitive bound expand \(1-F_w(d)/d\) in \(w^2d^2\) as in
+\cite[Section 15]{six}. The positive coefficients decrease, so multiply
+the last retained term by \(10/3\) when \(w^2d^2\le.7\), rounding
+the loss upwards.
+
+\heading{8}{References and notation}
+The triangle has a different range of junction positions from the
+other regular polygons. Its proof uses the wall and link inequalities
+from the square problem but does not require the rotating-frame
+estimates for polygons with more sides. The costs in Section 5 compare
+one corner at a time. The auxiliary variable \(z\) couples the two
+comparisons without assuming that the junctions have the same height.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbol&Meaning in the enlarged triangle\\\midrule
+\(a\)&One quarter of the triangle's area\\
+\(L,\ L_G\)&Internal length before and after assignment\\
+\(r_j,\ s_j\)&Distances to the sloping wall and the base\\
+\(u_j\)&Signed horizontal coordinate in the corresponding frame\\
+\(G_j\)&Ear target area minus its perpendicular reference area\\
+\(H_j\)&Half the reference bridge difference in a symmetric pair\\
+\(p_j,\ t,\ -t\)&Prices on the two ears and the upper and lower bridges\\
+\(D,\ Y\)&Root-area deficit and sum over discarded pieces\\
+\(\beta\)&Multiplier of \(bY\) for the contact pattern\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begingroup\small
+\renewcommand{\refname}{\large\color{deep}References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{cox} S.~J. Cox and E. Flikkema,
+\href{https://doi.org/10.37236/317}{The minimal perimeter for \(N\) confined
+deformable bubbles of equal area}. \emph{Electron. J. Combin.} 17 (2010),
+R45, Figure 1 and Table 1.
+\bibitem{pol} Companion note, \emph{Equal areas in polygons}. Sections 1
+and 5 give the relative cut profile and polygonal approximation.
+\bibitem{five} Companion note, \emph{Three and five equal areas in a square}.
+Sections 3--4 and 6 give the tree structure, signed-area estimates and
+anisotropic perimeter bounds.
+\bibitem{six} Companion note, \emph{Six equal areas in a square}.
+Sections 2--6 give the wall estimate, the averaging procedure and the
+conditional enumeration. Section 15 gives directed series rounding.
+\bibitem{sq}\href{https://github.com/aishvar/square-partition}{The least
+perimeter of four equal-area regions in a square}. Research note, 2026.
+\bibitem{four} Companion note, \emph{Four equal areas in regular polygons
+and the disk}. Sections 12, 15 and 16 give the related arc construction,
+interval arithmetic and root certification.
+\end{thebibliography}
+\endgroup
+\end{document}
+

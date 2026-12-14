@@ -1,0 +1,699 @@
+\documentclass[11pt,letterpaper]{article}
+\newcommand{\runningtitle}{NINE REGIONS IN A SQUARE}
+\input{proofstyle}
+\hypersetup{pdftitle={Nine equal areas in a square},
+ pdfsubject={A six-sided interior region and a comparison of three contact diagrams}}
+\newcommand{\Ls}{L_\star}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\Dx}{\Delta X}
+\begin{document}
+\opening{RESEARCH DRAFT}{Nine equal areas in a square}
+\lead{Theorem.} Among partitions of a square of side \(s\) into nine
+measurable pieces of equal area, the least sum of full De Giorgi
+perimeters is
+\[
+ \boxed{P_{4,9}(s)=s(4+\Ls)=11.801920236059554\ldots\,s .}
+\]
+Section 1 specifies \(\Ls\) by a system of equations. The partition
+is unique up to square symmetries, permutations and null sets.
+The pieces in the comparison are allowed to be disconnected.
+
+\fig{.97}{square-nine-layout.pdf}
+\smallnote{Left, the sixteen interfaces are circular arcs. Right, each
+edge represents a contact between two pieces. A triangular face gives a
+junction. The six neighbors of piece 8 include two corners on the left.}
+
+\lead{Comparison with earlier computations.} Cox and Flikkema
+\cite[Figure 1 and Table 1]{cox} found this layout numerically. At
+area one per piece, counting the wall and each interface once, the
+formula gives \(12+3\Ls/2=23.70288035\ldots\), in agreement with
+their \(23.703\). In a unit square the internal length is
+\(\Ls/2=3.900960118\ldots\), compared with 4 for the square grid.
+
+\lead{Proof idea.} The wall and component estimates allow us to
+connect the pieces while paying for the resulting area errors.
+Contact tests leave three arrangements. For the last comparison
+we let the prices of the areas vary with the junctions, reducing the
+global inequality to seventeen smaller ones.
+
+\smallnote{AI-assisted mathematical draft. The geometric arguments
+and finite calculations have not undergone human peer review or
+formal verification.}
+
+\heading{1}{Equations for the minimum}
+Use the square \([-1,1]^2\), of inradius one. The target area is
+\(a=4/9\). Put \(J(x,y)=(-y,x)\) and \(X\times Y=JX\cdot Y\).
+Use the opening figure. Label the outside pieces \(0,\ldots,7\)
+counterclockwise starting at the right, the interior piece 8. The
+numbers of corners in these regions are
+\[
+                       g=(0,1,0,1,0,1,0,1,0).
+\]
+Arm \(i\) starts at the wall between pieces \(i-1,i\), indices modulo
+eight, and points inward with \(i-1\) on the left. Its wall has
+outward normal \(N_i=(\cos\theta_i,\sin\theta_i)\), with
+\(\theta_i=\frac\pi2\sum_{j<i}g_j\). The endpoints in order are
+\[
+                       C,A,A,E,F,G,H,C .
+\]
+In the notation \(XY(l,r)\), a link runs from \(X\) to \(Y\) with
+\(l,r\) on its left and right. The eight links are
+\[
+ \begin{gathered}
+ AB(0,2),\ DC(0,6),\ BD(0,8),\ EB(2,8),\\
+ FE(3,8),\ GF(4,8),\ HG(5,8),\ DH(6,8).
+ \end{gathered}
+\]
+
+Use the same function for all the comparisons. Set \(p_8=0\) and
+\(t_e=p_l-p_r\) on a path \(e\). For an arm ending at \(X\) or a link
+\(XY\), use
+\[
+\begin{array}{c|ccc}
+ &m_e&d_e&G_e\\ \hline
+ \text{Arm }i&1&1-N_i\cdot X&-(1+d_e)(N_i\times X)/2\\
+ \text{Link }XY&2&|Y-X|/2&-X\times Y/2
+\end{array}
+\]
+Writing \(X\) also for all the junctions, define
+\[
+ F_t(d)=\int_0^d\sqrt{1-t^2z^2}\,dz,\qquad
+ C_e(X,t)=m_eF_t(d_e)+tG_e ,
+\]
+\[
+              \Phi(X,p)=\sum_{i=0}^8 (a-g_i)p_i+\sum_e C_e(X,t_e).
+\]
+Take \(\Ls=\Phi(X^*,p^*)\) at the unique zero of \(\nabla\Phi\)
+within \(10^{-5}\) in every coordinate of this center in millionths.
+List the pairs \(A,\ldots,H\), then \(p_0,\ldots,p_7\).
+\[
+ \begin{gathered}
+ 408018,\ 359423,\ 220952,\ 218457,\ 408018,\ -359423,\\
+ 220952,\ -218457,\ -262276,\ 442274,\ -435524,\ 312294,\\
+ -435524,\ -312294,\ -262276,\ -442274,\ -374264,\ 222541,\\
+ -30028,\ -205182,\ 454082,\ -205182,\ -30028,\ 222541 .
+ \end{gathered}
+\]
+
+\heading{2}{Drawing the nine regions}
+On arm \(i\) ending at \(X\), put \(t=t_e^*,\ d=d_e^*\), and start
+at
+\[
+               N_i+\left(N_i\times X+
+                   \frac{td^2}{1+\sqrt{1-t^2d^2}}\right)JN_i .
+\]
+Draw the arc of signed curvature \(t\) initially directed along
+\(-N_i\), of signed turn \(\arcsin(td)\). For a link use its own
+\(t,d\) and draw the minor arc between its endpoints with signed
+turn \(2\arcsin(td)\).
+
+\lead{Geometry checks.} Section 9 encloses the root, including
+its reflection in the horizontal axis. This reflection exchanges
+\(A,C\), \(B,D\), \(E,H\), \(F,G\) and takes label \(i\) to
+\(-i\bmod 8\) on the rim. It preserves the equations and the
+enclosed point lies in the same starting box upon reflection.
+Every price difference on an edge is nonzero. The two contacts
+on each side are strictly ordered and lie in the open side.
+
+For an arc \(UV\) put \(y=t|V-U|/2\). Its tangent triangle has
+third vertex
+\[
+          (U+V)/2-yJ(V-U)/(2\sqrt{1-y^2}) .
+\]
+Check strict containment in the square for all vertices except
+the prescribed wall endpoints. Each of the 120 triangle pairs is
+separated by a line, strictly except at a prescribed shared endpoint.
+This certifies the drawing.
+
+\lead{Signed areas.} Close a link by its chord. Close an arm from
+its junction by the perpendicular to its supporting line, then
+along that line back to the start. Denote signed area by \(\delta_e\),
+positive counterclockwise. In any such drawing of areas \(a_i\),
+Green's formula gives
+\[
+              \sum p_i a_i=\sum p_i g_i+\sum_e t_e(\delta_e-G_e).
+                                                               \tag{1}
+\]
+Indeed, the half cross integral from wall midpoint to midpoint past
+one corner is one. From a midpoint to the perpendicular foot and
+then to \(X\) it is \((1+d_e)(N_i\times X)/2\).
+The identity also holds for arbitrary polygonal paths with the
+indicated incidences, including collapsed paths.
+
+For the drawn arcs integration gives
+\(\delta_e=-m_e\partial_t F_t(d_e)\) and
+\(\ell_e-t\delta_e=m_e F_t(d_e)\), where \(\ell_e\) denotes
+length. Thus the eight price derivatives of \(\Phi\) impose the
+eight outer areas. The ninth follows by subtraction, and (1)
+shows that the length is \(\Ls\).
+
+\heading{3}{Area outside the main components}
+Enlarge lengths by \(R=3/2\), so the side is 3 and each area is one.
+The drawing has internal length
+\(R\Ls=11.70288035408933\ldots<T=11.70289\).
+By exact polygonal density \cite[Section 5]{poly}, it suffices to
+treat polygonal partitions of length \(L\le T\) with a single label
+near each corner. Use edge connectivity in a conforming triangulation
+and count side contacts only by positive lengths of trace.
+
+Retain one largest component of each label. Write \(1-q_i\) for its
+area, \(M=\sum q_i\), and let \(Y\) be the sum of the square roots
+of all discarded component areas. By \cite[Theorem and Section 4]{cells}
+the component term is at most
+\[
+    .896\cdot12+2T-9H+.16<6.0775U,\quad
+               H=2\cdot12^{1/4},\quad U=.136 .
+\]
+Its lower bound increases up to \(M=1/2\), is constant thereafter
+and equals \(6.0775M\) through \(M=.16\). Hence
+\[
+                     M<U,\qquad Y\ge\sqrt{M}.
+\]
+
+\lead{Reassignment.} Collect discarded triangles into connected
+groups ignoring the labels. Give each group \(V\) independently to
+a uniformly random one of its \(k_V\ge1\) retained neighbors.
+The new regions \(G_i\) are connected. Their total area surplus
+over one equals the total deficit and is at most \(M\). Write \(L_G\)
+for their internal length. Set
+\[
+ B=\sqrt\pi,\qquad W=\sqrt{2\pi},\qquad C=2\sqrt\pi .
+\]
+Here and below \(C\) as a constant is distinct from a named junction.
+The square profile is \(I(z)=\min\{B\sqrt{\min(z,9-z)},3\}\)
+by \cite[Sections 1--2]{poly}. With one side a half-plane reflection
+gives \(W\sqrt z\), and with none use \(C\sqrt z\).
+
+Set \(c_V=1,\sqrt2,2\) according as the group meets at least two
+sides, one or none. Write \(I_V,H_V\) for its original internal
+interfaces and its contacts with retained pieces by length.
+Counting the discarded components gives
+\[
+ BY\le\sum_V (2I_V+H_V)/c_V,\qquad
+ \Ex(L-L_G)=\sum_V(I_V+H_V/k_V).
+\]
+No edge between discarded and retained triangles can have equal
+original labels.
+
+\heading{4}{Saving length by reassignment}
+Copy the adjacent labels radially into a thin exterior collar.
+Count all contacts of positive length there as edges of the simple
+contact graph. Charge only original areas and lengths. Every
+consecutive pair of runs on the wall is now adjacent. A run means
+a maximal interval of one label, ignoring endpoints.
+
+\lead{Rates.} For every assignment put \(\beta=1/9\), raised to
+\(1/2\) in the following cases. Use the three graphs of Section 8,
+including their listed possible omissions. Require the actual graph
+to equal one of these and the wall sets to be
+\[
+        017,\quad123,\quad345,\quad567
+\]
+on successive sides. Allow all renumberings and square symmetries.
+Each side thus has two corner labels and one single-side label.
+Every corner label is adjacent to both single-side labels on its
+sides, and no two corners are adjacent. No opposite single-side
+labels are adjacent. Label 8 misses the wall and meets all four
+single-side labels. The maximum degree is six.
+
+Fix all choices except for one group \(V\). Give it a temporary
+label, also in the collar. Its neighbor set \(S\) includes its \(k\)
+possible recipients \(A\). Giving \(V\) to \(i\in A\) adds the star
+from \(i\) to \(S\setminus\{i\}\) to the fixed graph away from \(V\).
+The checker sums over all \(S\), an upper bound by nonnegativity.
+A raised outcome requires \(k\le7\). For \(k\le2\) or no raised
+outcome the rate sum is at most \(c_V\). Suppose \(k\ge3\).
+
+\lead{The wall roles cannot change between raised outcomes.}
+If a switch from \(i\) to \(j\) changes their wall sets, it exchanges
+their roles, since the nine incidences are all distinct and all
+other labels keep their sides. Then \(j\) acquires at least one
+side. All old neighbors of \(j\) persist. In particular it still
+contacts \(i\), as the group borders both retained components.
+
+If \(j\) goes from single-side to corner, its other old corner
+neighbor remains a corner. Two corners would meet. If \(j\) was
+interior, it had at least five neighbors, too many for a corner.
+To become single-side it would retain its contact with the label
+on the opposite side. All cases contradict the graph list.
+
+\lead{Counting choices.} If two or more sides are touched, a raised
+recipient must be their unique corner, of degree at most three.
+Thus \(k\le4\) and the sum is at most \(1/2+3/9<1\).
+With one side touched there are at most two raised choices, since
+two corners cannot both be recipients adjacent to all of \(A\).
+For \(k\le5\) use \(1+3/9<\sqrt2\). For \(k\ge6\) only the one
+single-side label can work, and \(1/2+6/9<\sqrt2\).
+
+\heading{5}{Wall separations}
+With no sides touched use \(k/2\le2\) through \(k=4\). Otherwise
+there can be no corner recipient of a raised outcome, and at most
+two single-side recipients since opposite ones cannot be adjacent.
+Including the interior label gives \(3/2+4/9<2\).
+
+Consequently \(\Ex\beta\le c_V/k_V\) and \(\Ex\beta\le c_V/2\)
+for each \(V\). Multiply the first inequality in Section 3 involving
+\(BY\) by \(\Ex\beta\) and use the saving identity. Some outcome
+satisfies
+\[
+                 L_G+\beta BY\le L\le T .                        \tag{2}
+\]
+When there is nothing to reassign this holds directly.
+
+\lead{Wall counts.} Let \(r_i\) equal \(B,W,C\) according as
+\(G_i\) meets at least two sides, one or none. Its retained
+component meets a subset of those sides. With \(d(x)=1-\sqrt{1-x}\),
+\[
+       2L\ge\sum_i r_i-Cd(M)+BY\ge\sum_i r_i .
+\]
+Indeed, \(\sum d(q_i)\le d(M)\) by convexity, and
+\(B(1+\sqrt{1-U})>C\sqrt U\). Thus at least five labels meet the
+wall since \(5C+4B>2T\). For distinct single runs at most four
+can cross corners, so \(4C+4B+W>2T\) requires at least six wall labels.
+
+\lead{Repetitions.} A repeated label separates the other labels into
+nonempty groups, one per gap. A crosscut through the region between
+runs separates the intervening wall arcs. Connected paths can
+avoid vertices, so each component left on deleting the separator
+meets at most one gap. Assign components missing the wall whole.
+The relative perimeters of these groups add to the relative perimeter
+of the separator.
+
+Write \(a'=B\sqrt{1-M},\ b'=B\sqrt{2-M},\ c'=2.999\).
+A group of \(j\) labels therefore costs at least \(a',b',c'\) when
+\(\min(j,9-j)\) is \(1,2,\ge3\), respectively. Use
+\(\pi(3-U)>(2.999)^2\). Combining into two groups shows that a
+repeated label costs at least \(a'+b'>W\). Unless the split is
+\(1+7\), two groups cost at least \(b'+c'\). With three or more
+runs combine into three groups. The bound is \(a'+B+c'\).
+For \(1+1+6\) the singletons together cost at least \(a'+B\)
+by concavity and the total deficit bound. The other splits of
+eight into three positive parts directly give as much.
+
+
+\heading{6}{The finite list of wall cases}
+These lower bounds for \(2L_G\) leave few repetitions to check.
+In the table use \(d=d(M)\). At most four nonrepeating labels
+can cross corners. Charge any extra repeated label at least \(W\).
+For a set of remaining single-label charges use
+\(\sum r_i\sqrt{|G_i|}\ge\sum r_i-(\max r_i)d\) by convexity
+of \(d\). An interior label can always be charged at the lower
+single-side rate if desired.
+\[
+\begin{array}{@{}ll@{}}
+\text{At least three runs of one label}
+   &a'+B+c'+4B+4W-Wd\\
+\text{At least three repeated labels}
+   &3(a'+b')+4B+2W-Wd\\
+\text{Two repeats, one split other than }1+7
+   &a'+2b'+c'+4B+3W-Wd\\
+\text{Two repeats, an interior label}
+   &2(a'+b')+4B+2W+C-Cd\\
+\text{One repeat, at least three interior}
+   &a'+b'+4B+W+3C-Cd
+\end{array}
+\]
+Add \(2B\sqrt M/9\) by (2). All five expressions are concave
+on \([0,U]\) and exceed \(2T+.09\) at both endpoints. Thus
+only one label twice with seven to nine wall labels, or two labels
+twice with nine wall labels, can remain. In the latter case each
+cuts off a single label. It contacts only the separator, so is not
+itself repeated. The two singletons are distinct.
+
+\lead{Disk graphs.} For \(k\) distinct runs, label their vertices
+\(0,\ldots,k-1\) in order. Contraction in the triangle dual gives a
+simple disk graph containing the rim. Use \cite[Section 4]{eight}
+for the embedding, completion to a triangulation and generation by
+coning over polygonal sets of faces. Number classes from zero in
+lexicographic order of the least sorted edge lists, smaller endpoint
+first, under rim symmetries and interior permutations.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Wall labels&6&7&8&9\\ \midrule
+Triangulations&19,152&4,620&1,287&429\\
+Classes&295&178&91&27\\
+Placements after the wall costs&4,074&33,612&26,722&11,835\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Wall data.} Use all weak compositions of four into the runs.
+Start at the right wall. Charge each run to the sides from its start
+through its end inclusive, advancing by its number of corners and
+reducing indices modulo four only at the end. Keep the least tuple
+under the stabilizer of the representative. The last row drops
+30,950 placements where \(\sum r_i>2T\).
+
+\heading{7}{Cuts and support inequalities}
+\lead{Repeated runs.} Generate the cyclic words of Section 6 by
+inserting a second zero in \(0,1,\ldots,k-1\) in all nonadjacent
+positions, including the cyclic adjacency test. With two repetitions
+start \(0,1,0,2,\ldots,8\) and insert the second copy of any label
+from 2 through 7 two positions after the original. Rotate, reverse
+and relabel by first appearance, keeping the least representative.
+This gives 13 words. Keep the least corner tuple under the word
+symmetries.
+
+Split at a repeated label using the crosscut of Section 5. Keep
+one copy in each part, distribute the interior labels in all ways
+and repeat. The parts of the cut label on either side stay connected
+along the cut, as in \cite[Section 5]{triangle}. The resulting 25
+lists of blocks cover all contacts by products of the disk lists.
+When a block has just two rim vertices, use the complete graph
+on its at most four vertices.
+
+For a preliminary cut, make each block complete. Delete each label
+\(i\) in turn. If the rest stays connected charge \(r_i\sqrt{|G_i|}\).
+Otherwise charge the profile of each remaining group of area \(z\),
+using \(r_j\sqrt z\) for a singleton \(j\). The groups have no mutual
+contacts. Sum over \(i\) and add \(2B\sqrt M/9\). This bounds \(2L\)
+from below.
+
+\lead{Endpoint tests.} For any \(M\), the areas lie in the convex
+hull of all ones and the vectors transferring \(M\) from one label
+to another. Pair surpluses with deficits to see this. The charges
+are concave in these areas, and after substitution the bounds are
+concave in \(M\). Test all ones at zero and the 72 transfers at \(U\).
+Of 6,123 placements, 5,477 exceed \(2T+.064\). The other 646 give
+78,066 products.
+
+\lead{Convex bodies.} Choose polygons \(K_i\), allowing points or
+segments, with \(|x-y|\le1\) between any two bodies whose labels
+are joined in the completed graph. Put \(b_i=\sqrt{|K_i|}\),
+\(b_-=\min b_i,\ b_+=\max b_i\), and
+\[
+ H(M)=\sum b_i-b_+d(M)+b_-(\sqrt{1+M}-1).
+\]
+If \(F_j\) is the set on side \(j\) with normal \(n_j\), let
+\(W_K=3\sum_j\max_{i\in F_j}\max_{x\in K_i}n_j\cdot x\),
+retaining negative supports. Then
+\[
+                   L\ge 2H(M)-W_K+\beta B\sqrt M .             \tag{3}
+\]
+Indeed the transfer test gives \(\sum b_i\sqrt{|G_i|}\ge H(M)\).
+Sum the Wulff inequalities as in \cite[Section 5]{red}. An internal
+unit costs at most one, the wall at most \(W_K\). Now use (2).
+
+\heading{8}{Three contact diagrams}
+Use \(\beta=1/9\) in (3), testing \(0,U\). All 78,066 repeated
+products beat \(T\) by more than .00013. In the last row of Section 6
+the 76,240 ordinary placements beat \(T\) by more than .000075.
+The three exceptions, all with corner tuple \(01010101\), are
+the graphs below.
+
+\fig{.94}{square-nine-graphs.pdf}
+\smallnote{Keep every rim edge. A single dashed edge may be missing.
+In each case the rim labels without a radial edge are isolated from
+one another along the rim.}
+
+\lead{Deletions.} For every subset of nonrim edges deleted, discard
+the result if it has any completion outside these three classes at
+the same corner tuple, allowing relabeling. The survivors are the
+full graphs or one omission as follows.
+\[
+ \begin{array}{c|ccc}
+ \text{Class}&84&86&88\\\hline
+ \text{Possible omissions}&02,\ 06,\ 24&38,\ 58&38,\ 78
+ \end{array}
+\]
+An omission in 86 or 88 can always be completed in 84 with
+one missing rim diagonal. Indeed add the diagonal between the two
+single-side neighbors of the corner losing its spoke. Use this
+completion, so every missing edge now represents a link of length
+zero joining a pair of arms to the cycle. The actual contacts get
+the raised rate by Section 4.
+
+\lead{Path incidence.} In the collared triangulation exactly one
+region misses the wall. Erasing the wall joins the eight wall faces
+to the exterior, so the interfaces have cycle rank one. An interface
+component disjoint from the wall has minimum degree two and thus
+would be a bare cycle. Its outer collar would have one label, leaving
+8 only one neighbor instead of at least five. All components meet the
+wall. With \(c\) components Euler's formula gives
+\(1+8-c+1=9\) faces, hence \(c=1\).
+
+Group outward branches at each distinct attachment to the cycle.
+By planarity and absence of interior leaves, each group reaches a
+nonempty block of consecutive wall leaves. Between attachments
+the exterior sectors face distinct gaps between blocks. Thus the
+neighbors of 8 occur in rim order. Its isolated nonneighbors give
+blocks of two leaves, all others one. A pair has a trivalent fork
+or two arms at the same fourfold vertex. In the latter case insert
+the fork there with a zero-length link \cite[Section 7]{eight}.
+Removing terminal collar segments may collapse an arm.
+
+\heading{9}{Testing the three configurations}
+For each graph use (3) with \(\beta=1/2\) at \(M_0=.006\) and \(U\).
+The excess is greater than .008, so \(M<M_0\). On marking one edge
+and imposing cross-distance at most \(\lambda<1\) there, add
+\(1-\lambda\) times the marked length to (3). The 48 tests at
+\(0,M_0\) with the limits below give more than \(T+.0015\).
+Thus each path has normalized length \(\ell_e\le v_e\) after dividing
+by \(R\). The entries are \(100v_e\).
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Class&Arms in order&Links in order\\ \midrule
+84&75 79 79 75 74 62 62 74&47 37 67 37 67 76 50 76\\
+86&80 80 75 72 72 72 72 75&48 48 69 65 43 80 43 65\\
+88&77 75 75 77 77 75 75 77&33 66 66 44 33 66 66 44\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Ordering.} Number the junctions by the triangular faces of
+the completed graph in increasing lexicographic order of label
+triples. Arm \(i\) ends at the face on edge \(i-1,i\).
+List links by increasing nonrim pair \(l<r\). Orient a link from
+the face to the right of \(l\to r\) to the one on its left. This
+gives \(l\) on the left of the oriented link. In the regular octagon
+drawing of the graph these conventions recover Section 1.
+
+\lead{Reference points.} Use \src{square-nine-splits.json} for all three
+centers, listed as in Section 1. Each graph specifies its own
+incidences in \(\Phi\). For the gradient root use the contraction
+test of \cite[Section 12]{triangle}. With \(x\) the point after four
+Newton steps and \(A\) a fixed approximate Hessian inverse, verify
+\(\|A\nabla\Phi(x)\|_\infty<10^{-26}/4\) and
+\(\|I-A\nabla^2\Phi\|_\infty<1/2\) on the box of radius \(10^{-26}\)
+about \(x\) and on the containing starting box. This gives existence
+and uniqueness in the latter. The following are the critical values
+\(L_0\) rounded down to twelve decimals.
+\[
+ \begin{array}{c|ccc}
+ \text{Class}&84&86&88\\\hline
+ L_0&7.824957863520&7.801920236059&7.841156464596
+ \end{array}
+\]
+Only the root in 86 has to be drawn. Its value gives \(\Ls\).
+The others are reference points for lower bounds.
+
+
+\heading{10}{Junction positions and area errors}
+Return to inradius one. Write \(a_i=|G_i|/R^2\), so
+\(\sum(a_i-a)_+\le M/R^2\). Use (1) with the supporting lines
+even when the perpendicular foot lies outside the wall segment.
+Summing the oriented triangle boundaries proves (1) on the actual
+paths. Removing the collar does not change the calculation when
+all removed lengths and areas are charged zero.
+
+\lead{Position bounds.} Use the translated support test of
+\cite[Section 9]{triangle}. For each path \(e:U_e\to V_e\) choose
+\(z_e\), parallel to \(N_i\) on arm \(i\). Require
+\(|x-y-Jz_e|\le\lambda\) for \(x\in K_l,y\in K_r\) with a common
+\(\lambda>0\). At tangent \(\tau\) the left and right outward
+normals are \(-J\tau,J\tau\). Thus the sum of supports is at most
+\(\lambda-z_e\cdot\tau\). Integration gives
+\[
+   0\ge (2H(M)-W_K+\lambda B\sqrt M/2-\lambda T)/R+
+                   \sum_e z_e\cdot(V_e-U_e).
+\]
+For arm \(i\) ending at \(X_{j(i)}\), take \(z_e=c_iN_i\), giving
+\(c_i(N_i\cdot X_{j(i)}-1)\). Collect the endpoint sum as
+\(-\sum c_i+\sum h_j'\cdot X_j\). To bound \(c_0'+\sum h_j\cdot X_j\)
+strictly above by zero use \(|X_j|\le2\) and check
+\[
+ (2H(M)-W_K+\lambda B\sqrt M/2-\lambda T)/R
+       -\sum c_i-c_0'-2\sum_j\|h_j'-h_j\|_1>.0007
+\]
+at \(0,M_0\). The 96 tests give both signs of two coordinates at
+each junction. For \(B_jX_j\) take the wall normals of incident
+arms in arm order as rows. With one normal append its positive
+quarter-turn. With none use the identity.
+
+\lead{Curves.} Use \(|p_i|\le2.4\), with \(p_8=0\). Require
+\(|t_e|d_e\le.83\), and \(|t_e|v_e\le2.08\) on arms and \(\le1.66\)
+on links. Then \cite[Section 4]{sq} gives
+\(D_e=\ell_e-t_e\delta_e-m_e F_{t_e}(d_e)\ge0\). By (1) and (2)
+\[
+       L/R\ge\Phi(X,p)+\sum_eD_e+.9 Y/R^2 .                     \tag{4}
+\]
+Indeed the area error is at most \(4.8M/R^2\), and
+\(RB/2-4.8\sqrt{M_0}>.9\).
+
+\heading{11}{Seventeen inequalities in at most four junctions}
+For each graph take its own stationary point \((X^*,p^*)\) of
+value \(L_0\). We distribute the prices as in
+\cite[Sections 10--11]{triangle}. A factor uses one list of active
+labels. For instance \(017\) denotes labels \(0,1,7\) in one
+factor. The final column gives the allowed loss per factor.
+\begin{center}
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Class & Active lists & \(\epsilon_f\) \\ \midrule
+84&\(017,213,43,5,67\)&.0043\\
+86&\(017,21,3,4,5,67\)&0\\
+88&\(01,21,3,45,65,7\)&.006\\
+\bottomrule
+\end{tabular}
+\end{center}
+If label \(j\) is active in \(c_j\) factors, each proposes
+\(q_{jf}\in[-2.4,2.4]\). Put \(r_{jf}=(q_{jf}-p_j^*)/c_j\)
+there and zero elsewhere. Thus \(p_j=p_j^*+\sum_f r_{jf}\) is
+the mean of the proposals for \(j\ne8\).
+
+A path belongs to a factor if either adjacent label is active.
+Each occurs once or twice. Assign positive weights \(w_{ef}\)
+summing to one per path. Write \(\Dx=X-X^*\) and let \(\Dx_f\)
+retain just the junctions on the factor's paths. For a shared path
+use opposite linear forms \(\lambda_{ef}\Dx\) on the common
+junctions, zero otherwise. Define
+\[
+ t_{ef}=t_e^*+\frac{r_{lf}-r_{rf}+\lambda_{ef}\Dx}{w_{ef}},
+ \qquad \sum_{f\ni e} w_{ef}t_{ef}=p_l-p_r .
+\]
+Between pairs of factors add to one and subtract from the other
+a quadratic form on the common junctions. Denote the forms after
+summation by \(\Dx_f^{\mathsf T}V_f\Dx_f/2\). With
+\[
+ R_e(X,t)=C_e(X,t)-C_e^*-\partial_XC_e^*\,\Dx
+                    -\partial_t C_e^*(t-t_e^*)
+\]
+the finite comparisons show that every feasible configuration admits
+proposals in each factor with
+\[
+ E_f=\sum_{e\in f}w_{ef}R_e(X,t_{ef})
+           +\tfrac12\Dx_f^{\mathsf T}V_f\Dx_f
+        \ \ge\ .001|\Dx_f|^2-\epsilon_f .                       \tag{5}
+\]
+The choices may depend on the subdivision box. Check the curve
+limits at \(t_{ef}\). They then hold at \(t_e\). Concavity of
+\(F_t(d)\) in \(t\), stationarity and cancellation of the forms give
+\[
+                   \Phi(X,p)-L_0\ge\sum_f E_f .
+\]
+Thus the choices work simultaneously. The losses .0215 and .036
+are strictly below the two gaps in Section 9.
+
+\heading{12}{Checking the inequalities}
+For every factor put \(z=(B_j\Dx_j)_j\) on its junctions. Use the
+interval scheme in \cite[Sections 12--14]{triangle}. We give the
+details that determine the coverage and constants here.
+
+\lead{Local test.} For 86 on \(\|z\|_\infty\le.0003\), take
+\(q_{jf}=p_j^*+s_{jf}\Dx_f\) with the supplied slopes. Verify all
+price and curve limits. The left side of (5) less its right side
+vanishes to first order at zero. Interval symmetric elimination on
+its Hessian in \(z\) gives pivots above
+\(.494,.574,.304,.615,.098,.574\), respectively, for the six factors.
+Thus it is nonnegative on this cube.
+
+\lead{Global test.} Intersect the position ranges from Section 10
+with the arm restrictions \(0\le d_e\le v_e\), then subtract the
+reference coordinates. On a box remove impossible arm distances or
+link chords by interval bounds, or apply the local test if contained
+in its cube. Otherwise seek constant \(q_{jf}\) in range on that box.
+Each \(t=t_{ef}\) is now affine. For arms keep the distance
+\(d'=d_e\). For links project the half chord onto a vector of norm
+at most one to give \(d'\). Extend \(F_t(d')=d'\) for \(d'<0\).
+Check \(|t|\max(0,d')\le.83\) and the length products of Section 10
+throughout the box. The link length product implies \(|t|d_e\le.83\)
+at feasible points. The projection gives a lower bound on the
+primitive there. Retain the unprojected reference and derivatives.
+
+For \(D=\max(0,d')\), \(D_j=\partial_j d'\) and \(T_j=\partial_jt\),
+bound the pure second derivative of \(F_t(d')\) above by
+\[
+ \frac{-t^2D D_j^2-2tD^2T_j D_j}{\sqrt{1-t^2D^2}}
+                                     -D^3T_j^2/3.
+\]
+This follows by differentiation under the integral. The extension
+is twice continuously differentiable through zero. Apply the
+product rule to \(tG_e\) and include the quadratic terms, obtaining
+upper bounds \(K_j\) on the pure second derivatives of the lower
+expression for \(E_f+\epsilon_f-.001|\Dx_f|^2\). For box widths
+\(h_j\), require its value at every vertex to exceed
+\[
+                         \sum_j(K_j)_+h_j^2/8 .
+\]
+Successive linear interpolation proves (5). On failure, bisect a
+longest interval and require both closed halves to pass.
+
+\heading{13}{Reproduction and equality}
+From the project directory run
+\begin{quote}\small\ttfamily
+python3 checks/small\_cells.py\\
+python3 checks/square\_nine.py\\
+python3 checks/square\_nine\_local.py
+\end{quote}
+The last command uses C++20 with signed 128-bit products. In
+\src{square-nine.json} the first four lists index the single,
+repeated, marked and endpoint tests into 29,131 lists of nine bodies.
+Use integer millionths for vertices and shifts. Verify convexity
+and all required cross-distances on vertices. Round root areas down
+in millionths and add one unit to the largest for its upper bound.
+
+In \src{square-nine-splits.json} the centers, weights, linear forms,
+matrices and slopes use millionths. For a shared edge use the given
+weight in the earlier factor and the complementary weight in the
+other. Add shared forms in the earlier factor and subtract them
+in the later one. Use Cartesian pairs in increasing junction order.
+
+The root and local tests use the outward \(10^{-44}\) grid.
+For the global tests in \src{junction\_boxes.hpp} use the
+\(2^{-50}\) grid and the series, error estimates and projections
+in \cite[Sections 13--14]{triangle}. Check every proposed constant
+and require a margin above 128 grid units. Here are the terminal
+counts in one run. The proof is independent of the floating point
+suggestions used to find the constants.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Class&Factors&Excluded&Global&Local\\ \midrule
+84&5&8,146&692,400&0\\
+86&6&1,172&2,457,091&11,137\\
+88&6&837&32,361&0\\ \bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Rigidity.} By (4)--(5), \(L/R\ge\Ls\). For any minimizer
+take exact polygonal approximants converging in measure and perimeter
+and pass to a fixed diagram, orientation and labeling. The strict
+gaps force 86. Thus \(Y\to0,\ X\to X^*\). Use the local proposals
+eventually, so \(p\to p^*\). All nonnegative \(D_e\) tend to zero.
+Extract uniformly convergent constant-speed parametrizations and
+convergent lengths. Signed areas converge by integration by parts
+and bounded variation. Lower semicontinuity and the curve inequality
+give opposite bounds on each limit length, forcing the indicated
+minor arc by \cite[Section 4]{sq}. Reassignment changes vanishing
+area. Every ball compactly inside a face eventually misses the
+reassigned interfaces. Hence each connected face has one label almost
+everywhere. Equal areas give a bijection. \closer
+
+\begingroup\footnotesize
+\begin{thebibliography}{9}
+\bibitem{poly} Companion note, \emph{Equal areas in polygons}.
+\bibitem{cells} Companion note, \emph{A perimeter cost for disconnected pieces}.
+\bibitem{eight} Companion note, \emph{Eight equal areas in a square}.
+\bibitem{red} Companion note, \emph{Seven equal areas in regular polygons. Reduction to a wheel}.
+\bibitem{triangle} Companion note, \emph{Eight equal areas in an equilateral triangle}.
+\bibitem{sq} Companion note, \emph{Three and five equal areas in a square}.
+\bibitem{cox} S. J. Cox and E. Flikkema, \emph{The minimal perimeter for N confined deformable bubbles
+of equal area}, Electron. J. Combin. 17 (2010), R45.
+\end{thebibliography}
+\endgroup
+\end{document}
+
