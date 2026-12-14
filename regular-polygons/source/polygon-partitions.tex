@@ -1,0 +1,566 @@
+\documentclass[11pt,letterpaper]{article}
+\newcommand{\runningtitle}{EQUAL AREAS IN POLYGONS}
+\input{proofstyle}
+\hypersetup{pdftitle={Equal areas in polygons},pdfsubject={Two and three regions, a finite approximation formula and the honeycomb limit}}
+\newcommand{\Om}{\Omega}
+\newcommand{\I}{I_\Omega}
+\newcommand{\LL}{L_*}
+\newcommand{\PP}{P_n(\Omega)}
+\newcommand{\pos}[1]{\big(#1\big)_+}
+\begin{document}
+\opening{RESEARCH DRAFT}{Equal areas in polygons}
+Let \(\Om\) be a simple polygon of area \(A\) and perimeter \(p\), with \(m\)
+sides. Partition it into \(n\ge2\) measurable regions of area \(A/n\).
+We minimize the sum \(\PP\) of their full perimeters, allowing disconnected
+regions. The internal interfaces of length \(L\) count twice, so
+\[
+ \PP=p+2\LL,\qquad \LL=\min L.
+\]
+We give closed formulas for some families and a convergent finite calculation
+with explicit error bounds in general. The latter is costly even for small
+inputs. Lengths scale linearly with the polygon.
+
+\fig{.98}{polygon-examples.pdf}
+
+\lead{Two pieces.} In any convex polygon, a finite minimum over pairs of sides
+gives the entire relative isoperimetric profile, including the shortest
+bisector (Sections 1--2). In a regular \(m\)-gon of inradius \(r\), with
+\(t=\pi/(2m)\) and \(b=\tan(2t)/(2t)\), the answer is
+\[
+ \boxed{\displaystyle P_2=p+
+ \begin{cases}
+ 4r,&m\ \text{even},\\
+ 4r\sqrt{t\cot t+b t^2},&m\ \text{odd}.
+ \end{cases}}
+\]
+
+\lead{Three pieces.} Every regular polygon satisfies \(P_3\ge p+6r\).
+If \(3\mid m\), the bound is sharp. The three arms meet at the center and
+end at equally spaced side midpoints (Sections 3--4). The companion
+note \cite{thirds} treats the remaining side counts.
+For the unit square the companion proof \cite{square} gives the sharper
+\(P_3=4+4/3+\pi/3+\sqrt3/2\) and \(P_5=8+4\sqrt{(1+\pi/3-\sqrt3)/5}\).
+
+\lead{Any number of pieces.} Sections 5--7 express \(\PP\) as the limit of
+finite weighted graph cut problems. Both sides of the error estimate are
+explicit. Section 8 gives direct bounds and the large-\(n\) formula
+\[
+ \PP=2\,12^{1/4}\sqrt{An}+O_\Om(1).
+\]
+The bounded remainder depends on the container. The companion notes
+refine the boundary term and give a finite search over circular arcs.
+
+\lead{Regular polygons.} For the regular polygon with side length \(s\),
+use \(p=ms,\ r=s/(2\tan(\pi/m))\) and \(A=pr/2\). Thus one can set
+\(s=1\) throughout and multiply the final perimeter by \(s\).
+Here \(m\) always counts sides and \(n\) counts equal-area regions.
+\smallnote{AI-assisted mathematical research draft. The proposed arguments have
+not undergone human peer review or formal verification. No priority claim is made.}
+
+\heading{1}{The shortest cut in a convex polygon}
+For \(0<u\le A/2\), let \(\I(u)\) be the infimum of perimeter inside \(\Om\)
+of a set of area \(u\). Assume \(\Om\) is convex and merge collinear sides.
+Use the following candidates.
+\begin{itemize}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{2pt}
+\item For one side, use \(\sqrt{2\pi u}\). For each parallel pair, use the
+distance \(d\) between their supporting lines.
+\item For each nonparallel pair, the two supporting half-planes containing
+\(\Om\) meet in a wedge of opening \(\theta\in(0,\pi)\) with apex \(V\).
+Let \(C\) be the area between the apex and the polygon along that wedge.
+Specifically, if \(a(\varphi)\) is the first distance from \(V\) to \(\Om\)
+on a ray inside the wedge, put \(C=\frac12\int_0^\theta a^2\,d\varphi\).
+This is the polygonal area bounded by the two near ends of the chosen
+sides, their intervening visible chain, and the segments to \(V\).
+For adjacent sides \(C=0\). The candidate is \(\sqrt{2\theta(C+u)}\).
+\end{itemize}
+The polygon meets both rays and is convex. Thus every intermediate ray
+meets it. For \(H=\operatorname{conv}(\overline\Omega\cup\{V\})\),
+the radial intervals in \(H\) start at zero, so \(C=|H|-A\). Let \(B(u)\) be the minimum of the listed numbers.
+\[
+ \boxed{\I(u)=B(u),\qquad P_2(\Om)=p+2B(A/2).}
+\]
+
+\lead{Lower bound for a crosscut.} Take a simple polygonal arc inside the
+polygon with two boundary endpoints and no intermediate wall contact.
+Let \(z\) be the smaller area it cuts off. If the endpoints are on parallel
+sides, the length is at least \(d\). On one side, reflection in that side
+and ordinary isoperimetry give at least \(\sqrt{2\pi z}\).
+For nonparallel sides, close the arc by the segments to \(V\).
+These segments are on \(\partial H\), so the wedge region enclosed has area \(C\) plus the portion of \(\Om\)
+on the near side of the arc, hence at least \(C+z\).
+
+A region in a wedge of opening \(\theta\le\pi\) and area \(S\) has
+relative perimeter at least \(\sqrt{2\theta S}\). For the polygonal region
+here, take a reflected copy, glue along the rays, then multiply the angular
+coordinate on the double by \(\pi/\theta\) to obtain a planar region.
+The seam traces match. The area becomes \(2\pi S/\theta\) and the perimeter
+is at most \(2\pi/\theta\) times the original free length, because the
+radial factor is one. Apply planar isoperimetry. Thus every crosscut has
+length at least \(B(z)\). Planar isoperimetry gives this bound for loops, including one touching
+the wall at an isolated vertex.
+
+\lead{Many components.} In a binary polygonal partition, every interior vertex
+of the interface graph has even degree. Pairing edges, breaking at walls
+and splitting repeated vertices decomposes its edges into simple crosscuts
+and loops. Choose the smaller portion for each. The indicator of the original
+set is the sum modulo two of those indicators, possibly complemented.
+Indeed the jump across every interior edge is the same, so the difference
+modulo two is constant. Hence their areas \(z_j\) sum to at least \(u\).
+Each candidate is nondecreasing and its ratio to area is nonincreasing.
+The same holds for \(B\). If one \(z_j\ge u\) we are done. Otherwise sum
+\(B(z_j)\ge z_j B(u)/u\). Use Section 5 for polygonal density and continuity of \(B\) at the target
+area to pass to all finite-perimeter sets.
+
+\heading{2}{Attainment and the regular polygon formula}
+\lead{The reverse bound.} For parallel supports, move a perpendicular cut
+until it clips area \(u\). Its length is at most \(d\). For one side use
+disks centered at an interior point of that side. For a nonparallel pair,
+expand a disk about the apex \(V\) until it contains polygon area \(u\).
+Along each ray the polygon occupies an interval \([a(\varphi),b(\varphi)]\).
+With disk radius \(R\), put \(q=\max(a,\min(R,b))\). Then
+\[
+ C+u=\tfrac12\int_0^\theta q^2\,d\varphi,\qquad
+ \ell=R\,|\{\varphi:a<R<b\}|.
+\]
+The second identity counts just the part of the circle in \(\Om\).
+Consequently \(\ell^2\le2\theta(C+u)\). This proof also covers a single
+side with \(\theta=\pi,\ C=0\). Taking the best candidate proves the formula.
+For a minimizing nonparallel pair, equality forces the circular cut to
+span the wedge up to endpoints. The calculation automatically discards
+a proposed sector that would have the wrong area after clipping.
+
+\fig{.88}{cuts.pdf}
+\smallnote{A nonparallel pair. The shaded gap of area \(C\) is outside the polygon.
+The circle sweeps from the intersection of the supporting lines. Only the
+portion of its circumference inside the polygon counts.}
+
+\lead{Regular polygons.} Put \(x=\pi/m\), \(b=\tan x/x\). The side length is
+\(2r\tan x\) and \(A=m r^2\tan x\). For supports \(j\) steps apart along the
+shorter route, \(1\le j<m/2\),
+\[
+ \theta=\pi-2jx,\qquad C=r^2(\tan(jx)-j\tan x).
+\]
+Indeed the area between the two radii to the tangencies and the tangent
+segments to the apex is \(r^2\tan(jx)\). The polygonal part between those
+radii consists of \(j\) pairs of half side triangles, each pair of area
+\(r^2\tan x\). Subtract to get \(C\).
+
+At \(u=A/2\), set \(v=\pi/2-jx\). The squared candidate divided by \(4r^2\)
+is
+\[
+ \Psi(v)=v\cot v+bv^2,\qquad \Psi(0)=1.
+\]
+This includes one side at \(v=\pi/2\) and parallel sides at \(v=0\).
+It is increasing, since for \(b=1\) its derivative multiplied by
+\(2\sin^2 v\) is \(\sin(2v)-2v\cos(2v)\ge0\), and \(b\ge1\).
+The smallest possible \(v\) is zero for even \(m\) and \(\pi/(2m)\)
+for odd \(m\). This gives the result on page 1. \closer
+
+\heading{3}{Reducing three equal regions to a single junction}
+Scale a regular polygon to inradius one. Write \(x=\pi/m,\ b=\tan x/x\),
+so \(A=\pi b\), and let \(a=A/3\). We will prove \(L\ge3\).
+We first establish the uniform estimate
+\begin{equation}
+ \I(ua)\ge 1.87\sqrt u,\qquad 0<u\le1 .
+ \label{uniform}
+\end{equation}
+It suffices to prove it at \(u=1\), since every candidate divided by
+the square root of the requested area is nonincreasing. For a triangle
+the value is \(\sqrt{2\pi\sqrt3/3}\), and for a square it is \(2\).
+For \(m\ge5\), \(1\le b<1.157\). The squared nonparallel candidate divided
+by four is now \(v\cot v+bv(v-\pi/6)\), with \(v=\pi/2-jx\).
+For \(0<v\le\pi/2\),
+\[
+ \frac{1-v\cot v}{v^2}=\int_0^1 t\,\frac{\sin(tv)}{\sin v}\,dt
+ \le \frac4{\pi^2}.
+\]
+Indeed the ratio in the integral increases with \(v\), since \(v\cot v\)
+decreases. Use the value at \(\pi/2\). Completing the square gives
+\[
+ v\cot v+bv(v-\pi/6)\ge1-\frac{(b\pi/6)^2}{4(b-4/\pi^2)}
+                  >1.87^2/4 .
+\]
+The fraction is increasing over the stated range of \(b\). This proves
+\eqref{uniform}, including the one-side and parallel cases.
+
+\lead{Discarded pieces.} Work with a polygonal partition, \(L\le3\).
+For each label retain a largest edge-connected piece, using a conforming
+triangulation. Measure all piece areas in units of \(a\), and write \(m_i\)
+for each retained fraction. By \eqref{uniform}, the sum of the square roots
+of all piece fractions is at most \(6/1.87\). Thus \(m_i>.94\). Otherwise
+concavity under the cap .94 gives at least
+\(2+\sqrt{.94}+\sqrt{.06}>6/1.87\).
+Let \(M=\sum(1-m_i)\). Merge each connected group of discarded pieces
+into the retained neighbor with the greatest contact length. For the new
+length \(L_G\) and areas \(a_i\),
+\begin{equation}
+ L-L_G\ge\frac{1.87}{3\sqrt{.06}} M>\frac{4\pi}{5}M\quad(M>0),
+ \qquad \sum_i(a_i-a)_+\le a M .
+ \label{merge3}
+\end{equation}
+In fact the saving is at least one third of the discarded pieces' relative
+perimeter sum. All discarded--discarded edges and at least a third of the
+discarded--retained edges disappear. Each discarded fraction \(z\le.06\)
+satisfies \(\sqrt z\ge z/\sqrt{.06}\). When \(M=0\) the saving is zero.
+
+\lead{Topology.} If the merged adjacency graph were a path, its two end
+perimeters would give \(L_G\ge2(1.87)\sqrt{.94}>3\), by monotonicity of \(\I\) and \eqref{uniform}. Indeed every merged area is
+between \(.94a\) and \(1.12a<A/2\). A region with no wall interval would have
+relative perimeter at least \(2\sqrt{.94\pi a}>3\).
+Thus all pairs meet and every region reaches the wall. Each complement
+is edge-connected, so Jordan separation gives one run of wall intervals per label, ignoring
+isolated vertex contacts.
+The interfaces form three paths to a common junction, as justified next.
+
+\heading{4}{An angle determined by swept area}
+Extend the boundary labels through a thin collar by dilation from the center.
+There are three transitions on the new boundary, each with one interface
+edge. No cycle of interfaces is possible because every label can reach its
+boundary run. All interior vertices have degree at least two. A forest with
+three leaves and no other possible endpoints is one tree with a single
+threefold junction \(U\) after suppression of degree-two vertices. Delete
+the collar. A path of length zero is allowed.
+
+Set \(c=\pi/A=x/\tan x\). On a side with outward normal at angle \(\eta\),
+a point is \(X=e_\eta+t e_\eta^\perp\), where \(e_\eta=(\cos\eta,\sin\eta)\)
+and \(t\) increases counterclockwise. Define the angle \(\phi=\eta+ct\)
+there. The definitions match modulo \(2\pi\) at vertices since
+\(c\tan x=x\). Both on the boundary and along each path from its wall
+endpoint to \(U\), use the rule
+\[
+ d\phi=c\,X\times dX,\qquad X\times dX=X_1\,dX_2-X_2\,dX_1.
+\]
+The three terminal angles \(\phi_j\) at \(U\) have successive differences
+\(2ca_i\) modulo \(2\pi\), by Green's formula on the intervening regions. One can apply it in the
+collar construction, then let the collar width tend to zero.
+
+\lead{A path inequality.} In polar coordinates \(X=R e_\theta\), put
+\(g(R)=\min(R,6/5)\) and \(F=g(R)\cos(\theta-\phi)\), with \(F=0\)
+at the origin. We claim \(F\ge1\) at each wall start and \(|dF|\le |dX|\)
+along a path.
+
+At the start use symmetry to take \(0\le t\le\tan x\).
+Then \(0\le\theta-\phi=\arctan t-ct\) by concavity of arctangent, so
+\(R\cos(\theta-\phi)\ge1\). Also \(c\ge\pi/(3\sqrt3)>.6\).
+The difference is at most .4 for \(0\le t\le1\) and decreases beyond one.
+Thus \((6/5)\cos(\theta-\phi)\ge(6/5)(1-.4^2/2)>1\).
+
+Along a path with \(R>0\), \(d\phi=cR^2d\theta\). In the orthonormal
+coordinates \(dR,R\,d\theta\), the coefficients of \(dF\) are
+\[
+ g'(R)\cos(\theta-\phi),\qquad
+ -\frac{g(R)}R(1-cR^2)\sin(\theta-\phi).
+\]
+Each multiplier of sine or cosine has magnitude at most one. Up to \(R=6/5\)
+this follows from \(cR^2<2\). Beyond that, \(R\le\sec x\) and
+\[
+ (6/5)\max(1/R,\ cR-1/R)
+ \le(6/5)\max(5/6,\ x/\sin x-\cos x)\le1,
+\]
+since \(0<x\le\pi/3\) and the latter expression inside the maximum is
+increasing and below \(5/6\). The derivative estimate holds almost everywhere
+and extends across the origin by continuity.
+
+\lead{Cancellation.} Write \(V=g(|U|)e_{\arg U}\), with \(V=0\) if \(U=0\).
+Summing the path inequalities gives \(L_G\ge3-V\cdot\sum_j e_{\phi_j}\).
+If areas are equal the vectors sum to zero. Otherwise choose two deviations
+\(a_i-a\) of the same weak sign. Keep their shared direction fixed and
+change the other two angles to give spacing \(2\pi/3\).
+The sum of absolute changes is at most \(2caM\) by \eqref{merge3}.
+Chord length is bounded by angle change, so \(L_G\ge3-(4\pi/5)M\).
+Merging pays this loss. Hence \(L\ge3\). For \(3\mid m\) use three arms
+to equally spaced midpoints, which divide area equally by rotation. \closer
+
+\heading{5}{A finite formula with an error bound}
+This section and the next two allow any simple polygon, including a
+nonconvex one. Translate and scale it into the unit square. One can divide
+lengths by the larger side of its bounding box, then multiply the final
+answers by that side. Use \(A,p\) for the \emph{normalized} area and perimeter.
+Let \(q\ge1\) be an integer. Define
+\[
+ E=20(n+m)q,\qquad N=qE,\qquad \Delta=12(n+m)/q.
+\]
+Make the following finite planar subdivision.
+\begin{enumerate}
+ \setlength{\itemsep}{1pt}\setlength{\parskip}{1pt}
+ \item Take the \((N+1)^2\) points of the square grid of spacing \(1/N\).
+ Add the \(N+1\) equally spaced points on each polygon side, including both ends.
+ \item Draw every distinct line through two chosen points. Keep the open
+ faces inside \(\Omega\). The side lines are among the lines drawn. Make one
+ graph vertex per face, weighted by area. Weight an edge between neighboring
+ faces by their shared length inside \(\Omega\).
+ \item Color the vertices with labels from \(1,\ldots,n\). For label areas
+ \(a_i\), require \(\sum_i(a_i-A/n)_+\le\Delta\).
+ Let \(B_q\) be the least total weight of edges whose endpoints have different
+ labels. Unused labels are allowed at coarse resolutions.
+\end{enumerate}
+Then, with \(d=\lfloor\sqrt{A/(n\Delta)}\rfloor\),
+\begin{equation}
+ \boxed{\quad B_q-2/q\ \le\ \LL\ \le\ B_q+4(n-1)/d,\qquad
+ \PP=p+2\lim_{q\to\infty} B_q .\quad} \label{finite}
+\end{equation}
+Use the displayed upper bound only when \(d\ge1\). The lower bound holds at
+every resolution. Thus one may take running maxima of the lower bounds
+and minima of the upper bounds. The formula uses only finite minima of
+explicit quantities at each stage. For algebraic vertices all comparisons
+can be made with real algebraic arithmetic. Its size makes it a theoretical
+algorithm. It does not promise an efficient numerical optimizer.
+
+\lead{Correcting areas.} Suppose a polygonal labeling has total surplus at
+most \(\delta>0\), and \(d=\lfloor\sqrt{A/(n\delta)}\rfloor\ge1\).
+In a \(d\times d\) grid of the bounding square, some tile holds more than
+\(\delta\) area of any chosen surplus donor, since the donor's area exceeds
+\(A/n\ge d^2\delta\). Sweep a vertical cut across that tile. Inside the
+swept rectangle change only the donor to a chosen deficit label, transferring
+the smaller of the two errors by continuity. No internal interface in the
+rectangle is added, and the boundary cost is at most \(4/d\). The same grid
+works for at most \(n-1\) transfers. This proves the upper estimate.
+
+\lead{Density and existence.} The direct method gives a minimizer by BV
+compactness and lower semicontinuity. The trace formula gives
+\(\sum P(E_i;\R^2)=p+2L\). Polygonal labels suffice for the infimum.
+Apply \cite[Theorem 2.1 and Corollary 2.5]{bcg} to the finite-valued map of
+phase indicators. Local \(L^1\) convergence becomes global by bounded labels and the
+vanishing area of boundary strips. The relative interface lengths converge.
+Cut along the polygon side lines and the finitely many supporting lines
+of the approximating jump sets. Every open cell then has one label. Correct the vanishing area errors as above.
+For Sections 1--4 one can also give tiny polygonal corner neighborhoods a
+single label first. The boundary strip has vanishing area. Use interior tiles with
+\(d=\lfloor\delta^{-1/4}\rfloor\) so enough donor area remains away from the walls.
+
+\heading{6}{Replacing a network by few segments}
+To prove the lower estimate in \eqref{finite}, start with any exact polygonal
+competitor of length \(L<n\). This restriction is harmless since \(n-1\)
+vertical cuts give equal areas with length at most \(n-1\). We will make a
+coloring of the finite graph of cost at most \(L+2/q\).
+
+\lead{Recording the labels.} Use vectors with \(n\) coordinates modulo two.
+Represent the labels by the coordinate vectors and the exterior by zero.
+Each interface edge, including the sides of \(\Omega\), carries the sum
+of the two incident vectors. The sum of incident edge weights is zero at
+every vertex, by reading the regions cyclically. Conversely, any such
+weighted network, even with crossings, defines a vector at each point
+off the edges. Start with zero at infinity and sum the weights crossed by
+a generic path to the point. This is path independent. In each coordinate,
+the edges of weight one decompose into closed walks, each crossing a
+closed test path an even number of times. Intersections can always be
+subdivided and coincident segments added modulo two. The original network
+recovers the original labels. For later networks, decode a coordinate vector
+as its label and all other vectors as label one, inside the polygon.
+
+\lead{Cutting the network.} Shift a square grid of mesh \(h=1/q\) generically.
+Include the polygon boundary in the network, but charge it no length.
+There is a shift with total number of crossings \(T\) satisfying
+\[
+ T\le 3(n+m)q .
+\]
+Indeed the mean for independent uniform shifts is the sum of the horizontal
+and vertical projections of all segments, with multiplicity, divided by \(h\).
+It is at most \(\sqrt2(L+p)q\), and \(p\le\sqrt2 m\) in the unit square.
+Avoid vertices, line coincidences and crossings at grid corners, all
+exceptional sets of measure zero.
+
+\lead{One tile.} Mark every crossing on the tile boundary as a terminal
+carrying the weight of the cut edge. Temporarily contract each connected
+portion of the polygon wall in the tile to one marked vertex. A terminal
+on such a portion is included in its mark. In each component keep a tree spanning the marks. Prune unmarked leaves and suppress
+unmarked degree-two vertices. Components with at most one mark require
+no connecting path. If the tile has \(t\) terminals and \(f\) wall portions,
+the forest now has at most \(2(t+f)\) paths. A tree on \(k\ge2\) marks with no unmarked vertex of degree below
+three has at most \(2k-3\) edges, by the degree sum formula.
+
+Restore each wall portion for free, attaching the retained paths at their
+original points on the wall. Replace each retained path by its chord.
+The square tile is convex. The chords may cross or leave \(\Omega\),
+which is harmless since the construction is on the whole plane.
+Their total length is no more than the original charged length in the tile.
+All original terminals of each component are still connected, including
+those on a restored wall. The sum of their prescribed weights is zero by
+the original conservation law. Consequently one can assign weights to
+the new edges preserving each original terminal's individual sum after
+restoration of the walls, and zero at internal vertices.
+For example, use a spanning tree, giving each edge the sum of the prescribed
+terminal weights on one side of that edge. This assignment can be made
+before subdividing accidental crossings. The restored walls can be split
+at all attachments and polygon vertices.
+
+\heading{7}{Area control and the fixed subdivision}
+\lead{Counting chords.} Over all tiles the terminal count is \(2T\). The
+number of wall portions is at most \(m+T\), since every crossing of a grid
+line splits at most one original side. Thus at most
+\(2(2T+m+T)\le E\) charged chords suffice. Joining the tiles yields a
+conserved network. We call the new vectors the intermediate labeling.
+
+A replacement in one tile changes the vector field only inside that closed
+tile. Indeed, its difference modulo two from the old network is a closed
+network supported there, and any point outside can be joined to infinity
+without entering the tile. There are at most \(3T+m\) tiles with a terminal
+or wall portion. Charge their full area as potential error. In every other
+tile the original field was constant near the tile boundary and we can erase
+all internal loops. A vertical line meeting a changed point in such a tile
+must meet an original interface within it. The horizontal projection
+therefore bounds the affected area by \(h\) times that tile's original
+length. Summing, the total area on which the field may have changed is
+\[
+ (3T+m)h^2+hL\le11(n+m)/q.
+\]
+
+\lead{Moving endpoints.} Every off-wall vertex of the compressed network
+is an original vertex or a terminal in the unit square. Ignore incidental
+segment crossings, which need not be moved as vertices. Round the off-wall
+vertices to nearest grid points of spacing \(1/N\). Round wall vertices
+to nearest side samples on their own side, keeping polygon vertices fixed.
+Each displacement is at most \(\epsilon=1/N\) since the diameter of the
+unit square is \(\sqrt2\). Use consistent choices at shared vertices.
+Segments of the wall stay on the wall. The new charged length is at most
+\[
+ L+2E\epsilon=L+2/q .
+\]
+The change of the vector field is supported in the union of the convex
+hulls of each old edge and its new edge. Indeed, join every old vertex to its new position. Each old edge, the two
+endpoint connectors and its new edge form a closed quadrilateral, possibly
+degenerate. The connectors cancel in the weighted sum by conservation.
+Each quadrilateral is contained in the convex \(\epsilon\)-neighborhood of
+its old edge. For wall edges the sweep has area zero. A charged edge of
+length \(\ell\) contributes at most \(2\epsilon\ell+4\epsilon^2\), so the
+additional changed area is at most
+\[
+ 2\epsilon L+4\epsilon^2 E\le 1/q.
+\]
+Use here \(E=20(n+m)q,\ L<n,\ q\ge1\).
+
+\lead{Reading the coloring.} All nondegenerate edges lie on lines of the
+prescribed subdivision. Subdivide at crossings and decode the field inside
+\(\Omega\). The labeling is constant on each face, and any interface is
+covered by a charged segment. Its total surplus is bounded by the changed
+area, at most \(\Delta\). Thus \(B_q\le L+2/q\). Take the infimum over the
+original competitors. Since \(d\to\infty\), both errors vanish, proving
+\eqref{finite}. \closer
+
+\smallnote{The intentionally fine subdivision avoids any unproved regularity
+or complexity assumption on an optimal partition. In particular its proof
+does not require a bound on the number of components or wall contacts.}
+
+\heading{8}{Direct bounds and the honeycomb limit}
+Let \(H=2\,12^{1/4}\), the perimeter of a regular hexagon of area one.
+For any fixed simple polygon,
+\begin{equation}
+ \PP\ge \max\{p,\ 2\sqrt{\pi A n},\ H\sqrt{An}-p\}.
+ \label{easy}
+\end{equation}
+The second term is ordinary isoperimetry summed over regions. For the third,
+rescale each area to one and apply Hales's finite inequality for disconnected
+regions \cite[Theorem 1-B]{hales} to polygonal labels. It counts the
+boundary union once, giving \(p+L\ge(H/2)\sqrt{An}\). Use density to pass
+to the infimum.
+
+\lead{When the container tiles.} For a square, equilateral triangle, regular
+hexagon or any other polygon tiling the plane by congruent copies, one gets
+\[
+ \PP\ge H\sqrt{An}.
+\]
+Take a patch of tiles inside a large disk and give all regions of different
+tiles different labels. The number of tiles grows quadratically in the radius
+and the exposed length only linearly, since exposed tiles lie in a strip of
+fixed width. The boundary union equals half the sum of all region perimeters
+plus half the exposed length. Apply the same inequality and divide by
+the number of tiles. This gives the claim on letting the radius grow.
+
+\lead{A matching leading term.} Tile by regular hexagons of area
+\(a=A/n=3\sqrt3\,s^2/2\), with side \(s\). Rotate uniformly and translate
+uniformly in a fundamental cell. Let \(S\) count tile edges inside the polygon
+once and \(T\) count crossings with its boundary. Edge density \(3s/a\)
+and the mean absolute sine \(2/\pi\) give
+\[
+ \mathbb E S=3sA/a,\qquad \mathbb E T=6sp/(\pi a).
+\]
+Indeed the translations giving a crossing of two segments have area equal
+to the absolute determinant of their vectors. Sum over one period.
+
+Keep whole hexagons. In a generic placement the connected boundary visits
+at most \(T\) partial tiles, those with area strictly between zero and \(a\)
+inside \(\Omega\). It cannot stay in one tile since \(A>a\).
+Group partial tiles in order to fill regions of area \(a\). Each tile needs
+at most one cut. Sweep a line perpendicular to two opposite sides, costing
+at most \(\sqrt3 s\) even for disconnected fragments. Grouping can only
+remove edges. Taking expectations of \(p+2S+2\sqrt3 sT\) gives
+\[
+ \boxed{\PP\le H\sqrt{An}+(1+8/\pi)p .}
+\]
+Together with \eqref{easy} this determines the leading term. For regular
+polygons the companion proofs \cite{wall,upper} give the sharper range
+\(.04p<\PP-H\sqrt{An}<.702p\) for every \(n\ge2\).
+
+\lead{Additional finite bounds.} In a convex polygon use Section 1 on all
+unions of \(j\) labels. Each interface occurs in \(2\binom{n-2}{j-1}\) of
+their relative perimeters. For \(1\le j\le n/2\) this gives
+\[
+ \PP\ge p+\frac{n(n-1)}{j(n-j)}\,\I(jA/n).
+\]
+For a unit square, divide it into \(k\) rows having \(c_i\) rectangles in
+row \(i\), with \(\sum c_i=n\). Row height \(c_i/n\) gives area \(1/n\)
+per rectangle and the upper bound \(2(k+\sum c_i^2/n)\).
+Balance the positive counts to differ by at most one and minimize over \(k\).
+
+\heading{9}{Worked examples and references}
+\lead{A unit-side square.} Here \(A=1,\ p=4\).
+The profile in Section 1 reduces to \(\min(\sqrt{\pi u},1)\) for
+\(0<u\le1/2\). In particular the shortest bisector is a unit segment.
+With \(k=\sqrt{1+\pi/3-\sqrt3}\), the small cases are
+\begin{center}
+\renewcommand{\arraystretch}{1.24}
+\begin{tabular}{@{}clrl@{}}
+\toprule
+\(n\)& Sum of full perimeters & Decimal & Argument\\\midrule
+2 & \(6\)& \(6.000000\)& Sections 1--2\\
+3 & \(4+4/3+\pi/3+\sqrt3/2\)& \(7.246556\)& \cite{square}, analytic\\
+4 & \(4+2\sqrt2+2k\)& \(7.951186\)& \cite{four}, analytic\\
+5 & \(8+4k/\sqrt5\)& \(9.004226\)& \cite{square}, computer-assisted\\
+\bottomrule
+\end{tabular}
+\end{center}
+For five, two horizontal rows of two and three rectangles give \(9.2\).
+The proposed optimum has a curved central region of area \(1/5\) and four
+identical corner regions. Its internal length on the unit scale is
+\(2+2k/\sqrt5=2.502112930427\ldots\).
+
+\lead{Other regular polygons.} For side length \(a\), use
+\(r=a/(2\tan(\pi/m))\) and \(p=ma\). In an equilateral triangle of side
+one the shortest half-area arc has length \(\sqrt{\pi\sqrt3/12}\), so
+\(P_2=3+\sqrt{\pi/\sqrt3}\). Three equal regions give \(P_3=3+\sqrt3\).
+In a regular hexagon of side one, \(P_2=6+2\sqrt3\) and \(P_3=6+3\sqrt3\).
+
+\lead{What is still missing.} The graph limit in Section 5 and the compact
+minimum in \cite{arcs} are exact calculations but computationally expensive.
+Finding practical sharp formulas beyond the families treated here remains
+open in these notes. For all square counts the estimates of \cite{gain,rows} give
+\( .416-.16/\sqrt n\le P_n-2\,12^{1/4}\sqrt n<1.5\).
+
+\begingroup\small
+\renewcommand{\refname}{\large\color{deep}References}
+\begin{thebibliography}{11}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{hales} T. C. Hales.
+\href{https://arxiv.org/abs/math/9906042}{The honeycomb conjecture}.
+\emph{Discrete Comput. Geom.} \textbf{25} (2001), 1--22.
+Theorem 1-B in the linked version includes disconnected regions.
+\bibitem{bcg} A. Braides, S. Conti and A. Garroni.
+\href{https://arxiv.org/abs/2105.14530}{Density of polyhedral partitions}.
+\emph{Calc. Var. Partial Differential Equations} \textbf{56} (2017), article 28.
+\bibitem{maggi} F. Maggi.
+\href{https://doi.org/10.1017/CBO9781139108133}{\emph{Sets of Finite Perimeter and Geometric Variational Problems}}.
+Cambridge University Press, 2012.
+\bibitem{thirds} \emph{Three equal areas in a regular polygon}. Companion research draft, December 2026.
+\bibitem{square} \emph{Three and five equal areas in a square}. Companion
+research draft with rational verification scripts, December 2026.
+\bibitem{four} \href{https://github.com/aishvar/square-partition}{\emph{The least perimeter of four equal-area regions in a square}}.
+Research note, revision 3, December 2026.
+\bibitem{arcs} \emph{A finite formula for equal-area partitions}. Companion research draft, December 2026.
+\bibitem{wall} \emph{A finite honeycomb inequality for regular polygons}. Companion research draft, December 2026.
+\bibitem{gain} \emph{A perimeter cost for disconnected pieces}. Companion research draft, December 2026.
+\bibitem{upper} \emph{An interior honeycomb and a strip along the wall}. Companion research draft, December 2026.
+\bibitem{rows} \emph{Equal-area rows in a square}. Companion research draft, December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

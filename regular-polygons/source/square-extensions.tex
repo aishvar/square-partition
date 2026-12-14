@@ -1,0 +1,742 @@
+\documentclass[11pt,letterpaper]{article}
+\newcommand{\runningtitle}{THREE AND FIVE REGIONS IN A SQUARE}
+\input{proofstyle}
+\hypersetup{pdftitle={Three and five equal areas in a square},
+ pdfsubject={Sharp perimeter bounds, geometric proofs and finite arithmetic certificates}}
+\newcommand{\ct}{\mathcal C}
+\newcommand{\bigT}{L_*}
+\newcommand{\capv}{m_0}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sig}{\sigma}
+\begin{document}
+\opening{RESEARCH DRAFT}{Three and five equal areas in a square}
+\lead{Theorem.} Write \(P_n\) for the least sum of the full perimeters of \(n\)
+equal-area regions in a unit square. With \(k=\sqrt{1+\pi/3-\sqrt3}\), we obtain
+\[
+\boxed{\begin{aligned}
+ P_3&=4+\tfrac43+\tfrac\pi3+\tfrac{\sqrt3}{2} &&=7.246556288314\ldots\\[2pt]
+ P_5&=8+4k/\sqrt5 &&=9.004225860854\ldots
+\end{aligned}}
+\]
+The configurations below are unique up to square symmetries, relabeling
+and sets of area zero. We allow disconnected measurable sets and use
+De Giorgi perimeter. The proof for five regions uses two finite computations
+with exact arithmetic. The proof for three can be checked by hand.
+\fig{.89}{models.pdf}
+\lead{Scale.} Enlarge to \(Q=(0,s)^2\), \(s=\sqrt n\), so every area is one.
+Let \(p(E)=P(E;Q)\), \(L=\frac12\sum p(E_i)\). The square's boundary counts once
+and internal interfaces twice in the total, giving \(P_n=4+2\min L/s\).
+Section 10 justifies the passage from polygonal partitions to general sets.
+
+\lead{Three.} Put \(x_*=2/s-s(\pi/6-\sqrt3/4)\). Draw the horizontal segment from
+the left midpoint to \((x_*,s/2)\). The lower arc has equation
+\[
+ x=x_*-\tfrac{\sqrt3}{2}s+\sqrt{s^2-y^2},\qquad 0\le y\le s/2 .
+\]
+Reflect it in the horizontal midline. The lower left area is
+\(x_*s/2+(s^2/2)(\pi/6-\sqrt3/4)=1\).
+The two arcs each subtend \(\pi/6\), giving
+\(\bigT=x_*+s\pi/3=2/s+s(\pi/6+\sqrt3/4)\).
+
+\lead{Five.} Intersect the four unit disks centered at \((\pm1/2,\pm1/2)\)
+to get \(W\). Its axis intercept is \(a=(\sqrt3-1)/2\). In the first quadrant,
+\[
+ |W|/4=\int_{1/2}^{\sqrt3/2}(\sqrt{1-u^2}-1/2)\,du
+ =\pi/12-a/2=k^2/4 .
+\]
+Center \(W/k\) in the square. It has area one and fits since \(a/k<s/2\).
+Join its four tips to the nearest wall midpoints. Symmetry gives four more
+unit areas. Four arcs of angle \(\pi/6\) and the four arms give
+\(\bigT=2\pi/(3k)+4(s/2-a/k)=2s+2k\).
+\smallnote{Both shapes appear in the numerical work of Cox and Flikkema \cite{cox}.
+Their Table 1 reports \(4s+\bigT\), rounded to \(9.740\) and \(14.539\).
+This AI-assisted draft has not undergone human peer review or formal verification.}
+
+\heading{1}{How much area can fragment?}
+A polygonal partition labels the triangles of a finite conforming triangulation
+of the square. Only edges between different labels contribute to \(L\). Each corner
+has a single label in a neighborhood, as arranged in Section 10. Two pieces touch
+for our purposes only along a positive length of edge. Work under the cutoffs
+\[
+ L\le T,\qquad
+ T=2.812\quad(n=3),\qquad T=5.595\quad(n=5).
+\]
+In both cases \(\bigT<T\). Decimal cutoffs in the proof are exact rationals.
+
+\lead{Relative perimeter.} For every polygonal union \(E\) in \(Q\), with \(b=\sqrt\pi\),
+\begin{equation}
+ p(E)\ge \min\{s,\ b\sqrt{|E|},\ b\sqrt{n-|E|}\}.
+ \label{rel}
+\end{equation}
+Indeed if \(p(E)<s\), the projections of the internal boundary onto the two
+axes each have length less than \(s\). Choose a full vertical and horizontal
+segment missing the closed boundary edges and avoiding all vertex coordinates.
+They belong to the same phase. Cut the other phase into the four resulting
+rectangles and reflect each portion in the two incident exterior walls.
+There is no boundary cost at the cuts or reflected seams. Planar isoperimetry
+applied to the four copies gives a contribution at least \(b\sqrt u\)
+for a portion of area \(u\). Sum over the rectangles. The same reflections
+give \(p(E)\ge b\sqrt{|E|}\) if only two adjacent walls are allowed, and
+\(p(E)\ge b\sqrt{2|E|}\) if at most one wall is allowed.
+
+\lead{Largest pieces.} A piece is a maximal set of same-label triangles connected
+across edges. Retain one largest piece of each label. Write
+\[
+ m_i=\text{its area},\quad x_i=\sqrt{m_i},\quad d_i=1-x_i,\quad
+ y_i=\sum_{\text{other pieces }U\text{ of }i}\sqrt{|U|},\qquad
+ D=\sum_i d_i,\quad Y=\sum_i y_i.
+\]
+Full perimeters add over pieces. The ordinary planar inequality gives
+\[
+ Y-D\le (2s+T)/b-n=:B .
+\]
+For each label \(y_i-d_i\ge0\). The following table states the bounds needed.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+\(n\)& upper bound on \(B\)& \(m_i>\capv\)& \(D<d_*\)&
+ \(2\sqrt{\capv}+\sqrt{1-2\capv}-1\)\\\midrule
+3 & .541 & .49 & .315 & \(>.5414\)\\
+5 & .680 & .43 & .350 & \(>.6856\)\\\bottomrule
+\end{tabular}
+\end{center}
+Under a cap on summands of fixed total, the sum of their square roots is
+minimized by filling the cap repeatedly and taking one remainder. Indeed,
+concavity permits moving mass between two unsaturated summands until one
+is zero or saturated. The last column therefore proves \(m_i>\capv\).
+
+For the bound on \(D\), put \(r=1-1/\sqrt2,\ d_0=1-\sqrt{\capv}\).
+The same cap argument gives \(y_i-d_i\ge f(d_i)\) with
+\[
+ f(d)=\begin{cases}
+ \sqrt{2d-d^2}-d,&0\le d\le r,\\
+ 1-2d+\sqrt{1-2(1-d)^2},&r\le d\le d_0.
+ \end{cases}
+\]
+Each branch is increasing and concave, by differentiation. If \(D\ge d_*\),
+first decrease entries to sum to \(d_*\). On their respective branch intervals,
+move pairs to endpoints until at most one entry is interior. As
+\(d_0<d_*<2r\), the minimum is at least the lesser of
+\(f(r)+f(d_*-r)\) and \(f(d_0)+f(d_*-d_0)\).
+It exceeds .60 for three and .69 for five, contradicting \(B\).
+
+\heading{2}{Merging with a quantitative saving}
+Group all unretained pieces by edge connectivity, ignoring their labels.
+The triangle adjacency graph is connected, so each group touches a retained piece.
+Give the entire group to the retained neighbor with which it shares the most
+length. Denote the resulting edge-connected regions by \(G_i\), with
+areas \(a_i\ge m_i\) and interface length \(L_G\). The triangles at a corner
+form one edge-connected fan, so after merging each corner still has one label.
+
+\lead{Accounting.} Let \(I\) be the length between unretained pieces and let \(H\)
+be the sum, over groups, of the greatest contact length with a retained neighbor.
+Then \(L-L_G=I+H\). An unretained piece has area at most \(1/2\).
+Thus \eqref{rel} bounds its relative perimeter below by \(b\) times the square
+root of its area. Summing over all unretained pieces, or only those of label
+\(i\), gives
+\[
+ bY\le 2I+nH,\qquad b y_i\le I+(n-1)H .
+\]
+Indeed, two distinct pieces of the same label cannot share an edge, and a
+piece of label \(i\) cannot have an edge with its own retained piece. Consequently
+\begin{equation}
+ L-L_G\ge b\max\{Y/n,\ \max_i y_i/(n-1)\}\ \ge\ \rho D,\qquad
+ \rho=\begin{cases}1.74& n=3,\\1& n=5.\end{cases}
+ \label{save}
+\end{equation}
+
+\lead{Verification of the last estimate.} We have
+\[
+ y_i\ge\sqrt{2d_i-d_i^2},\qquad y_i\ge(1+\sqrt2)d_i.
+\]
+The second follows from the first up to \(r\), then by concavity of
+\(f(d)+d-(1+\sqrt2)d\) on \([r,d_0]\) and its endpoint values.
+If \(D>0\), put \(t=\max_i d_i/D\). Use the two thresholds \(u,v\) below.
+\begin{center}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+\(n\)&\(u\)&\(v\)&\(\frac bn\sqrt{2/(u d_*)-1}\)&
+ \(\frac b{n-1}(1+\sqrt2)v\)&\(\frac bn g(u)\)&\(\frac bn g(v)\)\\\midrule
+3&.65&.83&\(>1.749\)&\(>1.775\)&\(>1.783\)&\(>1.789\)\\
+5&.63&.94&\(>1.007\)&\(>1.005\)&\(>1.037\)&\(>1.010\)\\\bottomrule
+\end{tabular}
+\end{center}
+For \(t\le u\), bound each nonzero \(y_i/d_i\) using \(d_i\le u d_*\).
+For \(t\ge v\), use the largest \(d_i\) alone. For \(u\le t\le v\), use
+the linear bound on a largest entry and the square-root bound on the others.
+Since \(\sum_{j\ne i}d_j^2\le((1-t)D)^2\), this gives
+\[
+ Y/D\ge g(t):=(1+\sqrt2)t+
+          \sqrt{2(1-t)/d_*-(1-t)^2}.
+\]
+This function is concave, so its endpoint bounds suffice. This proves \eqref{save}.
+
+\lead{What merging costs in area.} Whenever a lower bound on \(L_G\) uses
+\(\sqrt{a_i}\), we may replace it by \(1-d_i\) in a positive term. For a
+positive coefficient \(\lambda\) on \(a_i\) itself we can use
+\(a_i\ge (1-d_i)^2\). The difference from the original unit area is thus
+controlled with the very same \(d_i\) as in \eqref{save}. Later, \(D\to0\)
+implies that the total relabeled area is at most \(\sum_i(1-m_i)\le2D\to0\).
+
+\heading{3}{Boundary order and the interface tree}
+A wall contact means an interval of positive length. A run is a maximal
+cyclic sequence of wall edges with one label. Record the runs in order,
+starting at the southeast corner and going counterclockwise. Denote the
+resulting cyclic word by \(w\). Its last and first entries are distinct
+unless it has length one.
+
+\lead{A collar.} Enlarge the square slightly about its center and extend each
+boundary edge's label into the trapezoid between that edge and its dilate.
+This leaves all regions connected. The new adjacency graph \(G\) consists
+of the original edge contacts and the pairs of consecutive letters of \(w\).
+All original wall contacts persist on the new walls. This construction allows
+several branches to meet at an old wall point, even when consecutive wall
+labels previously touched only at a point.
+
+\lead{Separation.} Disjoint connected groups of vertices of \(G\) cannot have
+wall intervals in alternating cyclic order. Otherwise, in each group join
+the two intervals by a simple path through triangle interiors and across
+shared edge interiors, avoiding all vertices. The two paths are disjoint
+crosscuts with alternating endpoints, contradicting Jordan separation.
+In particular, for each bipartition with both induced subgraphs connected,
+the cyclic word changes groups at most twice. If \(w\) is nonconstant its
+length is at most \(2(n-1)\). Indeed, remove each of the \(n-1\) edges of
+a spanning tree in turn. Each resulting bipartition has at most two changes,
+and each transition of \(w\) is counted by at least one tree edge.
+
+\fig{.78}{trees.pdf}
+\smallnote{Two trees used below. Dashed segments show the perpendicular reference
+lines for signed areas. The drawings are schematic and impose no curvature
+or monotonicity on the competing paths.}
+
+\lead{One run of every label.} Under this hypothesis the interfaces in the
+enlarged square form a tree with \(n\) leaves. Indeed, a simple cycle of
+interfaces would enclose a triangle whose label could not reach its wall
+interval across same-label edges. Interior vertices have degree at least two,
+and the only wall vertices are the \(n\) transitions, each of degree one.
+Every tree component thus reaches the wall. If there are \(c\) components,
+adding the square boundary and using Euler's formula gives \(1+n-c\)
+interior faces. Each face is one region by connectivity, so \(c=1\).
+
+Suppress degree-two vertices, retaining the full polygonal path along each
+branch. Every non-leaf branch separates the leaves into two blocks of at least
+two consecutive leaves each. Indeed, both endpoints have degree at least three,
+and an alternating pair of blocks would violate separation. The labels along
+the two sides of the branch are the runs at the two gaps between the blocks.
+Indeed, the path between consecutive leaves and the intervening wall run
+bound one face. An extra branch inside it would require another leaf on
+that run or a cycle. Thus the two runs whose paths traverse the branch
+give precisely its two labels. Remove the collar and retain the incidence description.
+Leaf branches may shrink to zero. Use original lengths and areas throughout.
+
+\heading{4}{A curve estimate with signed area}
+Let \(\ell\) be the length of a rectifiable path. For fixed endpoints at distance
+\(d\), let \(\delta\) be its signed area closed by the chord. For a path from a
+wall to a point at perpendicular distance \(d\), close by the perpendicular
+and the wall to define \(\delta\). Either sign convention works. Define
+\[
+ F_t(d)=\int_0^d\sqrt{1-t^2v^2}\,dv .
+\]
+If \(|t|\ell\le 2\pi/3\), then
+\begin{equation}
+ \ell-t\delta\ \ge\
+ \begin{cases}
+ F_t(d) &\text{for a wall endpoint, if } |t|d\le 5/6,\\
+ 2F_t(d/2)&\text{for two fixed endpoints, if } |t|d/2\le 5/6 .
+ \end{cases}
+ \label{dido}
+\end{equation}
+These estimates need no simplicity assumption. For a wall path,
+\(|\delta|\le\ell^2/\pi\).
+
+\lead{Proof.} A closed path \(\eta\) on a time interval of length \(l\) satisfies
+\[
+ \left|\tfrac12\int\eta\times\dot\eta\right|
+       \le\frac{l}{4\pi}\int|\dot\eta|^2 ,
+\]
+where the cross is the scalar determinant. Subtract the mean and apply
+Cauchy--Schwarz and the periodic Wirtinger inequality. At unit speed this
+is the signed isoperimetric inequality. Reflecting a wall path across the
+wall and reversing the reflected traversal doubles its length and signed
+cap area. Close this doubled path with its half-turn about the chord midpoint.
+The resulting length \(4\ell\) and area \(4\delta\) give the asserted cap bound.
+
+For endpoints a distance \(D'\) apart, put the first at the origin. On a
+time interval of length \(l\), minimize the quadratic action
+\[
+ \tfrac12\int|\dot r|^2-\tfrac t2\int r\times\dot r .
+\]
+If \(0<|t|l<2\pi\), the circular path of constant speed with velocity
+rotating at signed rate \(t\) joins the prescribed endpoints and is stationary. When \(D'=0\) use the constant
+path instead.
+Indeed its equation is \(\ddot r=tJ\dot r\), where \(J\) rotates by \(\pi/2\).
+A zero-endpoint perturbation has zero linear term and strictly positive
+quadratic term unless zero, by the closed-path estimate. For this arc the
+radius is \(D'/(2\sin(|t|l/2))\), and substitution gives the action
+\(|t|(D')^2\cot(|t|l/2)/4\).
+
+Parametrize the competitor by arclength. In the fixed case take
+\((l,D')=(\ell,d)\). In the wall case use the doubled path and take
+\((l,D')=(2\ell,2d)\). Write \(u=|t|l/2,\ z=|t|D'/2\).
+The action bound gives
+\[
+ |t|(l-t\,\text{signed cap})\ \ge\ u+z^2\cot u .
+\]
+On \(0<u\le 2\pi/3\) the minimum is at \(\arcsin z\) or the right endpoint
+(with the limit at zero when \(z=0\)). At the endpoint the value is at least
+\(2\pi/3-25/(36\sqrt3)>\pi/2\). At the first point it is
+\(\arcsin z+z\sqrt{1-z^2}=2\int_0^z\sqrt{1-v^2}\,dv\le\pi/2\).
+This proves \eqref{dido}, with zero length or \(t=0\) immediate.
+For a wall path with \(td\ne0\), equality requires the circular arc of radius
+\(1/|t|\) meeting the wall orthogonally, with the indicated sign.
+For two fixed endpoints strict quadratic minimization likewise forces
+the minor arc. When \(t=0\) equality requires the straight segment,
+perpendicular in the wall case. Coincident ends give a constant path.
+\closer
+
+\heading{5}{The sharp estimate for three regions}
+Here \(s=\sqrt3,\ \rho=1.74>s\).
+By \eqref{rel}, \(p(G_i)\ge s x_i\), since the other two regions together
+have area above .98, greater than \(s^2/\pi\). If the original merged
+adjacency graph is a path, the perimeters of its two end regions add up to
+\(L_G\), giving \(L\ge 2s+(\rho-s)D>T\).
+Thus all three pairs meet. Each region has connected complement, hence
+at most one run by separation. A missing corner label, meaning a region
+occupying no corner, would have at most one wall. Then
+\(2L\ge 2s+b\sqrt2>T\cdot 2\) by \eqref{save}, since \(2\rho>b\sqrt2\).
+So one region has two consecutive corners and the others one each.
+
+Use the orientation on page 1 and let \(U=(x,y)\) be the junction of the
+three paths in Section 3. Each path has length at most
+\(T-.7s\), since the other two bound the third region. Also \(x\le T-s<.63s\)
+by projection. Put
+\[
+ z=2y/s-1,\qquad u_\pm=(1\pm z)/2,\qquad
+ t_\pm=1\mp z/3+z^2/6,\qquad \lambda_\pm=t_\pm/s,\qquad X=x/s.
+\]
+The lower and upper left areas are \(xy+\alpha+\beta\) and
+\(x(s-y)-\alpha+\gamma\), with signed caps of the left, bottom and top paths
+respectively. This follows by integrating around the regions relative to the
+three perpendiculars. Price these areas at \(\lambda_+,\lambda_-\).
+Since \(2\lambda_\pm\le 3/s=s\), \eqref{save} pays their losses with
+\((\rho-s)D\) left over. In \eqref{dido} use \(\lambda_+-\lambda_-\)
+on the left path and \(\lambda_+,\lambda_-\) on the other two. The products
+with length are at most \((s/2)(T-.7s)<2\pi/3\), and
+\(0\le t_\pm u_\pm\le5/6,\ |t_+-t_-|X\le .42\). With
+\(G(v)=\int_0^1\sqrt{1-v^2 w^2}\,dw\), we obtain
+\begin{align}
+ \frac{L-(\rho-s)D}{s}\ \ge\
+ &\frac{2+z^2/3}{3}+\sum_\pm u_\pm G(t_\pm u_\pm) \notag\\
+ &+X\left[G(2zX/3)-1+z^2/6\right]. \label{three}
+\end{align}
+Here \(\sum t_\pm u_\pm=1-z^2/6\). The bracket is nonnegative because
+\(G(v)\ge1-v^2/3\) for \(|v|\le1\) and \(X\le1\).
+
+\lead{Balancing the two heights.} For \(0\le v\le5/6\),
+\[
+ G(v)\ge G(1/2)+G'(1/2)(v-1/2)-.37(v-1/2)^2,\quad
+ -.193<G'(1/2)<0 .
+\]
+Indeed, with \(p=\sqrt{1-w^2/4},\,q=\sqrt{1-v^2w^2}\), the tangent error
+for the integrand equals
+\((v-1/2)^2w^2/[p(1-vw^2/2+pq)]\).
+Use \(p\ge\sqrt3/2,\ q\ge\sqrt{11}/6\) and integrate \(w^2\).
+Writing \(e_\pm=t_\pm u_\pm-1/2\), direct expansion gives
+\[
+ \sum u_\pm e_\pm=z^2(3+z^2)/12,\qquad
+ \sum u_\pm e_\pm^2=z^2[1/9+(z^2-z^4)/144].
+\]
+Since \(.193/3+.37(1/9+1/576)<1/9\), \eqref{three} gives
+\(L\ge s(2/3+G(1/2))=\bigT\), strictly if \(D>0\) or \(z\ne0\). \closer
+
+\heading{6}{A perimeter certificate and the central region}
+From now through Section 9, \(s=\sqrt5,\ T=5.595,\ \rho=1\).
+For a compact convex body \(K\), let \(h_K(\nu)=\max_{v\in K}v\cdot\nu\).
+The planar Wulff inequality \cite[Theorem 2.3]{fmp} is
+\[
+ P_K(E):=\int_{\partial^* E} h_K(\nu_E)\dif
+       \ge 2\sqrt{|K|\,|E|}.
+\]
+Here \(\partial^* E\) is the reduced boundary, with exterior unit normal
+\(\nu_E\). A translation of \(K\) leaves the full integral unchanged by
+zero total flux. Thus the origin need not belong to \(K\). For a point or
+segment the inequality follows by translating it to contain the origin.
+
+\lead{The certificate.} Give region \(i\) a body \(K_i\) and put
+\(p_i=\sqrt{|K_i|}\). Require every point of \(K_i\) to be within distance one
+of every point of \(K_j\) for each adjacent pair \(ij\). On wall \(j\)
+with outer normal \(n_j\), let \(F_j\) include every label meeting that wall.
+Then
+\begin{align}
+ L_G &\ge 2\sum_i p_i\sqrt{a_i}-s\sum_{j=1}^4\max_{i\in F_j}h_{K_i}(n_j),
+ \label{body}\\
+ L &\ge 2\sum_i p_i-s\sum_{j=1}^4\max_{i\in F_j}h_{K_i}(n_j)
+              -.70\big(\max_i p_i-.5\big)_+. \label{penalty}
+\end{align}
+In fact \(h_{K_i}(\nu)+h_{K_j}(-\nu)\le 1\) on every internal edge.
+Sum Wulff's inequality on the full regions and subtract the wall contribution.
+Then \(\sqrt{a_i}\ge1-d_i,\ L-L_G\ge D,\ D<.35\) give \eqref{penalty}.
+This principle applies to arbitrary polygonal containers with the respective
+wall lengths in \eqref{body}.
+
+\lead{The wheel.} Suppose \(A,B,C,D\) occupy the corners as on page 1
+and touch only the incident walls. No opposite pair shares an edge, and
+the fifth label \(E\) has no wall interval. Use the inward vectors
+\(v_i=(\pm1/2,\pm1/2)\) as point bodies at the four corners, and \(K_E=W\).
+The pair constraints hold by construction. The wall supports are all
+\(-1/2\), so
+\[
+ L_G\ge 2s+2k\sqrt{a_E}.
+\]
+\fig{.72}{wheel.pdf}
+\smallnote{The four dots outside \(W\) are the inward vectors. Each arc lies on the
+unit circle centered at the vector of the adjacent corner region.}
+
+\heading{7}{The wheel saving and the finite reduction}
+\lead{Finishing the wheel.} Count only discarded pieces of label \(E\) in
+groups assigned to a corner, and let \(Y'\) be the sum of their area square
+roots. In a group assigned to corner \(i\), such pieces can border at most
+three retained corners. A contact with the opposite one would create a
+forbidden edge after merging. They cannot touch the retained piece of
+their own label. Their total relative perimeter thus satisfies
+\(bY'\le I+3H\le3(L-L_G)\). Moreover
+\[
+ 1-\sqrt{a_E}
+ \le\frac{\sum' |U|}{1+\sqrt{m_E}}
+ \le(\sqrt2-1)Y' .
+\]
+For the second inequality, \(|U|\le\min(m_E,1-m_E)\) and
+\(\sqrt{\min(m,1-m)}/(1+\sqrt m)\) is largest at \(m=1/2\).
+Since \(6k(\sqrt2-1)/b<.80\),
+\begin{equation}
+ L-\bigT\ \ge\ .20(L-L_G)\ge .20D . \label{wheelsave}
+\end{equation}
+Any Wulff or edge deficits in \eqref{body} may be retained on the right.
+
+\lead{Which other cases remain?} The following finite lemma uses the graph
+\(G\) with collar edges and the four wall contact sets. It does not assume
+threefold junctions, convex regions, or the absence of holes.
+
+\emph{Up to relabeling and square symmetries, either \eqref{penalty} gives
+\(L\ge5.595\) for a rational polygon certificate, or the pattern is the wheel,
+or it is the fan on page 4.} In the fan the wall sets in right, top, left,
+bottom order and the edges are
+\begin{equation}
+ BC,\ CD,\ DA,\ AMB;\qquad AM,\ MB,\ BC,\ CD,\ DA,\ MD,\ MC .
+ \label{fanpattern}
+\end{equation}
+Here strings in the first list denote sets. In both exceptional patterns the
+corners are forced by the intersections of consecutive wall sets. In the fan
+the boundary order is \(A,M,B,C,D\). Each two-label side has its forced order
+by separation. On the bottom one must go from \(A\) to \(B\) through \(M\)
+since \(AB\) is absent. Any extra visit would alternate two labels.
+
+\lead{Proof of the finite lemma.} The supplied \src{checks/graphs.py} and
+\src{checks/bodies.json} implement the following exhaustive test.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{1pt}\setlength{\topsep}{2pt}
+\item Form all cyclic words of lengths one through eight with adjacent letters
+distinct for length greater than one. Number letters by order of first appearance
+from 0 to at most 4. For each, try all \(2^{10}\) simple graphs on five labels,
+keeping connected graphs containing all transitions and passing every cut test
+of Section 3. For length \(r>1\) put \(w_r=w_0\) and choose corner indices
+\(0\le a\le b\le c\le r\). The four sides are the inclusive intervals cut out
+by \(0,a,b,c,r\). A constant word has just one placement.
+\item For each certificate check convexity, all vertex pair distances on
+listed edges, and \eqref{penalty} using shoelace areas. The coordinates have
+denominator \(10^6\). Round roots down in the area terms, which have
+coordinatewise increasing combined value, and round the signed wall credit down.
+\item A certificate applies if its edge and wall sets contain the tested ones
+after any of the \(5!\cdot8\) symmetries. Require exact pattern matches for
+the two exceptions. The counts are given in Section 12.
+\end{enumerate}
+
+\heading{8}{The competing five-leaf tree}
+In the fan \eqref{fanpattern}, each label has one boundary run. Section 3
+therefore gives a tree. The only possible non-leaf paths have labels \(MD\)
+and \(MC\), because only nonconsecutive labels can border a non-leaf path.
+The first separates leaves \(AD,AM\) from the other three, and the second
+separates \(BC,BM\) from the other three. Both are present by \eqref{fanpattern},
+since neither can be a collar edge. With five leaves and no degree-two
+vertices there are at most three interior vertices. Thus the tree is exactly
+as on page 4. Its left and right junctions are \(P,Q'\) and its upper
+junction is \(T_0\). Write \(T_0=(w,h)\) and \(P=(x,y)\).
+Use coordinates measured from the right for \(Q'\), replacing \(w\) by \(s-w\).
+The two values of \(x,y\) can differ. No ordering of the coordinates is assumed.
+
+\lead{Length control.} Every path has length at most \(2.6\). For the path
+\(AD\), the other paths include every edge incident to \(B\) or \(M\), of
+total length \((p(B)+p(M)+p(B\cup M))/2\). Here and below a letter means
+the corresponding merged region. The wall restrictions and Section 1 give
+\[
+ p(B)\ge b x_B,\qquad p(M)\ge\sqrt2 b x_M,\qquad
+ p(B\cup M)\ge b(x_B+x_M)/\sqrt2 .
+\]
+With \(L_G\le T-D,\ D<.35\) we get
+\[
+ \ell_{AD}\le T-\tfrac b2(1+2\sqrt2)
+  +.35\left[\tfrac b2(\sqrt2+1/\sqrt2)-1\right]<2.511 .
+\]
+For \(AM\) use the disjoint interfaces of \(B,D\) and for each of \(MD,MC,CD\)
+use those of \(A,B\). This gives \(\ell\le T-2b+.35(b-1)<2.321\).
+Reflection handles the other paths.
+
+\lead{Signed areas.} Let \(\alpha,\beta\) be the wall caps of \(AD,AM\)
+relative to the perpendiculars from \(P\), signed positively for an increase
+in \(A\). Let \(\gamma\) be the cap of \(PT_0\) relative to its chord, signed
+positively for an increase in \(M\). Use the same definitions in right-hand
+coordinates. Green's formula gives
+\begin{equation}
+ a_A=xy+\alpha+\beta,\qquad
+ a_M=\sum_{\rm halves}\left[\frac{(w-x)(h+y)}2-\beta+\gamma\right].
+ \label{areas}
+\end{equation}
+Indeed, on the path from the bottom to \(P\) we have
+\(\beta=\int (X-x)\,dY\), so \(\int Y\,dX=-\beta\). From \(P\) to \(T_0\)
+the integral of \(Y\,dX\) is the chord's trapezoidal term plus \(\gamma\).
+The reflected coordinates give the other half with the same signs. These
+identities use signed integrals and hold even for paths that double back.
+
+\lead{Pricing the middle region.} Choose \(0\le\mu\le .4\) as a function of
+\(h\) only. Since \(a_M\ge(1-d_M)^2\), \(d_M+\mu a_M\ge\mu\).
+For \(r=\sqrt{(w-x)^2+(h-y)^2}\), \eqref{dido} gives
+\[
+ \ell_{PT_0}-\mu\gamma\ge 2F_\mu(r/2)
+                   \ge r-\mu^2r^3/20.
+\]
+The polynomial estimate used here is proved on the next page.
+
+\heading{9}{A four-variable inequality for the fan}
+For \(|t|d\le .76\) we have
+\[
+ F_t(d)\ge B_t(d):=d\big[1-(td)^2/6-(td)^4/25\big].
+\]
+Indeed \(\sqrt{1-u}\ge1-u/2-u^2/5\) for \(0\le u\le .76^2\), by squaring.
+Integration gives the claim. Taking \(d=r/2\), \(\mu^2r^2\le1.6\) proves
+the last estimate on page 9 since \(1/24+1.6/400<1/20\).
+
+\lead{Pricing the left corner.} For \(t\in[0,.8]\), require \(tx\le.76\)
+and \(|t-\mu|y\le .76\). Define
+\[
+ \phi(t)=\min_{0\le z\le1}(tz^2+1-z)
+ =\begin{cases}t&t\le1/2,\\1-1/(4t)& t>1/2.\end{cases}
+\]
+By \eqref{dido} with \(t,t-\mu\) and \eqref{areas}, using \(.8(2.6)<2\pi/3\),
+\[
+ p(A)+\mu\beta+d_A\ge B_t(x)+B_{t-\mu}(y)-txy+\phi(t).
+\]
+There is also a uniform lower bound \(1.32\) for the left side. Indeed it
+is at least \(p(A)-.4p(A)^2/\pi+1-x_A\), by the cap bound.
+Minimize this concave quadratic on \([b x_A,T]\) at an endpoint, then use
+concavity in \(x_A\) on \([.65,1]\). All endpoint values exceed \(1.32\).
+
+Define \(H(x,y;\mu)\) as the maximum of \(1.32\) and all admissible bounds
+above for \(t=0,.02,\ldots,.80\). Using \eqref{save}, \eqref{areas} and
+\(\ell_{CD}\ge s-h\), we claim
+\begin{align*}
+ L&\ge s-h+\mu+\sum_{\rm halves}
+ \left[H+r-\mu^2r^3/20-\mu(w-x)(h+y)/2\right] \ \ge\ 5.595 .
+\end{align*}
+In the first inequality subtract \(\mu a_M\) from the path sum and add
+back \(\mu a_M+d_M\ge\mu\). The unused \(d_C,d_D\) are nonnegative.
+
+\lead{Finite check.} Put \(\sigma=c-v\mu h\) using the table below. The file
+\src{checks/fan.py} proves, for all \(x,y,w,h\in[0,2.25]\) in the given strips,
+\begin{equation}
+ 2H+2r-\mu^2r^3/10-\mu(w-x)(h+y)-\sigma(2w-s)+s-h+\mu\ge5.595 .
+ \label{box}
+\end{equation}
+At a shared height endpoint choose the same strip for both halves.
+Averaging cancels \(\sigma(2w-s)\).
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\(h\) range &\(\mu\)& \(c\)& \(v\)& boxes\\\midrule
+\([0,.8]\)&.40&.535&0&353\\
+\([.8,1.2]\)&.40&.866&1&374\\
+\([1.2,1.55]\)&.36&.866&1&604\\
+\([1.55,2.25]\)&.30&.866&1&615\\\bottomrule
+\end{tabular}
+\end{center}
+On each box use a single admissible term of \(H\) and replace \(+r\)
+by a fixed linear projection of \((w-x,h-y)\) of norm at most one.
+The resulting lower bound is concave in each coordinate separately.
+Indeed \(-r^3\) is concave, the polynomial terms are separately concave,
+and all remaining terms are affine in each variable. Check all 16 vertices,
+using \(s\ge2.236\) since \(1+\sigma>0\), and rounding \(r^3\) upward.
+Bisect a longest side on failure. Section 12 gives replication details. \closer
+
+\heading{10}{Arbitrary finite-perimeter partitions}
+\lead{Exterior boundary.} We use the standard BV compactness, structure,
+trace and lower semicontinuity theorems \cite{maggi,afp}. A finite partition
+of the square into sets of finite relative perimeter satisfies
+\[
+ \sum_i P(E_i;\R^2)=4s+\sum_i P(E_i;Q)=4s+2L .
+\]
+Indeed the interior traces of the indicators are nonnegative and sum to
+one almost everywhere on the boundary. Extension by zero adds their trace
+integrals. Equivalently, cut off test fields inside the boundary by a product
+of two one-dimensional cutoffs of variation two. The integral of the gradient
+norm of this product is at most \(4s\), which proves the upper estimate by
+summing the test-field errors over the partition. The reverse follows from
+\(\sum D\unit_{E_i}=D\unit_Q\) on the plane, restricted to the four walls.
+
+\lead{Polygonal density.} For the finite-valued map
+\(u=(\unit_{E_1},\ldots,\unit_{E_n})\), the polyhedral density theorem of
+Braides, Conti and Garroni \cite[Theorem 2.1 and Corollary 2.5]{bcg}
+gives approximants in \(Q\) with converging pairwise interface lengths.
+Here \(u\) is an \(SBV\) map with values among the coordinate vectors,
+by the structure theorem for sets of finite perimeter. At almost every
+point of the reduced boundaries inside \(Q\), exactly two phases meet.
+A single phase is excluded by the cancellation of distributional derivatives
+and three are excluded by the density \(1/2\) of each reduced-boundary
+phase. Thus the relative perimeter sums converge.
+
+Local \(L^1\) convergence is global by bounded labels and the vanishing
+area of thin boundary strips. The approximants' jump sets lie, up to length
+zero, in finitely many segments. Cutting along the supporting lines gives
+open cells where the distributional derivative vanishes, so the labels are
+constant almost everywhere on each cell. Triangulate conformingly.
+
+\lead{Exact areas and occupied corners.} Give a square of side
+\(\varepsilon\to0\) at each corner one label. This adds at most \(8\varepsilon\)
+in interface length. Let \(\delta\to0\) be the total area surplus above one
+after this change. If \(\delta>0\), choose a fixed \(q\times q\) grid for this
+term with \(q=\lfloor\delta^{-1/4}\rfloor\). For sufficiently late terms the
+boundary tiles together have area below \(1/2\), and \(1/(2q^2)>\delta\).
+Thus each current surplus label has area above \(\delta\) in some interior tile.
+
+Sweep a vertical cut across such a tile until the swept rectangle contains
+precisely the smaller of the chosen surplus and deficit in donor area. This
+is possible by continuity. Inside the rectangle change only that donor
+label to the deficit label. Interior interfaces cannot increase under this
+relabeling. The new cost along the rectangle is at most \(4s/q\). At most
+\(n-1\) transfers suffice on the same grid. The total area changed in the
+correction is \(\delta\), and a single-label neighborhood survives at every
+corner. When \(\delta=0\) no transfers are needed.
+
+The corrected sequence converges in measure with exact areas. Its perimeter
+sums converge by the upper estimate and lower semicontinuity. Hence the bounds
+extend to general partitions. Partitions with infinite perimeter are harmless.
+The models attain the bounds. The minimum values are also the same for
+topological boundary length, which dominates De Giorgi perimeter.
+
+\heading{11}{Rigidity of the two models}
+Assume \(L=\bigT\). Corrected polygonal approximants eventually satisfy
+\(L_j<T\). Pass to a subsequence fixing the relevant labels and orientation.
+In the three-region case \eqref{three} and the strictly positive quadratic
+margin imply \(D_j\to0\) and \(z_j\to0\). For five, the certificates and
+\eqref{box} leave only the wheel, and \eqref{wheelsave} gives \(D_j\to0\).
+In both cases merging changes vanishing area, and the merged partitions
+converge in measure to the original one.
+
+\lead{Three.} Parametrize the three ordered paths on \([0,1]\) at constant
+speed and take uniform limits by their common Lipschitz bound. Take limits
+of their lengths as well. Signed areas pass to the limit, by uniform
+convergence and weak convergence of the bounded derivatives against continuous
+tests. The limiting lengths of the paths cannot increase. The limiting
+junction height is \(s/2\) and each limiting left area integral is one.
+Apply \eqref{dido} to the limits at \(\lambda_+=\lambda_-=1/s\), using
+\(t=0\) for the horizontal path. The sum is at least \(\bigT\), so no length
+is lost and every estimate is sharp. The left path is horizontal and the
+other two are the wall-orthogonal circular arcs on page 1 with the same
+cap signs. The area integral fixes the horizontal reach \(x_*\). The limits
+determine the limiting sets, for instance by integrating smooth divergences
+around the oriented paths and wall segments and passing to the limit.
+
+\lead{Five.} Lower semicontinuity and \(L_{G,j}\le L_j\to\bigT\) give
+\(L_{G,j}\to\bigT\). The limiting partition inherits the permitted contacts.
+Include the exterior as an extra label and take weak limits of the
+nonnegative length measures of all unordered pairs on the closed square.
+Their incident sums converge to the perimeter measures of the individual
+regions. Indeed, lower semicontinuity gives domination of those measures,
+and convergence of the total masses forces equality. The exterior perimeter
+is fixed. Each limiting pair measure is therefore carried by both reduced
+boundaries. As only two phases meet almost everywhere, it equals their
+interface measure. This also preserves the wall restrictions on open sides.
+
+Apply \eqref{body} directly to the limit using the reduced boundaries.
+Equality forces the central region to be a translate \(z+W/k\) by Wulff
+rigidity \cite[Theorem A.1]{fmp}. At an arc point \(w=k(X-z)\in\partial W\)
+with outer normal \(\nu\), equality with the adjacent corner \(i\) requires
+\((w-v_i)\cdot\nu=1\). Since \(|w-v_i|\le1\), this gives \(w-v_i=\nu\).
+Except at the four tips only one disk is active, so each quadrant arc borders
+its matching corner. On any remaining \(i,j\) edge equality requires
+\(\nu_i=v_i-v_j\).
+
+Fill the central region by its own four quadrants, giving each to the
+matching corner. The traces just identified agree along its arcs, hence no
+jump remains there. Define \(V=v_i\) on each enlarged corner region.
+On every interface, including the two axes inside the former center,
+the derivative of \(V\) is \(-\nu_i\otimes\nu_i\) times length with
+\(\nu_i\) a signed coordinate vector. Thus
+\(\partial_y V_1=\partial_x V_2=0\) and
+\(\partial_x V_1,\partial_y V_2\le0\) in \(Q\).
+By testing with products, each component depends only on its own coordinate
+and is nonincreasing there. Its two possible values and the central quadrants
+fix the switches at \(z_1,z_2\). The resulting four rectangles have equal
+area \(1+1/4\), forcing \(z=(s/2,s/2)\). Removing the central region gives
+exactly the model. \closer
+
+\heading{12}{Reproducing the finite arguments}
+From the directory containing \src{checks}, use Python 3.9 or later. Only
+the standard library is required.
+\begin{verbatim}
+python3 checks/constants.py
+python3 checks/graphs.py
+python3 checks/fan.py
+\end{verbatim}
+The first script checks numerical cutoffs by outward rational bounds.
+The other two are part of the five-region proof. The graph script regenerates
+the possible patterns, reading only the proposed convex-body witnesses.
+The counts by word length include graph and corner choices.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Runs&1&2&3&4&5&6&7&8\\\midrule
+Choices&728&4,140&2,240&4,935&3,136&4,704&2,520&2,310\\\bottomrule
+\end{tabular}
+\end{center}
+Of the 24,713 patterns, 24,708 pass a polygon certificate. One matches
+the wheel and four match the fan. All 213 polygon certificates give at
+least \(5.597727\) in \eqref{penalty}. The list contains some patterns
+which need never arise geometrically. Retaining them is safe.
+
+\lead{Origin of the witnesses.} A numerical convex search suggested polygons
+using equally spaced support directions. In the verification, every body is
+simply a list of points with integer coordinates in millionths. Ordered
+polygons are checked by testing every other vertex against each oriented
+edge. A single point or segment has area zero. Convexity extends the distance
+constraints from vertex pairs to all pairs. No optimality property of the
+search and no floating-point output is used as a premise.
+
+\lead{Boxes.} For \eqref{box} the search and verification are both in
+\src{fan.py}. A midpoint suggests a single admissible \(t\) or the constant
+term and a projection. The test enforces the admissibility on the whole box,
+checks the norm of the projection, and evaluates the lower estimate at all
+vertices. For \(q\ge0\) a rational upper bound on its square root is
+\((1+\lfloor\sqrt{\lfloor 10^{16}q\rfloor}\rfloor)/10^8\).
+There are 1,946 accepted boxes. No point sampling is used to justify a box.
+
+\begingroup\small
+\renewcommand{\refname}{\large\color{deep}References}
+\begin{thebibliography}{5}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{cox} S.~J. Cox and E. Flikkema.
+\href{https://doi.org/10.37236/317}{The minimal perimeter for \(N\) confined deformable bubbles of equal area}.
+\emph{Electron. J. Combin.} \textbf{17} (2010), R45, Section 3.2, Figure 1 and Table 1.
+\bibitem{fmp} A. Figalli, F. Maggi and A. Pratelli.
+\href{https://doi.org/10.1007/s00222-010-0261-z}{A mass transportation approach to quantitative isoperimetric inequalities}.
+\emph{Invent. Math.} \textbf{182} (2010), 167--211.
+Theorems 2.3 and A.1, with the interior of the translated convex body.
+\bibitem{bcg} A. Braides, S. Conti and A. Garroni.
+\href{https://arxiv.org/abs/2105.14530}{Density of polyhedral partitions}.
+\emph{Calc. Var. Partial Differential Equations} \textbf{56} (2017), article 28.
+\bibitem{maggi} F. Maggi.
+\href{https://doi.org/10.1017/CBO9781139108133}{\emph{Sets of Finite Perimeter and Geometric Variational Problems}}.
+Cambridge University Press, 2012, Chapters 12, 15--16, 18 and 20.
+\bibitem{afp} L. Ambrosio, N. Fusco and D. Pallara.
+\emph{Functions of Bounded Variation and Free Discontinuity Problems}.
+Oxford University Press, 2000, Chapters 3 and 4.
+\end{thebibliography}\endgroup
+\end{document}

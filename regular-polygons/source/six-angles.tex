@@ -1,0 +1,283 @@
+\documentclass[11pt,letterpaper]{article}
+\newcommand{\runningtitle}{SIX REGIONS \enspace/\enspace SPACING THE FIVE CONTACTS}
+\input{proofstyle}
+\hypersetup{pdftitle={Six regions in regular polygons. Spacing the five contacts},
+ pdfsubject={A uniform quadratic cost for angular and positional displacements}}
+\newcommand{\po}{p_0}
+\newcommand{\G}{\mathcal G}
+\newcommand{\JL}{\mathcal J}
+\begin{document}
+\opening{RESEARCH DRAFT}{Six equal areas in regular polygons\\Spacing the five contacts}
+Consider the wheel obtained in the reduction note \cite{red}. For a
+regular \(m\)-gon of inradius one with \(m\ge16\), set
+\[
+ x=\pi/m,\quad S=\sqrt{\tan x/x},\quad r=1/S,\quad
+ t=2x,\quad a_0=\pi/6,\quad \alpha=2\pi/5.
+\]
+Scale lengths by \(1/S\) so that the total area becomes \(\pi\) and the
+inradius becomes \(r\). Keep the original notation \(L\) for the total
+internal length \emph{before} scaling and reassignment.
+Define
+\[
+ A_5=\frac{\sqrt3-\cot(\pi/5)}2,\qquad
+ k=\sqrt{\tfrac52(\pi/15-A_5)},\qquad
+ P=-k/\sqrt{a_0},\qquad \rho=-A_5/P.
+\]
+Here \(\rho=.45779\ldots\) is the distance from the center to each
+junction in the symmetric model.
+
+\lead{Angular estimate.} Let \(N_i\) be the wall normals at the five arms
+in counterclockwise order. If \(g_i\) corners occur before the next arm,
+the normal gap is \(\theta_i=t g_i\). Let \(\JL\) be counterclockwise
+rotation by \(\pi/2\). In scaled coordinates write the junctions as
+\[
+ X_i=(\rho-d_i)N_i+u_i\JL N_i,\qquad z_i=(d_i,u_i).
+\]
+For every partition covered by the reduction, with \(Y\) the sum of the
+square roots of discarded component sizes there,
+\[
+ \boxed{\displaystyle
+ L\ge L_0+S\sum_{i=0}^4
+ \left(.05(\theta_i-\alpha)^2+.024|z_i|^2\right)+.002Y,\quad
+ L_0=5+2kS\sqrt{a_0}.} \tag{1}
+\]
+For competitors satisfying the tighter length bounds in Section 5,
+the first cost restricts the five gap counts to at most two orders.
+The second confines the junctions to a neighborhood whose radius tends
+to zero with the angular mesh.
+
+\lead{Equality in the symmetric case.} When \(5\mid m\), take five
+equally spaced wall normals. Straight arms on these normals and the
+five arcs described in Section 2 attain \(L_0\). The companion note
+uses (1) also for the four other residue classes.
+
+\smallnote{AI-assisted research draft. This argument and its interval
+checks have not undergone human peer review or formal verification.}
+
+\heading{1}{Signed areas and the shared price}
+All lengths in the formulas on this page are scaled unless indicated.
+For \(j=i+1\) modulo five write \(X\times Y=\JL X\cdot Y\) and put
+\[
+ \begin{aligned}
+ D_i&=r-\rho+d_i,& e_i&=|X_j-X_i|/2,\\
+ G_i&=a_0-\theta_i/2+
+       \big((r+D_i)u_i-(r+D_j)u_j+X_i\times X_j\big)/2,\\
+ F_q(D)&=\int_0^D\sqrt{1-q^2s^2}\,ds .
+ \end{aligned}
+\]
+The term \(\theta_i/2\) is the wall integral between side midpoints,
+since \(g_i\tan x/S^2=g_ix\). As in \cite[Section 5]{hex}, let
+\(\gamma_i\) be the signed cap of arm \(i\) oriented from the boundary
+to \(X_i\), closed by the perpendicular and the wall. Let \(\eta_i\)
+be that of the link from \(X_j\) to \(X_i\), closed by the chord. The
+outer area in this scale is
+\[
+                 a_i'=a_0-G_i-\gamma_i+\gamma_j+\eta_i.
+\]
+The identity is signed and allows paths of zero length.
+
+For outer prices \(p_i\) and central price zero define
+\[
+ \Phi_r(z,p)=\sum_i\big[F_{p_{i-1}-p_i}(D_i)+2F_{p_i}(e_i)+p_iG_i\big].
+ \tag{2}
+\]
+We use the curve inequalities of \cite[Section 4]{sq} as in
+\cite[Section 6]{hex}. For a coefficient \(q\) on a path require
+\(|q|\) times its length at most 2.08 and \(|q|\) times the wall
+distance or half chord at most .83. Take \(p_i\in[-1.65,1.2]\).
+The price per original area is \(p_i/S\), so \cite[Section 8]{red}
+pays for the area errors and gives
+\[
+                     L\ge S\Phi_r(z,p)+.002Y. \tag{3}
+\]
+
+\lead{One price for each pair.} Put \(\lambda_i=P-d_i\). In the term
+for gap \(i\), take a price \(q=p_i\) and use
+\[
+ f_i=\tfrac12 F_{2(\lambda_i-q)}(D_i)
+       +\tfrac12 F_{2(q-\lambda_j)}(D_j)+2F_q(e_i)+qG_i .
+ \tag{4}
+\]
+The two coefficients for arm \(i\) average to \(p_{i-1}-p_i\).
+Concavity in the coefficient gives \(\Phi_r\ge\sum f_i\). We check
+the curve conditions on both coefficients individually, which suffices
+also for their average.
+
+\heading{2}{A reference with five equal angles}
+In the local frame of one sector write \(d,u,h,v\) for the two
+successive junction pairs, \(\theta\) for their normal gap and
+\(R_\theta\) for rotation by \(\theta\). Thus
+\[
+ X=(\rho-d,u),\qquad Z=R_\theta(\rho-h,v),\qquad
+ D=r-\rho+d,\quad H=r-\rho+h.
+\]
+Use \(f\) from (4) with these data. Its reference point has
+\(d=u=h=v=0,\ \theta=\alpha,\ q=P\). Put
+\(\xi=\pi/5,\ \chi=\xi-\pi/6=\pi/30\). Since
+\(A_5\sin\xi=\sin\chi\), the link at the reference is a minor arc
+with half turn \(\chi\) in magnitude and radius \(1/|P|\). The five
+arcs bound the central region of \cite{pent} scaled to area \(a_0\).
+Indeed the regular pentagon of tip radius \(\rho\), with five outward
+circular segments, has area
+\[
+ \frac52\left(\rho^2\sin\alpha+
+             \frac{2\chi-\sin(2\chi)}{P^2}\right)
+ =\frac{k^2}{P^2}=a_0 .
+\]
+Join the tips radially to distance \(r\). When \(5\mid m\) these
+endpoints are side midpoints and symmetry gives the five other areas.
+The arcs stay within radius \(\rho\), as follows from the intersection
+of disks in \cite{pent} or directly from their centers.
+The length per sector is
+\[
+ f_*=r-\rho+2\chi/|P|=r+2k\sqrt{a_0}/5.
+\]
+These identities for a single sector hold algebraically for all
+\(r\) used below, since its wall area term is always \(\alpha/2\).
+
+By the area identity, \(f_q^*=0\). At the reference the two arm
+coefficients vanish, so they have zero first derivative contribution
+through their subscripts. Thus
+\[
+ f_d^*=f_h^*=\tfrac12-\cos\chi\sin\xi+\sin\chi\cos\xi=0.
+\]
+The remaining derivatives are
+\[
+ \begin{aligned}
+ U=f_u^*=-f_v^*&=-\cos\chi\cos\xi+P(2r-\rho-\rho\cos\alpha)/2,\\
+ B=f_\theta^*&=\rho\cos\chi\cos\xi+P(-1+\rho^2\cos\alpha)/2 .
+ \end{aligned}
+\]
+The reference value and derivatives are affine in \(r\).
+
+\heading{3}{The one-sector inequality}
+For \(.9934\le r\le1\), assume
+\[
+ 0\le D,H\le.84,\quad |X|,|Z|\le1.021,\quad
+ |Z-X|\le.92,\quad .36\le\theta\le2.57.
+\]
+These follow from \cite{red}, \(S\ge1\) and \(\sec(\pi/16)<1.021\).
+Put \(y=\theta-\alpha\) and use the polynomial
+\[
+ V(d,u)=.95du+1.18d^2u-.19u^3 .
+\]
+We prove that there is an allowed \(q\) such that
+\[
+ \begin{split}
+ f-f_*-U(u-v)-By+V(d,u)-V(h,v)
+ &\ \ge .05y^2\\[-3pt]
+ &\qquad +.012(d^2+u^2+h^2+v^2).
+ \end{split}\tag{5}
+\]
+The curve length conditions use .84 for the arms and .92 for the
+link. On summing, \(V\) cancels, as do both linear terms since
+\(\sum_i\theta_i=2\pi\). Equations (3) and (4) now give (1).
+
+\lead{Only two wall radii.} Use the same \(q\) for both endpoints of
+the \(r\) interval. The points \(X,Z\) and both coefficients on the
+arms are independent of \(r\) at fixed \(d,u,h,v,\theta,q\).
+For negative arguments extend \(F_q(D)\) by \(D\). This preserves
+concavity in distance. The two arm distances vary affinely and so
+does \(G_i\). Thus it suffices to check both endpoints, allowing
+the extended distances even when an endpoint geometry is infeasible.
+The coefficient times distance conditions hold throughout by their
+endpoint bounds.
+
+\lead{Local test.} When \(\max(|d|,|u|,|h|,|v|,|y|)\le .000025\) take
+\[
+ q=P-1.527(d+h)+3.040(u-v)-2.061y .
+\]
+For both radii the price and path tests pass. The difference in (5)
+and its gradient vanish at zero by Section 2. On this entire small
+box interval elimination of the Hessian in the five variables gives
+positive pivots exceeding .037. The calculation uses second-order
+differentiation and the primitive series as in \cite[Section 10]{leaves}.
+
+\heading{4}{Covering the five variables}
+Take \(d,h\) in \([\rho-1,\rho+.84-.9934]\),
+\(u,v\) in \([-1.021,1.021]\) and \(\theta\) in \([.36,2.57]\).
+Reflection sends \((d,u,h,v)\) to \((h,-v,d,-u)\) preserving (5),
+so keep \(d\le h\). Bisect a longest interval, excluding boxes by this
+order, the radius bounds or the link length bound when possible.
+
+Choose a single \(q\) and vector \(n\) of norm at most one on the
+box. In the link term use \(E=n\cdot(Z-X)/2\) in place of the true
+half chord. The increasing extended primitive gives a lower bound.
+Make this replacement on the feasible range first. Check admissibility
+for the true half chord up to \(.92/2\) and for all positive projected
+arguments on the enlarged box. Use the reduced scalar expression
+throughout that box. For each coordinate with interval width \(l\)
+and upper second derivative \(C\), subtract \(\max(C,0)l^2/8\) from
+the smallest vertex value. This suffices by successive interpolation.
+
+\lead{Curvatures in the four spatial variables.}
+The projected link is separately concave there, and \(G_i\) separately
+affine. For the first arm put \(w=2(P-d-q)\). As in
+\cite[Section 7]{hex}, an upper bound for its half-weight term in \(d\)
+is
+\[
+ C_D=\max(0,-w^2D_++4wD_+^2),\qquad D_+=\max(D,0).
+\]
+For the second arm use \(C_H\) with \(h,H\), by evenness in the
+coefficient. Adding the polynomial derivatives gives the four upper
+bounds \(C_D+2.36u,-1.14u,C_H-2.36v,1.14v\), ignoring the helpful
+negative quadratic terms on moving the right side of (5) to the left.
+
+\lead{Angular curvature.} Since \(Z''=-Z\), a bound for the angular
+second derivative of the difference is
+\[
+ -F_q'(E)\,n\cdot Z-q(X\times Z)/2-.1 .
+\]
+Here the prime differentiates in distance. The omitted term is
+nonpositive by concavity. Enclose \(F_q'(E)\) in \([.55,1]\), including
+negative \(E\). The extensions are continuously differentiable at zero,
+so the same interpolation is valid across that point.
+
+\heading{5}{Verification and integer consequences}
+Run \src{python3 checks/six\_angles.py}. The script verifies the local
+test and encloses the reference data using the grid of step \(10^{-44}\).
+It compiles \src{six\_angles.cpp} with C++20 and passes outward enclosures
+in units of \(2^{-50}\). Vertex and curvature arithmetic use directed
+integer rounding, with the primitive loss series of \cite[Section 11]{leaves}.
+Its positive coefficients decrease and the squared argument is at most
+.7. Rounding the loss up and using a factor \(10/3\) at the first omitted
+coefficient gives a lower bound.
+
+To enclose sine and cosine at a point, divide the argument by eight,
+use Taylor polynomials through degrees 23 and 22, add one grid unit
+in either direction for each remainder and double the angle three times.
+On intervals enlarge the midpoint bounds by the half-width using the
+unit Lipschitz constants. Floating point suggests a price by bisection
+of the price derivative and a projection along the central chord.
+Their validity is checked with integers. One run excluded 42,323 boxes,
+accepted 409,607 by vertex interpolation and included 1,404 in the
+local box. Each interpolation uses 32 vertices at both wall radii.
+
+\lead{Lattice consequence.} Write \(m=5l+j,\ 0\le j<5\).
+The smallest possible \(\sum_i(g_i-m/5)^2\) is
+\(Q_j=j(5-j)/5\), attained when each entry is \(l\) or \(l+1\).
+Otherwise the sum is at least \(Q_j+2\), since transferring one unit
+from the largest to the smallest lowers it by at least two.
+
+For \(j\ne0\) and a candidate with \(L<L_0+St^2C_j\), where \(C_1=C_4=.135\) and
+\(C_2=C_3=.15\), (1) therefore restricts \(g_i\) to the two adjacent
+integers since \(C_j<.05(Q_j+2)\). For every competitor below this
+same strict threshold we also have
+\[
+ \sum_i |z_i|^2 <t^2(C_j-.05Q_j)/.024 < 4t^2 .
+\]
+For \(j=2,3\), the two less frequent entries can either be consecutive
+or separated, up to reflection and cyclic order. The companion note
+compares the two possibilities. For \(j=0\), equality in (1) at
+\(L=L_0\) forces the symmetric data directly. \closer
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{red} Companion note, \emph{Six equal areas in regular polygons. Reduction to a wheel}.
+\bibitem{hex} Companion note, \emph{Six equal areas in a regular hexagon}.
+\bibitem{sq} Companion note, \emph{Three and five equal areas in a square}.
+\bibitem{pent} Companion note, \emph{Six equal areas in a regular pentagon}.
+\bibitem{leaves} Companion note, \emph{Five equal areas in regular polygons with up to eight sides}.
+\end{thebibliography}
+\endgroup
+\end{document}

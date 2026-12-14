@@ -1,0 +1,241 @@
+\documentclass[11pt,letterpaper]{article}
+\newcommand{\runningtitle}{SIX REGIONS IN A REGULAR PENTAGON}
+\input{proofstyle}
+\hypersetup{pdftitle={Six equal areas in a regular pentagon},
+ pdfsubject={An exact perimeter formula from a disk intersection and a finite graph calculation}}
+\newcommand{\Ls}{L_*}
+\newcommand{\Om}{\Omega}
+\begin{document}
+\opening{RESEARCH DRAFT}{Six equal areas in a regular pentagon}
+\lead{Theorem.} Let a regular pentagon have area \(A\), perimeter \(p\) and
+inradius \(r_0\). Set
+\[
+ x=\frac\pi5,\qquad a=\frac{\sqrt3-\cot x}{2},\qquad
+ \beta=2x-\frac\pi3=\frac\pi{15},\qquad k=\sqrt{\tfrac52(\beta-a)}.
+\]
+Among partitions into six measurable regions of area \(A/6\), the proposed minimum sum of full perimeters is
+\[
+ \boxed{P_6=p+10r_0+4k\sqrt{A/6}.}
+\]
+For side one this is \(12.483993776897\ldots\). The model is unique up to
+symmetries, labels and null sets. We allow disconnected measurable regions
+and use De Giorgi perimeter. The lower bound uses a finite computation.
+
+\fig{.87}{pentagon.pdf}
+
+\lead{Scale and construction.} Scale the pentagon to area six. Its inradius
+and side length become \(r=\sqrt{6/(5\tan x)}\) and \(s=2r\tan x\).
+Write \(e_t=(\cos t,\sin t)\), number walls cyclically with outward normals
+\(n_j=e_{2jx}\), and let \(u_i=e_{(2i-1)x}\) point to the corner between
+walls \(i-1,i\), with indices modulo five. Define
+\[
+ v_i=-\frac{u_i}{2\sin x},\qquad
+ W=\bigcap_{i=0}^4\overline B(v_i,1).
+\]
+In the sector from \(n_{i-1}\) to \(n_i\), the farthest center is \(v_i\).
+The boundary there is its circle arc from \(a n_{i-1}\) to \(a n_i\).
+The two endpoint normals turn inward from those rays by \(\pi/6\), since
+the radial and transverse components of \(a n_j-v_i\) are \(\sqrt3/2\)
+and \(\pm1/2\). Thus the arc angle is \(\beta\) and the maximum distance
+from the origin is \(a\), at its tips.
+
+The arc integral of the outward normal is \(2a\sin x\,u_i\), by the
+endpoint chord. Along the arc \(w=v_i+\nu\), so the flux formula gives
+\(|W|=\frac12\int_{\partial W} w\cdot\nu\dif=\frac52(\beta-a)=k^2\).
+The center \(W/k\) fits since \(a/k<r\). Join its tips to the wall midpoints.
+The center has area one, as do the five remaining regions by symmetry.
+The internal length is
+\[
+ \Ls=5\beta/k+5(r-a/k)=5r+2k=6.988026786979\ldots .
+\]
+The exterior is counted once, internal lengths twice. Rescale to obtain the formula.
+\smallnote{Cox and Flikkema \cite{cox} report this fivefold symmetric numerical
+candidate. This AI-assisted proof draft has not undergone human peer review or formal verification.}
+
+\heading{1}{A bound for each contact pattern}
+By polygonal density and the exact area correction of \cite[Section 5]{pol},
+it suffices to bound polygonal competitors of unit areas, each corner
+having one label in a neighborhood. Subdivide into a conforming triangulation.
+Assume that their internal length \(L\le T=6.9881\), since \(T>\Ls\).
+
+\lead{Controlling disconnected pieces.} A piece is a maximal collection
+of same-label triangles connected across edges. Retain one largest piece
+per label, of area \(m_i\). Put \(d_i=1-\sqrt{m_i}\) and let \(y_i\) be
+the sum of the square roots of the areas of the other pieces of that
+label. Write \(D=\sum d_i,\ Y=\sum y_i\). Ordinary isoperimetry applied
+to all pieces gives
+\[
+ Y-D\le (5s/2+T)/\sqrt\pi-6<.577,\qquad
+ y_i\ge(1+\sqrt2)d_i,\qquad D<.41.
+\]
+Indeed, if \(1/(j+1)\le m_i\le1/j\), the sum of square roots is smallest
+by filling the cap \(m_i\) repeatedly and taking one remainder, by concavity.
+This gives
+\[
+ y_i\ge(j-1)(1-d_i)+\sqrt{1-j(1-d_i)^2}.
+\]
+The right side is concave in \(d_i\). At \(m_i=1/j\), \(j\ge2\), its
+ratio to \(d_i\) is \(1+\sqrt j\), and at \(m_i=1\) both sides vanish.
+Compare the endpoints of each interval to get the linear bound.
+
+For an unretained piece of area \(u\le1/2\), the perimeter inside the pentagon
+is at least \(b\sqrt u\), \(b=\sqrt{6\pi/5}\). Indeed, in the convex polygon
+profile \cite[Sections 1--2]{pol}, adjacent walls give that value.
+For nonadjacent walls the squared candidate is
+\((2\pi/5)(u+r^2(\tan(2x)-2\tan x))\) with gap area greater than \(1\ge2u\).
+The one-wall candidate also suffices.
+
+Group all unretained triangles by edge connectivity, ignoring labels.
+Give each group to the retained neighbor with the longest common boundary.
+Each group has such a neighbor since the triangle graph is connected.
+The new regions \(G_i\) are connected across edges, have areas
+\(A_i\ge m_i\), and preserve single-label corner neighborhoods.
+All interfaces between unretained pieces disappear. Each contact with a
+retained piece originally separated different labels by maximality.
+At least a sixth of the total such length disappears. Thus
+\[
+ L-L_G\ge bY/6\ge .78D
+\]
+where \(L_G\) denotes the new internal length. This accounts also for edges
+between unretained pieces, counted twice in their relative perimeters.
+
+\lead{A certificate.} Give each label a compact convex body \(K_i\), with
+\(p_i=\sqrt{|K_i|}\) and support function \(h_i\). For each adjacent pair
+require \(|v-w|\le1\) for all \(v\in K_i,w\in K_j\). If \(F_j\) includes
+the labels on wall \(j\), put \(B=2\sum_i p_i-s\sum_j\max_{i\in F_j}h_i(n_j)\).
+The full Wulff inequality \cite[Theorem 2.3]{fmp} gives
+\begin{equation}
+ L\ge B+(.78-2\max_i p_i)D
+    \ge B-.82(\max_i p_i-.39)_+ .\label{cert}
+\end{equation}
+Indeed \(\sum_i\int_{\partial G_i}h_i(\nu_i)\dif\ge2\sum_i p_i\sqrt{A_i}\).
+Internal edges contribute at most their length by the distance constraint.
+Subtract the upper bound on wall contributions and use \(\sqrt{A_i}\ge1-d_i\).
+Translating a body leaves its full integral unchanged. For a point or
+segment translate it to contain zero.
+
+\heading{2}{Finite verification and the remaining pattern}
+A contact means a shared edge of positive length. As in \cite[Section 3]{sq},
+extend the wall edges to a slightly dilated pentagon along radial lines
+from its center. This adds contacts between consecutive labels on the wall
+even at former point contacts. Include these pairs in the contact graph
+\(G\), retaining the original lengths in \eqref{cert}. The cyclic word
+of boundary runs has no alternating subsequence \(i,j,i,j\), since paths
+in the two regions would cross. More generally any division of the labels
+into two nonempty connected induced subgraphs has at most two changes
+of group along the word. This follows by joining alternating wall intervals
+inside the two groups by disjoint crosscuts, which would contradict Jordan
+separation. Deleting each edge of a spanning tree in turn bounds the word
+length by \(2(6-1)=10\), since every transition crosses at least one such cut.
+
+\lead{Finite lemma.} Apart from a subpattern of the following wheel, all
+possibilities have a certificate with the rightmost side of \eqref{cert}
+at least \(6.989353>T\). The wheel has
+\[
+ F_j=\{j,j+1\},\qquad
+ E(G)=\{\,\{i,i+1\},\{i,5\}:0\le i<5\,\},
+\]
+where corner indices are modulo five. A subpattern may omit contacts.
+To verify the lemma, run \src{python3 checks/pentagon.py} from the project root.
+
+\lead{Enumeration.} Generate words of lengths one to ten starting at corner
+zero, numbering labels by first occurrence. Consecutive letters differ,
+including across the seam unless the word is constant. Reject alternating
+pairs. Repeating the initial run at the end, place the next four corners at
+nondecreasing run indices. Use the inclusive range between successive
+corner indices for each wall. Generate all connected graphs on six labels
+containing the word transitions and passing the connected bipartition tests.
+After removing duplicate wall placements within each word the counts are
+\begin{center}\small
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+Runs&1&2&3&4&5\\
+Choices&26,704&214,200&129,850&202,580&123,606\\ \midrule
+Runs&6&7&8&9&10\\
+Choices&164,220&108,570&117,810&60,060&42,042\\\bottomrule
+\end{tabular}
+\end{center}
+For each word it suffices to test inclusion-maximal graphs. Encode each
+label by its five wall bits. Minimize the sorted list of six codes over
+the ten symmetries. Keep one ordering attaining this key for a test,
+and all tied orderings for a certificate. Duplicate key and graph pairs
+need only one test. Of 37,195 tests, 37,194 pass by polygon certificates
+and one is the wheel.
+
+\lead{Arithmetic.} The 3,515 records in \src{checks/pentagon-bodies.json}
+supply proposed bodies, pairs and wall sets. Each record covers all subsets
+of its pairs and wall sets, with one common label at successive walls.
+The script checks strict convex order for polygons, accepts points and
+segments, and checks every required vertex pair by squaring. Convexity then
+suffices. Coordinates use millionths. Shoelace area and integer square root
+round each \(p_i\) down, valid since the penalized expression is increasing
+in each. Outward radical intervals at scale \(10^{14}\) enclose the components
+of \(s n_j\). Signed wall costs and the penalty are rounded up. Machin's
+identity and rational square-root bounds also verify the scalar comparisons.
+
+\heading{3}{The matching certificate and uniqueness}
+For the wheel and any subpattern use \(K_i=\{v_i\}\) at the corners and
+\(K_5=W\). Neighboring vectors have distance one. The other constraints
+follow from the definition of \(W\). Both wall supports on wall \(j\) equal
+\(-\tfrac12\cot x\), giving by the first inequality of \eqref{cert}
+\[
+ \boxed{L\ge5r+2k+(.78-2k)D\ge\Ls.}
+\]
+This proves the lower bound and \(.78-2k>0\).
+
+\lead{Passage to equality.} Suppose a finite-perimeter partition attains it.
+Corrected polygonal approximants satisfy \(L_j<T\) eventually. Thus the
+merged patterns lie in the wheel, and we can fix the orientation and labels
+along a subsequence. Since \(D_j\to0\), merging changes area at most
+\(\sum_i(1-m_i)\le2D_j\to0\). Lower semicontinuity and \(L_{G,j}\le L_j\)
+give \(L_{G,j}\to\Ls\). Permitted edge contacts pass to the limit. Indeed,
+take weak limits of pairwise length measures including the exterior.
+Their incident sums dominate the perimeter measures of the limiting sets,
+and total mass convergence forces equality. Almost everywhere on their
+reduced boundaries exactly two phases occur, so the pair measures are the
+actual interfaces, as in \cite[Section 11]{sq}. In particular the central
+region has zero boundary measure on the walls.
+
+Apply the wheel certificate directly to this partition. Equality in the
+central Wulff inequality \cite[Theorem A.1]{fmp} forces the central region
+to be \(z+W/k\) up to null sets. At a regular arc point \(X\), with
+\(w=k(X-z)\) and central outward normal \(\nu\), equality with corner \(i\)
+requires \((w-v_i)\cdot\nu=1\). Thus \(w-v_i=\nu\). Exactly one disk is
+active off the tips, so each arc borders its matching corner. Almost everywhere on remaining
+interfaces between corners, we have \(\nu_i=v_i-v_j\), with \(\nu_i\)
+pointing out of region \(i\).
+
+\lead{Locating the center.} Fill the central region by the five sectors from
+\(z\), each given to the corner on its arc. Put \(V=v_i\) on the enlarged
+corner regions. Each area is \(6/5\). Along the new radial cuts the same
+normal rule holds. Thus in the open pentagon \(DV\) is a negative semidefinite
+matrix measure, equal to \(-\nu_i\otimes\nu_i\) times length on each interface.
+For any two Lebesgue points \(X,Y\),
+\((V(X)-V(Y))\cdot(X-Y)\le0\), by mollifying on a neighborhood of the
+segment and integrating. Let \(Y\to z\) within each added sector. We get
+\[
+ V(X)\cdot(X-z)=\min_i v_i\cdot(X-z).
+\]
+Let \(V_0\) be the analogous minimizing choice about zero. By symmetry
+its five areas are equal. Therefore
+\[
+ (V-V_0)\cdot z\ge(V-V_0)\cdot X\ge0 .
+\]
+The left integral vanishes by equal areas. Off finitely many tie lines
+\(V_0\) is unique, so \(V=V_0\) almost everywhere. Only the origin is
+incident to all five such sectors. Hence \(z=0\), proving rigidity. \closer
+
+\begingroup\footnotesize
+\renewcommand{\refname}{\normalsize\color{deep}References}
+\begin{thebibliography}{4}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{cox} S.~J. Cox and E. Flikkema.
+\href{https://doi.org/10.37236/317}{The minimal perimeter for \(N\) confined deformable bubbles of equal area}.
+\emph{Electron. J. Combin.} \textbf{17} (2010), R45, Section 3.3.
+\bibitem{pol} Companion note, \emph{Equal areas in polygons}, Sections 1--2 and 5.
+\bibitem{sq} Companion note, \emph{Three and five equal areas in a square}, Sections 3, 6 and 11.
+\bibitem{fmp} A. Figalli, F. Maggi and A. Pratelli.
+\href{https://doi.org/10.1007/s00222-010-0261-z}{A mass transportation approach to quantitative isoperimetric inequalities}.
+\emph{Invent. Math.} \textbf{182} (2010), 167--211.
+\end{thebibliography}\endgroup
+\end{document}

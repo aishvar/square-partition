@@ -1,0 +1,464 @@
+\documentclass[11pt,letterpaper]{article}
+\newcommand{\runningtitle}{SIX REGIONS IN A REGULAR HEXAGON}
+\input{proofstyle}
+\hypersetup{pdftitle={Six equal areas in a regular hexagon},
+ pdfsubject={A five-sided central cell and five two-junction comparisons}}
+\newcommand{\Ls}{L_\star}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ph}{\Phi}
+\begin{document}
+\opening{RESEARCH DRAFT}{Six equal areas in a regular hexagon}
+\lead{Theorem.} Divide a regular hexagon of side one into six measurable
+regions of equal area. Allow disconnected regions and count their full
+De Giorgi perimeters. The minimum sum is
+\[
+ \boxed{P_6=6+\sqrt3\,\Ls=15.68425827554153\ldots .}
+\]
+Here \(\Ls=5.59120912228576\ldots\) is specified exactly by the
+critical point in Section 1. The minimizing partition is unique up to
+symmetry, labels and null sets. Multiply by the side length for any
+other scale.
+
+\fig{.97}{hexagon-six-layout.pdf}
+\smallnote{The left drawing labels the six equal areas. The right
+drawing singles out one outer region, bounded inside by two wall arms
+and a link. All five such comparisons use the same two-junction formula.}
+
+Five outer regions surround a curved pentagon. Four outer regions
+each contain one corner and the fifth contains two. The latter region
+faces a straight arm across the center. The other nine interfaces are
+circular arcs. The candidate agrees with the numerical results of
+Cox and Flikkema \cite[Figure 1 and Table 1]{cox}. Their normalization
+gives area one to each region and counts the outside once and each
+interface once, giving \(16.476\) to three decimals.
+
+\lead{Approach.} First merge small components and use convex bodies to
+rule out all but one pattern of contacts. The remaining network has ten
+junction coordinates. We split the estimate into five inequalities, each
+in four variables. A price shared by the adjacent regions varies with
+the distance of their junction from the wall. This freedom lets each
+of the five inequalities be sharp at the same configuration.
+
+\smallnote{AI-assisted research draft with finite integer checks. It has
+not undergone human peer review or formal proof verification.}
+
+\heading{1}{The critical point and its network}
+Use inradius one. Put \(\tau=\tan(\pi/6)=1/\sqrt3\), \(a=\tau\),
+the target area, and \(g=(1,1,1,1,2)\). For \(i=0,\ldots,4\), with
+indices read modulo five, set \(j=i+1\) and
+\[
+ \theta_i=\tfrac{\pi}{3}\sum_{k<i}g_k,\qquad
+ N_i=(\cos\theta_i,\sin\theta_i),\quad J(x,y)=(-y,x).
+\]
+The wall arm on the side of normal \(N_i\) ends at junction \(X_i\).
+Use five pairs \(z_i=(d_i,u_i)\) and five prices \(p_i\).
+Write \(X\times Y=(JX)\cdot Y\) and put
+\[
+ \begin{aligned}
+ X_i&=(1-d_i)N_i+u_i JN_i,& e_i&=|X_j-X_i|/2,\\
+ D_i&=(1+d_i)u_i,& G_i&=a-g_i\tau+(D_i-D_j+X_i\times X_j)/2,\\
+ t_i&=p_{i-1}-p_i,& F_t(d)&=\int_0^d\sqrt{1-t^2s^2}\,ds .
+ \end{aligned}
+\]
+Define
+\[
+ \ph(z,p)=\sum_{i=0}^4 \left[F_{t_i}(d_i)+2F_{p_i}(e_i)+p_i G_i\right].
+ \tag{1}
+\]
+The starred variables are the unique zero of \(\nabla\ph\) in the
+closed box of radius \(10^{-5}\) in each coordinate about the following
+entries, in millionths. Set \(\Ls=\ph(z^*,p^*)\).
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\(i\)&0&1&2&3&4\\\midrule
+\(d_i\)&495249&574002&606226&574002&495249\\
+\(u_i\)&$-247809$&$-95100$&0&95100&247809\\
+\(p_i\)&$-300706$&$-161882$&$-161882$&$-300706$&$-824472$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Drawing the arcs.} Use the starred values. A positive curvature
+turns the tangent counterclockwise. Start arm \(i\) at
+\[
+ H_i=N_i+\left(u_i+\frac{t_i d_i^2}{1+\sqrt{1-t_i^2d_i^2}}\right)JN_i
+\]
+with tangent \(-N_i\) and curvature \(t_i\), ending at \(X_i\).
+Draw the minor arc of curvature \(p_i\) from \(X_j\) to \(X_i\).
+Use segments for zero curvature. Reflection sends \((d_i,u_i,p_i)\) to
+\((d_{4-i},-u_{4-i},p_{3-i})\) modulo five. Uniqueness in the box
+therefore gives symmetry and \(t_2=0\).
+
+Section 7 verifies the root, wall fit and absence of crossings. Section 5
+shows that the price equations give equal areas and the total internal
+length is \(\Ls\). Rescaling to side one multiplies lengths by
+\(\sqrt3/2\), and full perimeters count each interface twice.
+
+\heading{2}{Small components and their assignment}
+Through the path bounds in Section 5 use total area six. The inradius and side are
+\(R=3^{1/4}\), \(s=2/R\), and \(R\Ls<T=7.35846\). By
+\cite[Section 5]{pol}, it suffices to treat exact unit areas on a
+conforming triangulation with one label near each corner. Assume the
+internal length \(L\le T\). A component consists of triangles of one
+label connected across edges, maximal for that property.
+
+\lead{Fragmentation.} Retain a largest component of each label \(i\),
+of area \(m_i\). Define
+\[
+ \delta_i=1-\sqrt{m_i},\quad D=\sum_i\delta_i,\quad
+ Y=\sum_U\sqrt{|U|},\qquad M=\sum_i(1-m_i),
+\]
+where \(U\) runs over all discarded components. Full perimeters add over
+components. Isoperimetry gives \(Y-D\le(3s+T)/\sqrt\pi-6<.724\).
+We have
+\[
+ D<.39,\quad Y\ge\max\{(1+\sqrt2)D,\sqrt M\},\quad
+ 2D-D^2\le M\le2D . \tag{2}
+\]
+Indeed, at fixed \(m_i\) the least sum of square roots comes from
+filling components to \(m_i\) with at most one remainder. Thus
+\(m_i>.37\), since \(2\sqrt{.37}+\sqrt{.26}-1>.724\).
+The contribution to \(Y-D\) is at least
+\[
+ f(v)=k(1-v)+\sqrt{1-k(1-v)^2}-1,\quad v=\delta_i,
+ \quad 1-1/\sqrt k\le v\le1-1/\sqrt{k+1}.
+\]
+The two relevant branches are increasing and concave. Their endpoint
+values give \(f(v)\ge\sqrt2\,v\). If \(D\ge.39\), reduce entries until
+they sum to .39, then move pairs to branch endpoints until at most one
+entry is interior. With \(h=1-1/\sqrt2\) the least possible sum is at
+least \(\min(f(.39),f(h)+f(.39-h))>.724\). The other claims in (2)
+follow by summing \(2\delta_i-\delta_i^2\) and using subadditivity.
+
+\lead{Groups.} Join discarded triangles across edges regardless of label.
+Each resulting group has \(k\ge1\) distinct retained neighbors. Give
+it to a uniformly random one of them, independently across groups.
+New regions are connected across edges. Call their interface length
+\(L_G\). For each group write \(I\) for its original internal interface
+length and \(H\) for its contact length with retained components, all
+of which was interface by maximality. Thus
+\(\E(L-L_G)=\sum(I+H/k)\).
+
+\heading{3}{The contact estimates}
+Every discarded component of area \(v\le1/2\) has relative perimeter
+at least \(b\sqrt v\), \(b=2.046\). Indeed, the profile in
+\cite[Section 1]{pol} gives candidates with squares \(2\pi v\),
+\(4R^2\), \(4\pi v/3\) and \(2\pi(1+v)/3\). In the last case
+the supporting lines cut off an exterior equilateral triangle of area
+one. With no wall or only one wall, planar isoperimetry or reflection
+gives respective coefficients \(2\sqrt\pi,\sqrt{2\pi}\).
+Hence \(bY\le\sum(2I+H)/c\), where \(c=1.73,1.22,1\) for a group
+touching zero, one or at least two walls along positive lengths.
+
+For every assignment we prove
+\[
+                        L_G+\beta bY\ge R\Ls \tag{3}
+\]
+with a rate \(0\le\beta\le.35\). Holding the other groups fixed, the
+sum of rates over the \(k\) choices will be at most \(c\). It follows
+that \(\E\beta\le c/k\) for every group and \(\E\beta\le c/2\).
+Consequently \(\E(\beta bY)\le\sum(I+H/k)\), so (3) suffices.
+
+\lead{Contact data.} Fix a radial subdivision of a thin exterior collar
+before assignment. Each collar piece inherits the current label of
+its original boundary triangle. Record on each side the set \(F_j\)
+of labels occurring along positive lengths. The contact graph includes
+all pairs sharing edges of positive length, including collar contacts.
+Use only the original lengths and areas in estimates.
+
+Give each label a compact convex polygon \(K_i\), possibly degenerate.
+On each graph edge \(il\) require \(|X-Y|\le1\) whenever \(X\in K_i\)
+and \(Y\in K_l\). Put \(b_i=\sqrt{|K_i|}\), \(b_+=\max b_i\) and
+\[
+ B=2\sum b_i-s\sum_{j=0}^5\max_{i\in F_j,\ X\in K_i}X\cdot n_j
+ \quad\text{with } n_j=(\cos(j\pi/3),\sin(j\pi/3)).
+\]
+The Wulff inequality on the full regions, as in \cite[Section 1]{pent},
+gives \(L_G\ge B-2b_+D\). Indeed \(\sqrt{|G_i|}\ge1-\delta_i\),
+and the two supports on any internal edge sum to at most one.
+For ordinary cases use the least rate in thousandths, at least .115,
+certified over all witnesses, relabelings and hexagon symmetries by
+\[
+            B>T,\qquad B+.39(2.414 b\beta-2b_+)>T. \tag{4}
+\]
+Then (2) proves (3), with the stronger lower bound \(T\).
+
+\heading{4}{The finite check and the remaining network}
+Start the boundary word at a corner, numbering labels by first appearance.
+There is no alternating subsequence \(i,l,i,l\). For any split into two
+connected induced subgraphs the word changes groups at most twice, by
+Jordan separation. Paths can avoid subdivision vertices. Summing over
+the five cuts of a spanning tree gives at most ten runs. Try every such
+word and connected graph containing consecutive pairs and satisfying
+these split tests. Repeat the first run at the end and place the other
+five corners in nondecreasing run order. Include both end runs on each
+wall. Count each wall list once per word and graph.
+
+Among 2,368,652 choices, 8,638 witnesses for (4) suffice except for
+one class up to symmetry and labels. Its side sets, written as strings,
+and contacts are
+\[
+ 04,\ 01,\ 12,\ 23,\ 34,\ 4,\qquad
+ \{(i-1)i,\ i5:0\le i<5\}.
+\]
+Here \(i-1\) is taken modulo five. Give this class rate .350.
+
+\lead{Conditional sums.} As in \cite[Section 5]{leaves}, give one
+varying group a temporary label. Its neighbors in the collar graph
+form a set \(A\) that includes its \(k\) possible recipients. Assignment
+adds a star on \(A\) centered at the recipient and adds that label on
+the touched walls. Two choices or all rates at most .166 already suffice.
+Starting with each class of higher rate, try each possible recipient
+and each set \(A\) containing it consistent with that star. Try all
+subsets of star edges also present elsewhere, and all subsets of the
+recipient's wall incidences due to the group, allowing each also to
+occur elsewhere. Reassign to every member of \(A\), counting repetitions.
+Extra outcomes only increase the sum since all rates are nonnegative.
+Unlisted rates default to .115. Over 23,920 tests the largest sums
+are \(1.368,.916,.928\) in the three cases of Section 3.
+
+\lead{Topology.} In the exception each vertex has connected complement,
+so each wall label has just one run. Adjacent wall sets force the order
+and the gaps \(g\) of Section 1. In the collar every simple cycle encloses
+all and only the triangles of label 5, by edge connectivity. The boundary of label 5 is a nonempty even-degree graph, hence
+there is a cycle, necessarily unique. It reaches the wall
+by branches since it has five neighbors. With five leaves and \(k\)
+components reaching the wall, Euler's formula gives \(5+1+1-k\)
+faces inside, so \(k=1\). Suppress degree-two vertices, which preserve both incident labels.
+The five distinct
+neighbors force at least five junctions on the cycle and the degree sum
+allows at most five. Each has one arm to the wall. Remove the collar's terminal radial edges, allowing zero-length arms
+with zero signed cap, as in \cite[Section 7]{six}.
+\heading{5}{Length bounds and signed areas}
+In the exceptional class suppose \(L_G+\beta bY\le T\).
+A witness gives \(B\ge7.2638\), \(b_+<.548\). Thus \(D<.013\).
+Indeed for \(.013\le D\le.29289\) use \(Y\ge\sqrt{2D-D^2}\) and
+for \(.29289\le D\le.39\) use \(Y\ge2.414D\). At the endpoints
+\(7.2638-1.096D+\beta bY>T\), using the smaller bound at the join.
+Concavity on both intervals suffices.
+
+For each of the ten paths use another witness reducing the allowed
+cross-distance to \(1/2\) for its pair. If the path has length \(\ell\)
+at inradius one, this gives \(L_G\ge B-2b_+D+R\ell/2\).
+All ten have \(b_+<.83\), \(B+.95R/2>T\).
+Since \(\beta b\sqrt{1.987}>2(.83)\sqrt{.013}\), (2) implies
+\(\ell<.95\) for each path.
+
+\lead{Return to inradius one.} Let \(a_i\) be the merged areas in this
+scale, so \(\sum_i(a-a_i)_+\le aM\) and \(a=1/R^2\).
+Write \(\gamma_i\) for the signed area of arm \(i\) from the wall to
+\(X_i\), closed by the perpendicular and the wall. Let \(\eta_i\)
+be the signed area of the link from \(X_j\) to \(X_i\) closed by
+the chord, using counterclockwise positive area. Then
+\[
+              a_i=a-G_i-\gamma_i+\gamma_j+\eta_i. \tag{5}
+\]
+Indeed the wall path from the first midpoint to the next specified
+midpoint contributes \(g_i\tau\) to the integral of
+\((x\,dy-y\,dx)/2\). The offset and perpendicular give \(D_j/2-D_i/2\),
+and the chord contributes \(-X_i\times X_j/2\). These signed identities
+also follow by letting collar thickness tend to zero.
+
+By \cite[Section 4]{sq} a curve of length \(\ell\) and signed cap \(C\)
+satisfies
+\[
+ \ell-tC\ge F_t(d)\ \text{at a wall},\qquad
+ \ell-tC\ge 2F_t(e)\ \text{on a link},
+\]
+when \(|t|\ell\le2.08<2\pi/3\) and \(|t|\) times the wall distance
+or half chord is at most \(.83<5/6\). Equality holds for the minor
+arcs of Section 1. Differentiating the right sides in \(t\) gives minus
+the signed cap of these arcs, directly by integration. Thus at the
+starred drawing \(\ph_{p_i}=G_i+\gamma_i-\gamma_j-\eta_i=a-a_i=0\).
+This proves the five outer areas and hence the sixth. Summing the arc
+equalities now gives the length \(\Ls\).
+
+\heading{6}{A comparison for each outer region}
+Take prices \(-1.65\le p_i\le1.2\), with central price zero. By (5)
+and the curve inequalities, with their hypotheses checked below,
+\[
+ L_G/R\ge\ph(z,p)+\sum_i p_i(a_i-a)\ge\ph(z,p)-2.85aM .
+\]
+Since \(\beta b R>2.85\sqrt{.026}\), \(M\le2D<.026\) and
+\(Y\ge\sqrt M\), it suffices to achieve \(\ph(z,p)\ge\Ls\).
+The payment \(\beta bY\) leaves a fixed positive multiple of \(Y\)
+unused.
+
+Put \(\lambda_i=(p_{i-1}^*+p_i^*)/2-(d_i-d_i^*)\). For \(j=i+1\),
+\(w=(z_i,z_j)\) and one scalar \(q\) put
+\[
+ f_i(w,q)=\tfrac12F_{2(\lambda_i-q)}(d_i)
+          +\tfrac12F_{2(q-\lambda_j)}(d_j)+2F_q(e_i)+qG_i.
+\]
+In the adjacent terms, the two coefficients on arm \(i\) average to
+\(p_{i-1}-p_i\) when each uses its own price \(q=p_i\). Concavity
+of \(F\) in its subscript gives \(\ph\ge\sum f_i\). Checking the
+curve hypotheses on the two coefficients suffices for their average.
+At the starred values the coefficients agree. Hence the sum and (1)
+agree to first order there, including the derivatives of \(\lambda_i\).
+In particular \(f_{i,q}^*=0\).
+
+\lead{Two-junction inequality.} Write \(\Delta z_i=z_i-z_i^*\) and
+\(\Delta w=w-w^*\). For each \(i\), whenever
+\(d_i,d_j\in[0,.95]\), \(|u_i|,|u_j|\le1.16\) and \(2e_i\le.95\),
+there is an allowed \(q\) such that
+\[
+ f_i(w,q)-f_i^*-\nabla_w f_i^*\cdot\Delta w
+       +V_i(\Delta z_i)-V_j(\Delta z_j)\ge0, \tag{6}
+\]
+strictly unless \(w=w^*\). Here \(10V_i(x,y)=A_i x^2+B_i xy+C_i y^2\),
+with
+\[
+ \begin{pmatrix}A\\B\\C\end{pmatrix}
+ =\begin{pmatrix}
+ -3&-1&0&1&3\\13&12&10&12&13\\3&3&0&-3&-3
+ \end{pmatrix}.
+\]
+Section 7 certifies (6). Its domain covers the network since the
+circumradius is \(2/\sqrt3<1.16\). Sum the inequalities. The quadratics
+cancel pairwise, and the linear terms sum to zero by stationarity.
+This proves (3), hence the theorem's lower bound.
+
+\heading{7}{Verification of the two-junction inequality}
+\lead{Root and drawing.} The checker uses intervals in units \(10^{-44}\)
+and second-order differentiation as in \cite[Sections 8 and 10]{leaves}.
+Starting at the table in Section 1, take four Newton steps with midpoint
+rounding. Let \(B\) be the rounded inverse Hessian at the last center.
+The map \(v\mapsto v-B\nabla\ph(v)\) has derivative of maximum row-sum
+norm below \(1/2\) throughout the original box. Its displacement at
+the new center is below \(10^{-26}/4\). The box of radius \(10^{-26}\)
+there lies in the original box and maps into itself. This proves
+existence and uniqueness, since \(B\) is invertible by the same norm
+test. Each arc lies in the triangle formed by its chord and endpoint
+tangents, interpreted as the segment at zero curvature. Test side fit,
+containment and all pairwise separations by linear projections, permitting
+the common endpoint at a junction.
+
+\lead{Local comparison.} On \(\|\Delta w\|_\infty\le.0005\), choose
+\(q=p_i^*+\ell_i\cdot\Delta w\), rounding
+\(-f_{i,qw}^*/f_{i,qq}^*\) to thousandths for \(\ell_i\).
+The price and both curve conditions hold. The left side of (6) and
+its gradient vanish at the center. Interval symmetric elimination of
+its Hessian over the whole box has all pivots above .46.
+
+\lead{Remaining boxes.} Bisect a widest coordinate, excluding boxes
+with chord longer than .95 throughout. For each box outside the local
+test, try one fixed \(q\) and one vector \(v\) of norm at most one.
+Use \(v\cdot(X_j-X_i)/2\) in place of \(e_i\). At negative arguments
+extend \(F_q(y)\) by \(y\). This is increasing and concave on the
+range used, so gives a lower bound even at a collapsed link. Check the
+price limits and curve conditions on the full wall intervals, for
+the true half chord up to \(.95/2\), and at positive projected extrema.
+The projected link term is separately concave and \(G_i\) separately
+affine. For either wall take \(t=2(\lambda-q)\), using evenness,
+so \(t'=-2\) in the distance \(d\). An upper bound on the second
+derivative of \(\frac12 F_{t(d)}(d)\) is
+\[
+        \max(0,-t^2d+4td^2).
+\]
+The contribution involving \(\partial_t^2F_t\) is nonpositive by concavity.
+The other terms sum to \((-t^2d+4td^2)/(2\sqrt{1-t^2d^2})\).
+Here the denominator exceeds one. Add the positive parts of the quadratic second derivatives.
+For each axis of width \(l\) and upper bound \(C\) subtract \(Cl^2/8\)
+from the least of the 16 vertex values. Successive interpolation proves
+(6) strictly whenever this result is positive.
+
+\heading{8}{Reproduction and rigidity}
+Run the following commands from the folder containing \src{checks}.
+The second uses a C++20 compiler with signed \src{\_\_int128}.
+\begin{verbatim}
+python3 checks/hexagon_six.py
+python3 checks/hexagon_six_local.py
+\end{verbatim}
+\lead{Graph check.} Vertices in \src{hexagon-six-bodies.json} and
+\src{hexagon-six-paths.json} are in millionths. Verify convexity,
+cross-distances, lower square roots of shoelace areas and upper wall
+supports. Round \(b_+\) up. For each witness include subsets of
+wall contacts consistent with occupied corners. Encode labels by
+wall bits and take the least sorted code list over hexagon symmetries.
+Store all minimizing label permutations and test containment of
+enumerated edge sets. There are 333,752 tests after this grouping,
+and 145 classes above rate .115, including the exception.
+
+\lead{Box check.} The Python program encloses all constants, values and
+gradients on the grid of step \(2^{-50}\) for the C++ program.
+Floating point only proposes a price and projection. All acceptance
+tests round outwards with integers. The primitive uses the loss series
+of \cite[Section 11]{leaves} in \((td)^2\le.7\), rounding the positive
+loss upwards and multiplying the last retained coefficient by \(10/3\)
+to cover the tail. One run excluded 1,650 boxes, accepted 48,104 by
+vertices and included 578 in the local test.
+
+\lead{Equality.} Approximate a minimizer by exact-area polygonal
+partitions converging in measure and length. By the expectation bound
+choose assignments for which the left side of (3) tends to \(R\Ls\).
+Eventually only the exceptional case is possible, and Section 6 forces
+\(Y\to0\), so merging changes vanishing area. Pass to a fixed labeling and
+orientation. The finite collection of strict vertex bounds and the local
+positive Hessians force \(z\to z^*\) and then \(p\to p^*\).
+
+Indeed the excess in (3) dominates \(.3669Y\) plus \(R\) times the sum of
+the five left sides of (6) and all ten curve deficits, since
+\(\beta b-2.85\sqrt{.026}/R>.3669\). Thus the curve deficits tend to zero.
+By the length bounds take uniformly
+convergent subsequences of constant-speed parametrizations with convergent
+lengths. Signed caps converge by integration by parts and uniform bounded
+variation. Lower semicontinuity and the limiting curve inequalities
+give equality without length loss. The equality case of
+\cite[Section 4]{sq} gives exactly the stated arcs, including the
+perpendicular segment at zero curvature. On any ball compactly inside
+a limiting face the merged indicators are eventually constant, so the
+limit is constant almost everywhere on each face. The six equal areas
+then force a bijection of faces and labels. \closer
+
+\heading{9}{Numerical details and references}
+\lead{Intermediate values.} At inradius one, the wall offsets along
+\(JN_i\), rounded to nine decimals, are
+\[
+ (-.313159696,-.118006480,0,.118006480,.313159696).
+\]
+The link bounding the two-corner region has curvature
+\(-.824472012\) in the orientation of Section 1. The remaining links
+have curvatures \(-.300706022\) and \(-.161881622\), each occurring
+twice. Use the full critical equations for exact areas.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Sector \(i\)&Excluded&Vertex tests&Local boxes&Local pivot above\\\midrule
+0&266&10,701&150&.465\\
+1&29&8,090&97&.850\\
+2&23&8,077&103&.683\\
+3&177&10,693&141&.664\\
+4&1,155&10,543&87&.738\\\bottomrule
+\end{tabular}
+\end{center}
+The vertex column counts boxes, with 16 vertices per accepted box.
+The choice of floating point proposals may change the counts without
+affecting validity.
+
+\lead{Conditional checks.} The largest sums in thousandths sorted by
+the size of the temporary neighbor set are as follows.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Walls touched \(\backslash\ |A|\)&3&4&5&6\\\midrule
+None&1050&1096&974&1368\\
+One&871&812&741&916\\
+Two or more&928&891&854&870\\\bottomrule
+\end{tabular}
+\end{center}
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{cox} S.~J. Cox and E. Flikkema,
+\href{https://doi.org/10.37236/317}{The minimal perimeter for \(N\) confined
+deformable bubbles of equal area}. \emph{Electron. J. Combin.} 17 (2010), R45.
+\bibitem{pol} Companion note, \emph{Equal areas in polygons}.
+\bibitem{pent} Companion note, \emph{Six equal areas in a regular pentagon}.
+\bibitem{sq} Companion note, \emph{Three and five equal areas in a square}.
+\bibitem{six} Companion note, \emph{Six equal areas in a square}.
+\bibitem{leaves} Companion note, \emph{Five equal areas in regular polygons with up to eight sides}.
+\end{thebibliography}
+\endgroup
+\end{document}
