@@ -1,6 +1,6 @@
 # The least perimeter of four equal-area regions in a square
 
-**[Read the seven-page proof (PDF)](square-partition.pdf)** · [LaTeX source](source/square-partition.tex) · [Reproduce the checks](#reproduce-the-checks)
+**[Read the seven-page proof (PDF)](square-partition.pdf)** · [LaTeX source](source/square-partition.tex) · [Reproduce the checks](#reproduce-the-checks) · [Other polygons and piece counts](regular-polygons/README.md)
 
 How small can the sum of the four perimeters be when each region occupies a quarter of the unit square? The familiar two-by-two grid gives 8. This note proposes the sharp minimum
 
@@ -16,6 +16,10 @@ Each shared boundary counts twice, once for each region it borders. The sides of
 Four circular arcs meet a short diagonal segment at two triple junctions. The arcs meet the walls at right angles. The note argues that this partition is unique up to square symmetries, relabeling and changes on sets of area zero. It allows disconnected regions and uses De Giorgi perimeter.
 
 **Status.** Revision 3 is an AI-assisted research note. It has not undergone human peer review or formal verification. Corrections and counterexamples are welcome through [GitHub Issues](https://github.com/aishvar/square-partition/issues).
+
+## Other polygons and piece counts
+
+The [regular-polygons](regular-polygons/README.md) folder asks the same question for other regular polygons and numbers of pieces. Its notes prove the exact minimum for every regular polygon with two to eight pieces, for nine pieces in an equilateral triangle or a square, and for ten pieces in an equilateral triangle. It includes a table of the minima, the proofs and the finite checks they use. Those notes have the same status as this one.
 
 ## How the argument works
 

@@ -1,0 +1,900 @@
+\documentclass[11pt,letterpaper]{article}
+\newcommand{\runningtitle}{FOUR REGIONS IN A REGULAR POLYGON}
+\input{proofstyle}
+\hypersetup{pdftitle={Four equal areas in regular polygons and the disk},
+ pdfsubject={A sharp perimeter formula, a rotating frame and finite arithmetic certificates}}
+\newcommand{\LL}{L_*}
+\newcommand{\EP}{\mathcal E}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\ta}{\tau}
+\newcommand{\uu}{\mathsf u}
+\newcommand{\vv}{\mathsf v}
+\newcommand{\Ph}{\Phi}
+\newcommand{\A}{\mathcal A}
+\newcommand{\curved}{\mathcal C}
+\newcommand{\Int}{\mathrm{int}}
+\begin{document}
+\opening{RESEARCH DRAFT}{Four equal areas in regular polygons\\and the disk}
+\lead{Theorem.} For a regular polygon with \(m\ge5\) sides, inradius \(r\)
+and perimeter \(p_{\rm out}\), the minimum sum of full perimeters for
+four equal-area regions is
+\[
+  \boxed{P_4=p_{\rm out}+2r\LL.}
+\]
+We specify \(\LL\) below and on the next page. Measurable regions may be
+disconnected. We use De Giorgi perimeter. The same method gives the sharp
+answer in a disk, in Section 17. The square is treated separately in \cite{four}.
+
+\fig{.98}{fourths.pdf}
+\smallnote{The pentagon, heptagon and nonagon. The short link between the two
+junctions is curved in the middle example. The other four paths end normally on
+the sides. The drawings use the formulas below.}
+
+\lead{Straight links.} Scale to inradius one. Set \(x=\pi/m,\ \ta=\tan x\),
+\(b=\ta/x,\ c=1/b,\ A=\pi b,\ a=A/4\). For a half-angle \(\psi\), let
+\[
+ S=\sin\psi,\quad C=\cos\psi,\quad \beta=\pi/3-\psi,\quad
+ h=\frac{\beta-\sin\beta\cos\beta}{2\sin^2\beta},\quad
+ d=\sqrt{\frac{(\pi/4-\psi)b+\tan\psi}{\tan\psi+2h}} .
+\]
+With the continuous values at \(\beta=0\), define
+\[
+ X_0=(1-d)/C,\qquad p_0=\sin\beta/d,\qquad
+ E(\psi,b)=X_0+2d\,\frac{\beta}{\sin\beta},\qquad E_i=E(ix,b).
+\]
+For \(m\ge13\), take the two lowest \(E_i,E_j\), in order, among integers
+with \(.60\le ix\le1.08\). Break ties by increasing index. For smaller
+polygons use the table in Section 1. A missing \(j\) means \(E_j=+\infty\).
+Then
+\[
+ \boxed{\LL=\begin{cases}
+  2E_i & m\text{ even},\\
+  \min\{E_i+E_j,\,2\curved_i\} & m\text{ odd}.
+ \end{cases}}
+\]
+The first expression for odd \(m\) uses different ends of one straight
+link. The second uses a curved link with mirror symmetry.
+
+\smallnote{This AI-assisted proof uses integer and interval checks. It has
+not undergone human peer review or formal verification. The small polygon
+and disk configurations can be compared with the numerical work of Cox and
+Flikkema \cite{cox}.}
+
+\heading{1}{The curved link and the small polygons}
+For odd \(m\) set \(D=x/2,\ \psi=ix\). Use the quantities from page one.
+For four variables \(X,Y,p,t\) put
+\[
+ \begin{aligned}
+ d_\pm&=1-CX\mp SY,\qquad F_w(d)=\int_0^d\sqrt{1-w^2q^2}\,dq,\\
+ u&=X\cos D+Y\sin D,\qquad v=-X\sin D+Y\cos D,\\
+ G&=(\pi/4-\psi)b+2SX-SC(X^2-Y^2),\\
+ H&=Y(2C-\cos(2\psi)X)-bD+uv,\\
+ \Ph&=F_{p-t}(d_+)+F_{p+t}(d_-)+F_{2t}(u)+pG+tH .
+ \end{aligned}
+\]
+Let \(\curved_i\) be the value at the unique zero of \(\nabla\Ph\)
+in the following box, with the maximum norm.
+\[
+  (X,Y,p,t)=(X_0,0,p_0,0)+D z,\qquad
+  \|z-(0,.45,0,-.90)\|_\infty\le .08 .
+\]
+Existence, isolation and fit are checked in Sections 12--15.
+In particular the formula requires solving just four scalar equations.
+For even \(m\) it uses elementary functions only.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}rrrlrr@{}}
+\toprule
+\(m\)&\(i\)&\(j\)&Link&\(\LL\) at inradius one&Cutoff \(T\)\\\midrule
+5 &1&2&straight&4.11802509&4.119\\
+6 &2&--&straight&4.00000000&4.001\\
+7 &2&--&curved&4.01397560&4.0141\\
+8 &2&--&straight&3.95118577&3.952\\
+9 &2&3&straight&3.98960519&3.990\\
+10&3&--&straight&3.95661470&3.957\\
+11&3&--&curved&3.97120665&3.972\\
+12&3&--&straight&3.95118577&3.952\\\midrule
+13&4&3&straight&3.96581390&3.973\\
+15&4&5&curved&3.95943426&3.973\\
+21&6&5&straight&3.95422132&3.973\\
+25&7&6&curved&3.95175972&3.973\\\bottomrule
+\end{tabular}
+\end{center}
+Use \(T=3.973\) throughout \(m\ge13\). All cutoffs in the proof are
+rational. The values of \(\LL\) in the table are rounded.
+
+\lead{Plan.} We reduce the partition to a tree, accounting for reassigned
+area. Signed area gives a rotating frame along the tree. This lets us
+price the two ends independently and compare their angular positions.
+The only network requiring another estimate is the curved-link competitor.
+There we keep the same price difference on both halves of the link.
+
+\heading{2}{A perimeter budget for disconnected regions}
+Write \(L\) for the total length of internal interfaces counted once.
+It suffices to prove \(L\ge\LL\) for \(L\le T\), since \(\LL<T\) as
+checked below. Use finite polygonal partitions with exact areas and one
+label near each corner, by \cite[Section 5]{pol}. A piece is a maximal
+collection of triangles of one label joined across edges in a conforming
+triangulation. For label \(i\) retain a largest piece of area \(a m_i\)
+and write
+\[
+ y_i=\sum_U\sqrt{|U|/a},\quad d_i=1-\sqrt{m_i},\quad
+ M=\sum_i(1-m_i),\quad Y_0=\sum y_i,\quad D_0=\sum d_i .
+\]
+Here \(U\) ranges over discarded pieces of the label.
+The full perimeters add over pieces. Ordinary isoperimetry gives
+\[
+ Y_0-D_0\le (A+T)/\sqrt{\pi a}-4<.590 .
+\]
+For \(m\ge13\) use \(1\le b<1.021\) and check the endpoints in \(A\),
+since the derivative has the sign of \(A-T\).
+
+Under a cap on summands with fixed total, their square roots have minimum
+sum by filling the cap repeatedly followed by one remainder, by concavity.
+Thus \(m_i>.475\), since \(2\sqrt{.475}+\sqrt{.05}-1>.590\). For
+\(q=1-m_i\) the lower bound for \(y_i-d_i\) is
+\[
+ f(q)=
+ \begin{cases}\sqrt{1-q}+\sqrt q-1&0\le q\le .5,\\
+ 2\sqrt{1-q}+\sqrt{2q-1}-1&.5\le q\le .525 .
+ \end{cases}
+\]
+The branches increase and are concave. If \(M\ge.54\), first reduce
+the entries to total .54, then move entries to endpoints of their respective
+branches until at most one is interior. The least possible sum is at least
+\(\min(f(.5)+f(.04), f(.525)+f(.015))>.590\). Hence
+\(M<.54,\ D_0\le .60M\).
+
+\lead{Relative perimeter.} For \(I\) the polygon's profile, we use
+\[
+ I(az)\ge B\sqrt z\ (0\le z\le1),\qquad
+ I(az)\ge B'\sqrt z\ (0\le z\le1/2),\quad
+ (B,B')=\begin{cases}(1.73,1.85)&m\le12,\\(1.74,1.90)&m\ge13.\end{cases}
+\]
+It suffices to check the endpoints by \cite[Sections 1--2]{pol}. With
+\(v=\pi/2-jx\), each support candidate squared and divided by four is
+\(v\cot v+bv(v-(2-z)\pi/4)\), including the continuous value at zero.
+Check the finitely many side gaps through \(m=12\). For \(m\ge13\),
+split \([0,\pi/2]\) into 2,000 equal intervals, bounding \(v\cot v\)
+by its right endpoint and the second term by interval arithmetic.
+
+\heading{3}{The contact graph and its four leaves}
+Group discarded pieces by edge connectivity, ignoring labels, and assign
+each group to the retained piece sharing the most length with it.
+All four merged regions are connected across edges. The assigned area in
+units of \(a\) is \(M\), so the total positive area error is at most \(aM\).
+The saving \(J=L-L_G\), where \(L_G\) is the new length, satisfies
+\[
+ J\ge B'\max(Y_0/4,\max y_i/3)\ge B'\sqrt{M/10}.
+\]
+Indeed all discarded--discarded contacts and at least a quarter of the rest
+disappear. For one discarded label at most three retained labels can be its
+neighbors, and all discarded pieces have fraction at most \(1/2\).
+This gives the first estimate as in \cite[Section 2]{sq}.
+For the second, let \(v=\max(1-m_i)/M\) when \(M>0\).
+For \(v\ge.9\) use the largest loss alone. For \(.5\le v\le.9\) use
+\(Y_0/\sqrt M\ge\sqrt v+\sqrt{1-v}\), and for \(v\le .5\) use
+\(Y_0/\sqrt M\ge1/\sqrt v\). In particular \(J\ge.58\sqrt M\), or
+\(J\ge.60\sqrt M\) for \(m\ge13\).
+
+\lead{Every label reaches the wall.} A contact requires a positive
+length. If a merged label misses the wall, its retained piece contributes
+at least \(2\sqrt{\pi a}(1-d_i)\) to the original relative perimeter sum.
+The other retained pieces contribute at least \(B(1-d_j)\) each.
+The discarded pieces cover all deficits, since
+\(y_j\ge(1+\sqrt2)d_j\) by the cap estimate of Section 2, or
+\cite[Section 1]{hex}, and \(B'(1+\sqrt2)>2\sqrt{\pi a}\).
+Thus \(2L\ge 3B+\pi>2T\), impossible.
+
+Extend the wall labels through a thin collar by dilation as in
+\cite[Section 3]{sq}. A label with two separated wall runs would separate
+the other labels into a single label and a pair with no edge between these
+groups, by Jordan separation. Its perimeter inside the original polygon
+is the sum of their two relative perimeters. The pair has smaller area at
+least \((2-M)a\), giving at least \(2\sqrt{1-M/2}\), since \(I(2a)\ge2\).
+Counting the singleton twice gives
+\[
+ 2L\ge4B+2\sqrt{1-M/2}-2B(.60M)+1.16\sqrt M>2T
+\]
+by concavity and the endpoints. Thus each label has one run.
+By the tree argument of \cite[Section 3]{sq}, there are four wall paths
+to two junctions joined by a link. A junction of degree four means the
+link has length zero. Remove the collar, retaining zero-length paths.
+The two faces bounded internally by two wall paths alone are called ears.
+The other faces are bridges. In the degree-four case choose either opposite
+pair as ears, with a virtual zero-length link separating the bridges.
+
+\heading{4}{The four wall directions}
+Call the ears 1 and 2 and the bridges \(+\) and \(-\). This indexing
+is combinatorial and need not describe the locations of the regions.
+Read the boundary counterclockwise in the order
+\(1,+,2,-\). Record the side at each transition. For each region let
+\(k\) count side steps from its first transition to its last.
+These four nonnegative integers sum to \(m\), even when several
+transitions occur on one side. Write
+\[
+ \psi_j=k_jx,\quad D=(k_+-k_-)x/2,\qquad k_+\ge k_-,\quad k_1\le k_2 .
+\]
+The orderings can be obtained by relabeling and reflection. The normals
+on either side of ear 1 have angles \(-D\pm\psi_1\), after rotation.
+For ear 2 reflect the entire coordinate frame in the vertical axis
+before using the same angles with \(\psi_2\). This works since
+the upper and lower normal gaps are \(\pi\pm2D-\psi_1-\psi_2\).
+
+\lead{Small polygons.} For \(5\le m\le12\), the following are the only
+tuples \((k_1,k_+,k_2,k_-)\) we need to keep. We also obtain \(M<.05\).
+\begin{center}
+\begin{tabular}{@{}rlrl@{}}
+\toprule
+\(m\)&Tuples&\(m\)&Tuples\\\midrule
+5&1211,\enspace1121 & 9 &2322,\enspace2232\\
+6&2121 &10&3232\\
+7&2221 &11&3332\\
+8&2222 &12&3333\\\bottomrule
+\end{tabular}
+\end{center}
+To verify this, use the convex-body bound of \cite[Section 6]{sq}.
+Give each label a compact convex polygon \(K_i\), possibly a point or
+segment, with all interbody distances at most one except between the ears.
+Let \(r_i=\sqrt{|K_i|}\). Write \(F_h\) for the labels along side \(h\),
+including both end sides of each run, and \(n_h\) for its outward normal.
+Wulff isoperimetry applied to the full regions, subtracting the exterior
+edges, gives
+\[
+ L\ge B_0+.58\sqrt M-1.20\sqrt a\, M\max_i r_i,\qquad
+ B_0=2\sqrt a\sum_i r_i-2\ta\sum_h\max_{i\in F_h,z\in K_i} n_h\cdot z .
+\]
+Indeed the weighted contribution at an internal edge is at most its length,
+and \(D_0\le .60M\). For each of the 558 tuples the data file supplies
+four polygons. The right side exceeds \(T\) at \(M=.05,.54\), and
+also at zero except for the tuples displayed. Concavity proves the claims.
+
+\heading{5}{Measuring area by angular change}
+Work in the local frame of one ear, reflecting first for ear 2.
+Use coordinates along the ear bisector and its positive perpendicular.
+The two wall normals are \(n_\pm=(C,\pm S)\), where \(\psi=\psi_j\).
+The junction is \(U=(X,Y)\).
+Along a wall path from \(B=n+w n^\perp\), with \(|w|\le\ta\),
+start an angle at \(\pm\psi+cw\) and propagate it by
+\[
+ d\phi=c Z\times dZ,\qquad (x,y)\times(x',y')=xy'-yx' .
+\]
+Let the two terminal angles be \(\lambda_j\pm c a_j\), where \(a_j\)
+is the merged ear area. Their difference is indeed \(2c a_j\) by
+Green's formula. The wall integral from the lower endpoint to the upper
+one is \(2k_j\ta+w_+-w_-\). Use the collar first and pass to zero
+thickness to allow degenerate paths.
+
+Write \(a_\pm\) for the two bridge areas. With the link oriented from
+the left junction to the right junction in the common frame, Green's
+formula on the upper bridge gives
+\[
+ 2c a_+=\pi+2D-\lambda_1-\lambda_2-c(a_1+a_2)
+               +c\int_{\rm link}Z\times dZ .
+\]
+Thus with \(B_1=(a_+-a_-)/2,\ \delta_j=\lambda_j+c B_1\),
+\[
+ \delta_1+\delta_2-2D=c\int_{\rm link}Z\times dZ . \tag{1}
+\]
+The phases are real numbers, with the lifts fixed by the side steps.
+
+\lead{Rotating frame.} Write \(F=Z\cdot e_\phi,\ G_1=Z\cdot e_\phi^\perp\),
+where \(e_\phi=(\cos\phi,\sin\phi)\). We may add a constant to the phase.
+Expansion of \(|dZ-Z^\perp d\phi|^2\) gives at unit speed
+\[
+ (F')^2+(G_1')^2=1-(2/c-|Z|^2)(\phi')^2,\qquad
+ 1\pm F'\ge \tfrac12(G_1')^2+.339(\phi')^2 . \tag{2}
+\]
+Indeed \(c|Z|^2\le 2x/\sin(2x)\le1.322\).
+On the link start the phase at \(D-\delta_2\) and end at \(-D+\delta_1\),
+as permitted by (1). Set
+\(\uu_j=X_j\cos\delta_j+Y_j\sin\delta_j\).
+The initial and final projections are \(-\uu_2,\uu_1\). Consequently
+the link length \(\ell_0\) satisfies
+\[
+ \ell_0\ge \uu_1+\uu_2+
+  \frac{.339}{\ell_0}(\delta_1+\delta_2-2D)^2 . \tag{3}
+\]
+Omit the last term if the link is constant, when the mismatch vanishes.
+
+\heading{6}{Reducing the area errors for many sides}
+Suppose \(m\ge13\). Put
+\(q_j=1-a_j/a\) for the ears and \(z=|B_1|/a\).
+A useful freedom in (2) is to ask the two wall paths to have terminal
+phases \(\delta_j\pm\alpha\) for a chosen \(\alpha\). This needs constant
+shifts \(\mu_\pm=c B_1\pm(\alpha-\pi(1-q_j)/4)\).
+
+\lead{Cost at a wall.} For the unshifted start let
+\(F_0=\cos(cw)+w\sin(cw)\), \(G_0=w\cos(cw)-\sin(cw)\).
+Throughout \(m\ge5\), \(F_0\ge1+.42w^2\), \(|G_0|\le .136|w|\)
+as in \cite[Section 3]{third}. Thus when \(|\mu|\le.71\)
+\[
+ F_{\rm start}=F_0\cos\mu+G_0\sin\mu
+     \ge 1-.54\mu^2,
+\]
+using \(.42\cos(.71)w^2-.136|w\mu|\ge-.04\mu^2\).
+The two wall paths have sum of lengths \(l_j\). Taking
+\(\alpha=.93-.66(q_j)_+\), \(K=2\cos\alpha\), gives
+\[
+ l_j\ge 2-K\uu_j-1.08\big[(\pi z/4)^2+
+                    (\alpha-\pi(1-q_j)/4)^2\big].
+\]
+Here \(q_j,z\) have magnitude at most .54 and the shifts are below .71.
+
+\lead{Interpolate with the profile.} Also \(l_j\ge P(q_j)\) where
+\(P(q)=1.74-.8 q_+\) through \(q=.5\) and
+\(P(q)=1.90\sqrt{1-q}\) above it. Use monotonicity for surplus,
+concavity of the profile between half and full target, and Section 2.
+With weight \(1/K\) on the first bound and \(1-1/K\) on the second,
+the projection cancels in \(l_j+\uu_j\), giving
+\[
+ l_j+\uu_j \ge 1.936-.475(q_j)_+-.100(-q_j)_+-.57 z^2 .
+\]
+The scalar check subdivides each interval with endpoints
+\(-.54,0,.5,.54\) into 1,200 parts.
+
+Write \(Q=\sum(q_j)_+,\ R'=\sum(-q_j)_+\) over the two ears.
+Both are at most \(M\), and \(z\le M-(Q+R')/2\) by the total absolute
+area error. By (3) this gives
+\[
+ L\ge3.872+.60\sqrt M-.475 Q-.100R'
+                       -1.14(M-(Q+R')/2)^2 .
+\]
+If \(.05\le M\le.54\), this exceeds \(3.973\). Indeed take the four
+vertices of \([0,M]^2\) and use concavity in \(M\) at the two endpoints.
+This proves \(M<.05\) in every case.
+
+\heading{7}{Two independent comparisons}
+A wall path separating two labels is bounded above by \(L_G\) minus
+half the sum of the relative perimeters of their union and the other two
+regions. This follows by erasing their mutual interface.
+The half sum is at least \(\sqrt{1-M/2}+B\sqrt{1-M}\). Since
+\(J\ge.58\sqrt M\) and \(M<.05\), we obtain
+\[
+ \ell_\pm\le T-1-B<1.4,\qquad
+ \ell_0=L_G-l_1-l_2\le T-2B<.66 .
+\]
+The second uses \(l_j\ge B\sqrt{1-M}\). Set
+\[
+ R_j=1.2\max(|a_j-a|,|B_1|),\qquad Q_j=l_j+\uu_j+R_j.
+\]
+As \(R_1+R_2\le2.4aM\le J\), (3) gives
+\[
+ L\ge Q_1+Q_2+\tfrac12(\delta_1+\delta_2-2D)^2. \tag{4}
+\]
+
+\lead{First bounds for an ear.} Suppress \(j\). The profile gives
+\(l+R\ge1.73\), since \(1.2a\ge1.73/(1+\sqrt{.95})\).
+For the angular bound use Section 6 with \(\alpha=\pi/4\).
+Here \(|\mu|\le.079\) for each shift. At the start
+\(F\ge1+.35w^2-.6\mu^2,\ |G_1|\le.136|w|+1.237|\mu|\)
+using the same elementary estimates. Write \(v\) for the terminal
+\(G_1\), and \(s=\delta\pm(\pi/4-\psi)\) for the terminal phase
+minus the initial wall normal angle. Integrating (2) on a wall path gives
+\[
+ \ell+F_{\rm end}\ge 1+.35w^2-.6\mu^2+
+ .35(v-G_1({\rm start}))^2+.24(s-cw-\mu)^2 .
+\]
+This also holds for constant paths. The first square is at least
+\(.15v^2-.011w^2-.81\mu^2\), including its coefficient.
+Minimizing \(.339w^2+.24(s-cw-\mu)^2\) gives at least
+\(.14(s-\mu)^2\ge .12s^2-.84\mu^2\).
+The losses are covered by \(R\) since
+\(2.25\sum\mu_\pm^2\le9\max(|a_j-a|,|B_1|)^2\le R\).
+The two terminal frames differ by a right angle. Hence
+\[
+ Q\ge\max\left\{1.73+\uu,\ 
+  2-(\sqrt2-1)\uu+.15(X^2+Y^2)+.24\big(\delta^2+(\psi-\pi/4)^2\big)\right\}.
+ \tag{5}
+\]
+
+\heading{8}{The sharp comparison at an ear}
+Let \(w_\pm\) be the tangential coordinates of the two starting points.
+Define \(\gamma_\pm\) as half the sum of \(w_\pm\) and the cross integral
+along the path, minus half of \((U\cdot n_\pm^\perp)(1+d_\pm)\).
+These are signed areas relative to the perpendiculars from \(U\) to the
+supporting lines, as in \cite[Section 4]{third}. Section 5 yields
+\[
+ \gamma_+-\gamma_-=G+(a_j-a),\qquad
+ \gamma_++\gamma_- = b\delta-Y(2C-\cos(2\psi)X)-B_1 .
+\]
+Let \(r_\pm=p\mp t\), with \(|r_\pm|\le1.2,\ |r_\pm|d_\pm\le.83\).
+The wall action estimate \cite[Section 4]{sq} gives
+\(\ell_\pm\ge F_{r_\pm}(d_\pm)\pm r_\pm\gamma_\pm\).
+Indeed \(|r_\pm|\ell_\pm\le1.68<2\pi/3\).
+As \(|p|+|t|\le1.2\), \(R_j\) pays the area errors. In particular
+\[
+ \begin{split}
+ Q&\ge \FF:=F_{p-t}(d_+)+F_{p+t}(d_-)+pG\\
+  &\qquad+t\big[Y(2C-\cos(2\psi)X)-b\delta\big]+X\cos\delta+Y\sin\delta .
+ \end{split} \tag{6}
+\]
+
+\lead{The comparison.} In addition to (5), we may choose any such prices
+in (6). The checks in Sections 9--10 give the following alternatives.
+For \(m\ge13\), either \(Q\ge2.002\), or
+\[
+ .60\le\psi\le1.08,\qquad -.10\le X\le.40,\quad |Y|\le.35,\qquad
+ Q\ge E(\psi,b)+.12\delta^2 . \tag{7}
+\]
+For \(5\le m\le12\) use only the angles of Section 4. The analogous
+alternative has cutoff \(2.104\) at \(m=5,\ 2.042\) at \(m=7\),
+and \(2.002\) otherwise. Below the cutoff we obtain
+\[
+ -.24\le X\le.42,\qquad |Y|\le.49,\qquad Q\ge E(\psi,b).
+\]
+For example the terms in (6) at \((X,Y,\delta,p,t)=(X_0,0,0,p_0,0)\)
+give exactly \(E\). Here \(G=2h d^2\). The two arms are circular arcs
+of turning angle \(\beta\), with oriented signs as in Section 15.
+The gradient vanishes by the area condition and
+\(2(C\cos\beta-S\sin\beta)=1\).
+
+
+\heading{9}{A quadratic bound at the straight model}
+Write \(f(z)=\int_0^1\sqrt{1-z^2 r^2}\,dr\), so that
+\(F_w(d)=d f(wd)\). We use a Taylor bound in the product \(wd\).
+At a reference distance \(d_*\) and weight \(w_*\), put
+\(h_*=-f'(w_*d_*)\), \(q_*=\sqrt{1-w_*^2 d_*^2}\). For changes
+\(\Delta=d-d_*,\ s=w-w_*\) we have
+\[
+ \begin{split}
+ F_w(d)-F_{w_*}(d_*)&\ge q_*\Delta-w_* h_*\Delta^2
+       -s h_*d^2-\tfrac12 B_* d(w_*\Delta+d s)^2,\\
+ B_*&\ge\max_{|z|\le \max(|wd|,|w_*d_*|)}(-f''(z)).
+ \end{split}\tag{8}
+\]
+Indeed \(wd-w_*d_*=w_*\Delta+ds\) and \(f(z)+zf'(z)=\sqrt{1-z^2}\).
+This bound also holds when \(d=0\).
+
+For (6) write \(\xi=X-X_0,\ \eta=Y,\ z=\delta\).
+Use \(|\xi|,|\eta|\le.06,\ |z|\le.08\), and for \(i=\pm1\) choose
+\[
+  r_i=p_0+s_i,\qquad s_i=1.5\xi+i(-\eta+z),\qquad
+  \Delta_i=-C\xi-iS\eta .
+\]
+Thus \(p=p_0+1.5\xi,\ t=\eta-z\). Use (8) with \(w_*=p_0,\ d_*=d\)
+as on page one, so \(h_*=h\).
+Set
+\[
+ L_1=d(S+2hC)-(SC/2+hC^2)\xi,\enspace M_1=SC/2-hS^2,
+\enspace
+ N_1=-C+\tfrac12\cos(2\psi)X+2hS(d-C\xi).
+\]
+After cancellation of the linear terms the lower bound on \(\FF-E\) is
+\[
+ \begin{aligned}
+ &p_0SC(\eta^2-\xi^2)-2p_0 h(C^2\xi^2+S^2\eta^2)
+           +X(\cos z-1)+\eta\sin z\\
+ &+3\xi (L_1\xi+M_1\eta^2)+2(-\eta+z)(N_1\eta+bz/2)
+          -\tfrac12 B_* d_{\max}\sum_{i=\pm1}(p_0\Delta_i+d_i s_i)^2 .
+ \end{aligned}
+\]
+Here \(d_i=d+\Delta_i\), and \(d_{\max}\) is an upper bound on both
+distances. Bound \(X(\cos z-1)\) below by \(-\max(X,0)z^2/2\)
+and \(\sin z/z\) by the interval \([1-.08^2/6,1]\).
+For the last sum use all endpoint choices for the \(d_i\) by convexity.
+Subtract \(.12z^2\) and treat one factor \(\eta\) in the cubic term as a
+coefficient. The resulting quadratic forms are positive definite by
+interval elimination. The checker uses 200 intervals in \(\psi\) on
+\([.60,1.08]\), \(1\le b\le1.021\), and the ten individual small angles.
+
+\heading{10}{Checking the rest of the ear estimate}
+By reflection take \(\delta\ge0\), allowing either sign of \(Y\).
+In (5) substitute the upper bound for \(\uu\) from the first expression
+into the second. For a possible value below the cutoff this gives
+\[
+\begin{array}{lll}
+ m\ge13&0\le\delta\le.70,&.08\le\psi\le1.49,\\
+ 5\le m\le12&0\le\delta\le1.1,&\text{the angles of Section 4}.
+\end{array}
+\]
+Take \(|X|,|Y|\le1.24\). For \(m\ge13\) split the angle range at
+\(.60,1.08\). Use boxes in \(X,Y,\delta,\psi\). Discard impossible
+boxes using (5), the radius bound and \(0\le d_\pm\le1.4\). Use
+Section 9 on boxes it covers. Otherwise try constant \(r_\pm\), checking
+the weight conditions on the full box, and apply the following test.
+
+\lead{Interpolation.} If a function has second derivative at most \(2B\)
+in one variable, then its minimum on an interval of width \(l\) is at
+least the lesser endpoint value minus \(B_+ l^2/4\).
+Subtract \(B_+\) times the squared displacement from the midpoint.
+Apply the estimate successively to every coordinate of (6), extending
+\(F_r(d)=d\) for negative distances at infeasible points.
+With \(V=\max|X|+\max|Y|\) the following upper bounds for half the
+pure second derivatives suffice, in coordinate order.
+\[
+ |p|/2,\quad |p|/2,\quad V/2,\quad 4V+2V^2 .
+\]
+Indeed the distance primitives are concave, with derivative at most one.
+In \(\psi\) each second distance derivative is bounded by \(V\). The
+two weighted polynomials contribute at most
+\(|p|(|X|+X^2+Y^2)+|t||Y|(1+2|X|)\) after division by two.
+
+Test either \(\FF\) against the cutoff, or \(\FF-E-.12\delta^2\) against
+zero inside the spatial and angular limits of (7). For the second test
+the same derivative bounds work, as \(E\) is convex in \(\psi\) by
+Section 12. Use \(b=1,1.021\). For the second test subtract an extra
+\(3\cdot10^{-6}\) since \(|E_{bb}|\le.05\).
+For the ten fixed small cases, test \(\FF-E\) directly without the
+angular term or variation in \(b,\psi\).
+A box failing both checks is bisected. The integer test in Section 17
+terminated with 4,692 boxes in one run. The alternatives in Section 8 follow.
+
+\heading{11}{Which link remains to be tested?}
+For \(m\ge13\), Section 12 gives \(E>1.972\), so the cutoff alternative
+in Section 8 is impossible in either ear by (4) and \(L\le3.973\).
+For each small case, the checker verifies \(E_i<C_m\) and
+\(E_i+C_m>T\), where \(C_m\) is the ear cutoff in Section 8 and
+\(i\) is given in Section 1. For example \(2.104+2.0161>4.119\) at \(m=5\).
+Thus (4) gives \(L\ge E_{k_1}+E_{k_2}\).
+
+If \(m\) is even this proves the desired lower bound.
+If \(m\) is odd with distinct \(k_1,k_2\), their sum of costs is at least
+\(E_i+E_j\) by the choice of indices and the small tuples in Section 4.
+If both indices coincide but are different from \(i\), the same bound
+holds. It remains to consider \(k_1=k_2=i\) for odd \(m\).
+Then \(k_+-k_-\) is odd. In the small cases it equals one. In the
+remaining cases, if \(D\ge3x/2\), (4) and (7) give
+\[
+ L\ge2E_i+.12(\delta_1^2+\delta_2^2)+.5(\delta_1+\delta_2-2D)^2
+    \ge2E_i+\tfrac{.06\cdot.5}{.56}(2D)^2>2E_i+.48x^2 .
+\]
+But \(2\curved_i\le2E_i+.40 x^2\) by Sections 12--13. It suffices,
+therefore, to consider \(D=x/2\).
+
+\lead{A comparison for the link.} Use \(u_j,v_j\) in the fixed frames
+of Section 1. The junctions are \((u_1,v_1),(-u_2,v_2)\).
+Let \(t=t_*\) be the fourth coordinate of the critical point of \(\Ph\).
+Choose an independent price \(p_j\) per ear. Use \(t,-t\) on the two
+bridges. The weighted area errors are covered by \(R_1+R_2\) for
+\(|p_j|+|t|\le1.2\). In (1) the signed integral over the link equals
+\(-u_1 v_2-u_2 v_1\) plus twice its signed area closed by the chord.
+Consequently the wall estimates of Section 8 and the fixed-chord action
+of \cite[Section 4]{sq} give
+\[
+ \begin{aligned}
+ L\ \ge\ &\sum_{j=1}^2\big[ F_{p_j-t}(d_{j+})+F_{p_j+t}(d_{j-})+
+       p_j G_j+t(H_j-u_jv_j)\big]\\
+   &+2F_{2t}(r_0)+t(u_1v_2+u_2v_1),\\
+ &r_0=\tfrac12\sqrt{(u_1+u_2)^2+(v_1-v_2)^2}\le .33 .
+ \end{aligned}\tag{9}
+\]
+Here \(H_j\) is the expression on page two. We have \(|t|<.29\), so
+the chord estimate applies. The wall price limits are checked in Section 14.
+
+\heading{12}{The straight costs and the selected sides}
+We record scalar facts used in the comparisons and in realizing the
+models. Put \(y=-S X_0+d\tan(\beta/2)\).
+On \(.60\le\psi\le1.08,\ 1\le b\le1.021\), differentiation gives
+\[
+ E_\psi=-2y+p_0(y^2+1-b),\qquad E_b=p_0(\pi/4-\psi).
+\]
+For instance differentiate the stationary expression in (6), so that
+the \(X_0,p_0\) derivatives drop out. Substitution, or a further
+differentiation of the displayed formulas, gives
+\[
+ \begin{gathered}
+ 1.06<E_{\psi\psi}<1.60,\quad |E_{bb}|<.05,\quad -.80<y_\psi<-.60,\\
+ .05<(X_0)_\psi<.33,\quad .06<X_0<.18,\quad |p_0|<.48 .
+ \end{gathered}
+\]
+The check uses 600 equal angle intervals. At .848 the first derivative
+is negative and at .852 it is positive. Write \(\psi_0\) for the unique
+zero. Then \(1.972<E(\psi_0,b)<1.973\), by evaluating at .848 and
+bounding the possible improvement by \(E_\psi(.848,b)^2/2\).
+
+\lead{Finite range.} For \(5\le m\le60\) the checker evaluates the
+straight costs on the stated index sets. When a second index is used it
+is adjacent to \(i\). The straight candidates fit their sides and give
+the indicated cutoff except when \(m=7,11\), where we use the curved
+model. For odd \(m\), write \(h_0=(X_0,0,p_0,0)\).
+Starting at the center in Section 1, make five Newton steps with interval
+midpoints to propose a point \(h'\). Precondition with the midpoint
+inverse \(B\) of the Hessian there. More precisely take the rational
+midpoint grid value in each entry after interval enclosure of the inverse
+of the midpoint matrix. On the box of radius \(10^{-20}\) about \(h'\) the map
+\(h\mapsto h-B\nabla\Ph(h)\) has maximum-norm derivative below \(1/2\).
+The center displacement is below \(10^{-20}/4\).
+The box is inside the specification box, where the same derivative norm
+is below .92. Thus the specified root exists and is unique, and \(B\)
+is invertible. The bounds on its value, including the turning cost
+\(2\curved_i-2E_i<.40x^2\) for \(m\ge13\), follow by interval evaluation.
+
+\lead{Many sides.} For \(m\ge61\), \(x<.052\), \(1\le b<1.001\).
+By convexity the best cost is at one of the two grid angles bracketing
+\(\psi_0\), and the second is at a neighbor. The two-sided curvature
+bounds give \(|ix-\psi_0|\le .56x,\ |jx-\psi_0|\le1.23x\) by comparing
+with the other bracketing point and with a point at distance at most \(x\),
+respectively. Using \(x\le\pi/61\) gives \(.819\le ix\le.881\). Both straight costs
+are at most \(1.973+.80x^2\), by the two bracketing points.
+
+\heading{13}{A uniform critical point as the polygon grows}
+Fix \(\psi=ix,\ b\) as in the last paragraph, and allow \(D\) to vary
+from zero to \(.026\). For this section let \(h\) denote the four-vector
+of unknowns. The action of Section 1 is \(\Ph(h,D)\).
+At \(D=0\), \(h_0\) is stationary. For \(D>0\), set \(h=h_0+D z\)
+with \(z\) in the box \(\ZZ\) of Section 1.
+For \(B\) the midpoint preconditioner at \(h_0,0\), consider
+\[
+ z\longmapsto z-B\,\Ph_h(h_0+D z,D)/D .
+\]
+The map extends continuously to zero. Write \(K=\Ph_{hh}\),
+\(J=\Ph_{hD}\). Integrating along \((h_0+sD z,sD)\) shows that its
+image is enclosed by
+\[
+ (I-B[K])\ZZ-B[J],
+\]
+where brackets are interval enclosures over \(h_0+[0,.026]\ZZ\)
+and \(0\le D\le.026\). The derivative is enclosed by \(I-B[K]\).
+Use 62 equal intervals in \([.819,.881]\) for \(\psi\),
+with \(1\le b\le1.001\).
+On all intervals the image lies in the interior of \(\ZZ\) and the
+maximum row-sum norm is below .18. This gives the critical branch,
+unique in the stated box. It is differentiable by the implicit function
+theorem, including at \(D=0\) for the original variables.
+
+With \(z=(z_X,z_Y,z_p,z_t)\), its value \(V(D)\) satisfies
+\[
+ \frac{V'(D)}D=(z_Y\cos D-X\,{\sin D}/{D})
+     \sqrt{1-4t^2u^2}+z_t(-b+v^2-u^2)<1.60 .
+\]
+Indeed only the partial derivative in \(D\) is needed.
+Since \(V(0)=E_i\), integration gives the required turning cost.
+At \(D=x/2\) the solution also has
+\(u\in(.04,.25),\ |v|<.13,\ |t|<.29\).
+
+\lead{Link separation.} Return to (9) and let \(u_*\) be the critical
+horizontal coordinate. Extend \(F_{2t}\) linearly by \(F_{2t}(u)=u\)
+for \(u<0\), retaining concavity. Set \(\bar u=(u_1+u_2)/2\).
+Then \(r_0-\bar u\ge(v_1-v_2)^2/(8\cdot .33)\).
+The derivative up to \(r_0\) is above .98. Thus
+\[
+ 2F_{2t}(r_0)-\sum F_{2t}(u_j)\ge .74(v_1-v_2)^2 .
+\]
+The remaining cross term after adding \(t u_jv_j\) to each half is
+\(-t(u_1-u_2)(v_1-v_2)\). Completing the square gives
+\[
+ L\ge\sum_j\left[\Ph(X_j,Y_j,p_j,t)-.75t^2(u_j-u_*)^2\right]. \tag{10}
+\]
+
+
+\heading{14}{The two-variable inequality for a curved link}
+We verify that each half of (10) admits a price \(p\) giving at least
+\(\curved_i\). Use a star for the critical data of Section 1.
+Fix \(t=t_*\), \(s=\sin D,\ f=\cos D,\ g=SC,\ \theta=C^2-S^2\).
+Write \(X=X_*+\xi,\ Y=Y_*+\eta,\ p=p_*+A\xi+B\eta\).
+For \(i=\pm1\) put
+\[
+ d_i^*=1-CX_*-iSY_*,\quad w_i=p_*-it,\quad
+ h_i=-f_0'(w_i d_i^*),\qquad f_0(z)=\int_0^1\sqrt{1-z^2r^2}\,dr .
+\]
+For the link primitive an upper bound on the quadratic Taylor loss,
+including the penalty in (10), is \(K(f\xi+s\eta)^2\), where
+\[
+ K=t^2\left(.75+\frac{2(2u_*+\max(u,0))}
+                         {3\sqrt{1-4t^2\max(u_*,u)^2}}\right).
+\]
+Indeed the negative second derivative on the positive axis is
+\(4t^2u/\sqrt{1-4t^2u^2}\), zero below zero. Integrate with the Taylor
+weight \(1-r\), using convexity of the positive part along the segment.
+All arguments are within the domain by the spatial bounds of Section 8.
+
+Apply (8) on the two arms, using \(B_i\) there. Stationarity cancels
+all linear terms. With \(d_i=d_i^*-C\xi-iS\eta\), write
+\[
+ \begin{aligned}
+ L_1&=2S(1-CX_*)-g\xi+\sum h_i C(2d_i^*-C\xi),\\
+ M_1&=2gY_*+g\eta+\sum h_i S\big(2i(d_i^*-C\xi)-S\eta\big).
+ \end{aligned}
+\]
+The excess over \(\curved_i\) is bounded below by the form
+\[
+\begin{aligned}
+ &p_*g(\eta^2-\xi^2)+t\big[s f(\eta^2-\xi^2)+(f^2-s^2-\theta)\xi\eta\big]
+      -K(f\xi+s\eta)^2\\
+ &+(A\xi+B\eta)(L_1\xi+M_1\eta)-\sum_i w_i h_i(C\xi+iS\eta)^2\\
+ &-\tfrac12\sum_i B_i d_i\big[(A d_i-w_iC)\xi+(B d_i-iw_iS)\eta\big]^2 .
+\end{aligned}
+\]
+Use interval coefficients on the rectangles of Section 8, intersecting
+the \(d_i\) with \([0,1.4]\).
+For a trial pair \(A,B\) check the price bounds in (6) and either a
+positive first diagonal entry and determinant, or strict positivity
+by direct interval evaluation. Otherwise bisect the longer side.
+The finite checks cover every rectangle, with equality possible only
+at the critical coordinates. This proves the required lower bound.
+
+\heading{15}{Drawing the attaining networks}
+The ear directions use Section 4 with \(D=0\) for the straight candidates
+and \(D=x/2\) for the curved one. Take \(k_1,k_2=i,i\) for even \(m\)
+or a curved link. For a straight link with odd \(m\), used only when
+\(j\) exists, take \(i,j\) in increasing order.
+The remaining side steps are
+\[
+ k_\pm=(m-k_1-k_2)/2\pm D/x .
+\]
+They are positive integers since \(i,j\) are adjacent in the mixed case.
+On each side of the link take \((X,Y,p,t)=(X_0,0,p_0,0)\)
+in the straight case and the root in Section 1 otherwise.
+
+\lead{Wall arcs.} In the ear frame, join the junction to the wall
+\(n_i\cdot Z=1\) for each \(i=\pm1\). With \(w_i=p-it\) and
+\(g_w(r)=wr^2/(1+\sqrt{1-w^2r^2})\), the path is
+\[
+ Z(r)=(1-r)n_i+\big[U\cdot n_i^\perp+i(g_{w_i}(d_i)-g_{w_i}(r))\big]n_i^\perp,
+ \qquad 0\le r\le d_i .
+\]
+It attains the wall action in (6). For a straight link the upper wall
+offset is \(y\) of Section 12, the lower offset its negative.
+For \(m\ge61\), at the continuous minimum
+\(2y=p_0(y^2+1-b)\) implies \(|y|\le .24(b-1)\). Indeed
+\(2-p_0y>0\) and the small root has sign opposite \(p_0\).
+Integrating \(\tan^2 s\) from 0 to \(x\) gives \(b-1\le x^2\sec^2 x/3
+<.34x^2\). Hence Section 12 gives absolute
+offset at most \(.24(.34)x^2+.80(1.23)x<\ta\).
+For the curved case replace \(1.23\) by \(.56\) and add \(1.05D\).
+This last allowance follows by the interval mean value bound in Section 13's
+boxes, using \(\partial_w g_w(r)=r^2/[q(1+q)]\) and
+\(\partial_r g_w(r)=wr/q\), \(q=\sqrt{1-w^2r^2}\).
+
+All offsets have magnitude below .45, \(d_i<1.1\), and
+\(|w_i d_i|<.64\). Through \(m=60\) the checks are direct.
+Thus \(|g_{w_i}(r)|<.37r\) for \(r>0\). For \(r\le1\)
+the points lie in the convex hull of the wall segment and the unit disk,
+by writing the tangent coordinate as \((1-r)\) times the offset plus
+\(r\) times a number of magnitude below \(.45+.37\).
+For \(r\ge1\) they lie inside the disk.
+The outward tangents make angles of magnitude strictly between zero
+and \(\pi/2\) from the horizontal, with positive sign on the upper arm
+and negative on the lower arm. Check the endpoints using
+\(-\sin(\psi-iD)<w_i d_i<\cos(\psi-iD)\).
+Thus the arcs are disjoint away from their junctions.
+
+\heading{16}{Attainment and the finite checks}
+Join the junctions by a straight segment or, in the symmetric curved case,
+by the minor arc from \((-u,v)\) to \((u,v)\) of signed curvature \(2t\),
+positive for a left turn. The latter lies inside the unit disk since
+\(u<.25,\ |v|<.13,\ |t|<.29\), and its horizontal coordinate is monotone.
+Both choices fit between the wall arms by Section 15.
+
+By direct integration the signed caps in Section 8 satisfy
+\(\gamma_i=-i\,\partial_w F_w(d_i)|_{w=p-it}\), \(i=\pm1\).
+For the oriented curved link its signed cap is \(A_0=-\partial_t F_{2t}(u)\).
+Then (1) and mirror symmetry give
+\[
+ \Ph_p=G-\gamma_++\gamma_-=a-a_j,\qquad
+ \Ph_t=H+\gamma_++\gamma_--A_0=-B_1 .
+\]
+Both vanish. For straight models one has \(G=2h d^2\),
+which is exactly the sum of the two cap gains, and horizontal reflection
+bisects the remaining area. Thus all areas are \(a\).
+The equalities in the action estimates now give precisely the lengths
+on page one. The constructions and lower bound prove the polygon theorem.
+\closer
+
+\lead{Checks.} Run these files in the \src{checks} directory with
+standard Python 3.9 or later.
+\begin{verbatim}
+python3 four_reduction.py
+python3 four_ear_local.py
+python3 four_ear.py
+python3 four_roots.py
+python3 four_link.py
+\end{verbatim}
+The first file checks the cut profile and reductions, including the 558
+lists of convex bodies in \src{four-bodies.json}. The bodies have integer
+coordinates in millionths. Verify vertex pairs, use shoelace areas and
+round the square roots down, or up for the loss term.
+The intervals in \src{four\_common.py} and \src{six\_local.py} round
+outwards to multiples of \(10^{-44}\). The angle functions use Taylor
+series, with argument reduction for sine and cosine. For example
+\[
+ -f_0''(z)=\sum_{k\ge0}\frac{(2k+1)\binom{2k}k}{4^k(2k+3)}z^{2k}.
+\]
+Bound the tail by the geometric series, since coefficients are at most
+one. The script for the roots uses automatic differentiation.
+For the link we try a short list of slopes, including \(A=1,B=-2t\).
+The next page details the lower precision used only for the global ear test.
+
+\heading{17}{Rounding and the disk limit}
+\lead{Global ear check.} In \src{four\_ear.py} use \(R=10^{12}\)
+and integer units \(1/R\). Floating point proposes the two weights only.
+The stored trigonometric values and endpoint constants have error at most
+\(2/R\). To enclose a distance or the projection at intermediate angles,
+use the endpoint values with an allowance \((\lfloor RV l^2/8\rfloor+40)/R\) for angular
+width \(l\) and \(V\) from Section 10. The pure angular second derivative
+has magnitude at most \(V\), and at each endpoint the functions are affine
+in \(X,Y\). The masks for local boxes use monotonicity of \(X_0\)
+in \(\psi\) and, at a fixed angle, its monotonicity in \(b\).
+Evaluate \(F_r(d)\) by rounding the loss series of
+\cite[Section 15]{six} upwards, checking \((rd)^2\le.7\).
+Rounding errors that could raise the lower bound are covered by
+\(10^{-8}\) per test. The one-sided series estimate can lose more.
+For instance the distance error at a vertex is below \(8/R\), and
+\(|\partial_dF_r|\le1\). The projection and two polynomial coefficients
+in (6) have errors below \(100/R\) each by expanding the products with
+\(|X|,|Y|\le1.24\). The same direct bound covers the integer divisions
+in the interpolation correction. These errors total less than \(1000/R\).
+
+\lead{Disk corollary.} Let \(\psi_0\) be the unique root in
+\((.848,.852)\) of \(y=-S X_0+d\tan(\beta/2)=0\) at \(b=1\).
+The least full perimeter sum for four equal regions in the unit disk is
+\[
+ \boxed{P_4=2\pi+4E(\psi_0,1)=14.1745912417\ldots .}
+\]
+For the proof take even \(m\to\infty\) with inradius one.
+A constant-Jacobian map sends each sector of the unit disk to the
+triangle on its corresponding polygon side. With \(n=e_\eta\) the normal,
+\[
+ \rho e_{\eta+\theta}\longmapsto \rho(n+b\theta n^\perp),
+ \qquad -x\le\theta\le x .
+\]
+It agrees across sector edges. Its derivative in polar orthonormal bases
+has columns \(n+b\theta n^\perp,b n^\perp\), so its determinant is \(b\)
+and its Lipschitz constant tends to one, also globally by convexity.
+The inverse on each triangle has \(\rho=Z\cdot n\) and
+\(\theta=(Z\cdot n^\perp)/(b\rho)\), with bounded differential in
+orthonormal frames. Both maps extend continuously across the seams and
+origin. This bi-Lipschitz map preserves essential boundaries and equal
+areas. The area formula bounds image interface lengths by the forward
+Lipschitz constant times their lengths. Thus the disk optimum is at least the limit
+of the polygon optima. By Section 12 that limit is the displayed value.
+The straight model at \(b=1,\ \psi=\psi_0\) attains it. Its arcs start
+at zero wall offsets and stay in the disk, since
+\((1-r)^2+(.37r)^2\le1\) for \(0\le r\le d<1\). The wall integrals between
+endpoints are now the angles between them, so the same area check applies.
+\closer
+
+\heading{18}{Reproduction notes and references}
+The graph check enumerates nonnegative side gaps summing to \(m\), sorted
+within the two pairs. For each tuple it reconstructs all wall contacts
+and checks each pair of convex polygons on the four-cycle and on the
+edge joining the bridges. Subdivision of a wall at a corner does not
+affect these checks because the approximants have one label near each
+polygon vertex. A zero-length central link only removes a distance
+constraint. All of the tests for graphs, scalar estimates and continuous
+boxes are independent of the method used to discover the certificates.
+
+\lead{Evaluation.} For \(m\ge13\), bisection on \(E_\psi=0\) and its
+strict convexity give a short way to find \(i,j\). Check the two bracketing
+grid points and their immediate neighbors within the allowed interval.
+The proof covers ties. For \(m\ge61\) both bracketing points are always
+available. For small \(m\) one may simply evaluate the entire list.
+Newton iteration for the odd case is convenient for floating-point evaluation.
+The existence and isolation proof uses interval bounds independently
+of convergence of that iteration.
+
+\lead{Normalization.} If the polygon has side one, its inradius is
+\(1/(2\tan x)\), so the minimum perimeter sum is \(m+\LL/\tan x\).
+For the unit disk, the internal length counted once is
+\(2E(\psi_0,1)=3.9457029672\ldots\). Cox and Flikkema use total exterior
+length plus internal length, scaling each region to area one.
+
+\begingroup\small
+\renewcommand{\refname}{\large\color{deep}References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{cox} S.~J. Cox and E. Flikkema,
+\href{https://doi.org/10.37236/317}{The minimal perimeter for \(N\) confined
+deformable bubbles of equal area}. \emph{Electron. J. Combin.} 17 (2010),
+R45, Figure 1 and Table 1.
+\bibitem{four}\href{https://github.com/aishvar/square-partition}{The least
+perimeter of four equal-area regions in a square}. Research note, 2026.
+\bibitem{pol} Companion note, \emph{Equal areas in polygons}. Sections 1--2
+give the cut profile, and Section 5 gives polygonal approximation with
+exact area correction.
+\bibitem{third} Companion note, \emph{Three equal areas in a regular polygon}.
+Sections 3--4 introduce the rotating frame and wall cap convention.
+\bibitem{sq} Companion note, \emph{Three and five equal areas in a square}.
+Sections 2--4 and 6 give merging, the boundary tree, the curve action
+and the convex-body comparison.
+\bibitem{hex} Companion note, \emph{Seven equal areas in a regular hexagon}.
+Section 1 gives a convenient cap estimate for the discarded pieces.
+\bibitem{six} Companion note, \emph{Six equal areas in a square}.
+Section 15 gives the series and its integer lower bound.
+\end{thebibliography}
+\endgroup
+\end{document}
+

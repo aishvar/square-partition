@@ -1,0 +1,289 @@
+\documentclass[11pt,letterpaper]{article}
+\newcommand{\runningtitle}{SEVEN REGIONS IN A REGULAR HEXAGON}
+\input{proofstyle}
+\hypersetup{pdftitle={Seven equal areas in a regular hexagon},
+ pdfsubject={The central hexagon, a finite proof of sharpness and uniqueness}}
+\newcommand{\Ls}{L_*}
+\newcommand{\Om}{\Omega}
+\newcommand{\pe}{\operatorname{per}}
+\begin{document}
+\opening{RESEARCH DRAFT}{Seven equal areas in a regular hexagon}
+\lead{Theorem.} For a regular hexagon of side length one partitioned into
+seven measurable regions of equal area, the minimum sum of full perimeters is
+\[
+ \boxed{P_7=6+6\sqrt3=16.392304845413\ldots .}
+\]
+For side length \(s_0\), multiply this answer by \(s_0\). The model is unique
+up to symmetries, labels and null sets. We allow disconnected regions
+and use De Giorgi perimeter. The proof uses a finite arithmetic check.
+
+\fig{.89}{hexagon.pdf}
+
+\lead{Why the expression is simple.} Inside a regular hexagon of inradius
+\(r\), place a concentric regular hexagon of one seventh its area, rotated by
+\(30^\circ\). Its tips lie on the rays to the wall midpoints. Join each tip
+to the corresponding midpoint. Each of the other six regions has one seventh
+the area by rotational symmetry. The inner hexagon's side equals its
+circumradius \(t\). Thus the length of the interfaces counted once is
+\[
+ \Ls=6t+6(r-t)=6r.
+\]
+The choice of \(t\) fixes the areas, but cancels out of this length.
+For side one we have \(r=\sqrt3/2\). Adding the exterior once and the internal
+length twice gives the claimed value. This is the seven-cell numerical
+configuration in Cox and Flikkema \cite{cox}, with a different convention
+for counting interfaces.
+
+\lead{Proof strategy.} After reducing to connected regions we show at least
+six labels reach a wall. Only three cyclic words remain possible. Convex
+polygons give strict bounds for the competing contact patterns. For the
+last pattern the seven vectors on the right give both sharpness and rigidity.
+
+\lead{Scale.} In the proof scale the outer hexagon to area seven. Then
+\[
+ r=\sqrt{\frac7{2\sqrt3}},\qquad s=\frac{2r}{\sqrt3},\qquad
+ \Ls=6r=8.529134417858\ldots<T=8.5292.
+\]
+Write \(p(E)\) for perimeter inside the hexagon. Assume \(L=\frac12\sum p(E_i)\le T\).
+All numerical cutoffs are rational.
+
+\smallnote{AI-assisted research draft. The arguments have not undergone human
+peer review or formal verification. The finite check is described in Section 3.}
+
+\heading{1}{Perimeter budget and wall contacts}
+Use polygonal partitions with exact unit areas, a single label near each
+corner and a conforming triangulation, by \cite[Section 5]{pol}. Put
+\[
+ b=\sqrt{4\pi/3},\qquad w=\sqrt{2\pi},\qquad c=2\sqrt\pi.
+\]
+For a region whose smaller side has area \(u\le7/2\), the convex polygon
+profile \cite[Sections 1--2]{pol} gives
+\[
+ p(E)\ge I(u)=\min\{b\sqrt u,\ \sqrt{(2\pi/3)(u+7/6)},\ 2r\}.
+\]
+The three candidates come from walls one, two and three steps apart.
+In particular \(I(u)=b\sqrt u\) for \(u\le1\). For a region of area \(v\)
+touching at most one wall in positive length, \(p(E)\ge w\sqrt v\)
+by reflection. With no wall interval the bound is \(c\sqrt v\).
+
+\lead{Largest pieces.} Retain a largest edge-connected piece of each label
+\(i\), of area \(m_i\). Let \(d_i=1-\sqrt{m_i}\) and let \(y_i\) be the
+sum of square roots of the areas of all discarded pieces of that label.
+Write \(D=\sum_i d_i\), \(Y=\sum_i y_i\). Full planar isoperimetry gives
+\[
+ Y-D\le (3s+T)/\sqrt\pi-7<.591,\qquad y_i\ge(1+\sqrt2)d_i.
+\]
+The second bound follows by the cap argument of \cite[Section 1]{pent}.
+In detail, each component has area at most \(m_i\). Concavity minimizes
+the sum of roots by filling the cap repeatedly with at most one remainder.
+At \(m_i=1/j\) this lower bound on \(y_i\) is
+\((1+\sqrt j)d_i\) for \(j\ge2\), and at \(m_i=1\) both vanish.
+It is concave in \(d_i\) between these values.
+
+We will use \(D<.32\). Each \(d_i<.32\), since capping the pieces at
+\(.68^2\) would give \(y_i-d_i\ge2(.68)+\sqrt{1-2(.68)^2}-1>.634\).
+Put \(z=1-1/\sqrt2\). The same argument gives \(y_i-d_i\ge f(d_i)\), where
+\[
+ f(d)=\begin{cases}
+ \sqrt{2d-d^2}-d,&0\le d\le z,\\
+ 1-2d+\sqrt{1-2(1-d)^2},&z\le d\le .32 .
+ \end{cases}
+\]
+Each branch is increasing and concave, by differentiation. If \(D\ge.32\),
+first decrease entries to sum to \(.32\). Within the branch intervals
+move pairs to endpoints until at most one entry is interior, without
+increasing \(\sum f\). The minimum is at least
+\(\min(f(.32),f(z)+f(.32-z))>.618\), a contradiction.
+
+\lead{Merging.} Group the discarded pieces by edge connectivity regardless
+of label, giving each group to the retained neighbor with greatest contact
+length. As in \cite[Section 1]{pent}, every group has such a neighbor and
+the new regions \(G_i\) are edge-connected. Each discarded piece has area
+at most half. All interfaces between them disappear and at least a seventh
+of the discarded-to-retained contact disappears. Hence
+\[
+ |G_i|\ge (1-d_i)^2,\qquad L-L_G\ge bY/7\ge .70D .
+\]
+
+\heading{2}{Only three cyclic words are needed}
+\lead{Which walls are touched?} For each merged region put \(t_i=b,w,c\)
+according as it has intervals on at least two walls, on one, or on none.
+These are also lower-bound coefficients for its original retained piece.
+All discarded pieces have coefficient at least \(b\). Therefore
+\[
+ 2L\ge\sum_i t_i(1-d_i)+bY\ge\sum_i t_i.
+\]
+Here \(b(1+\sqrt2)>c\). Since \(5b+2c>2T\), at least six labels reach a
+wall. With six, at most two labels meet only one wall, by \(3b+3w+c>2T\).
+With seven, at most five do, by \(b+6w>2T\).
+
+\lead{Repetitions.} Record the cyclic runs of the wall labels. As in
+\cite[Section 3]{sq}, extend wall labels to a thin outer collar by dilation.
+Use the contact graph including these extra adjacencies. Continue to use
+the original areas and lengths. If \(i\) has several runs, labels in two
+different gaps between its runs lie in different components after deleting
+\(i\). Otherwise a path through the other labels and a path inside \(i\)
+would be disjoint crosscuts with alternating endpoints. The paths may
+traverse shared edge interiors and avoid all subdivision vertices.
+
+Split the other six labels into nonempty groups \(U,V\) with no edge between
+them. Write \(p(U)\) for the relative perimeter of their merged union
+and similarly for \(V\). Then
+\(p(G_i)=p(U)+p(V)\). Each union of \(k\le3\) labels, or its complement,
+has smaller area at least \(k-2D\). For \(k=1\) use \((1-D)^2\).
+Set
+\[
+ J_1=.68b,\quad J_2=I(1.36),\quad J_3=I(2.36),\quad
+ \lambda=.32(b-1.40).
+\]
+Any repeated label has \(p(G_i)\ge J_1+J_2\). For a split of sizes
+\(2+4\) or \(3+3\) the bound improves to \(J_2+J_3\).
+Using \(p(G_j)\ge b(1-d_j)\) on the remaining regions, and adding twice
+the merging saving gives two contradictions.
+\[
+ \begin{array}{ll}
+ \text{two repeated labels}&2L\ge5b+2(J_1+J_2)-\lambda>17.41,\\
+ \text{a split with both sizes at least two}&
+ 2L\ge6b+J_2+J_3-\lambda>17.09 .
+ \end{array}
+\]
+Thus a repeated label occurs exactly twice, since three or more nonempty
+gaps permit a split with both sizes at least two. Only \(1+5\) remains.
+
+\lead{The singleton.} Let \(U=\{u\}\), so \(p(G_i)\ge p(G_u)+J_2\).
+For \(j\ne i\) put \(\Delta_j=t_j-b\). We have \(p(G_j)\ge t_j(1-d_j)\)
+by the one-wall and no-wall estimates or the profile. Then
+\[
+ 2L\ge6b+J_1+J_2-\lambda+\sum_{j\ne i}\Delta_j .
+\]
+Indeed \(\Delta_j\le c-b<b\) and \(D<.32\) give
+\[
+ p(G_u)-J_1-\sum_{j\ne i}\Delta_jd_j
+ \ge b(.32-d_u)-\sum_{j\ne i,u}\Delta_j d_j+\Delta_u(1-2d_u)\ge0.
+\]
+If there is an interior label or at least three other
+one-wall labels, the right side is at least
+\(6b+J_1+J_2-\lambda+\min(c-b,3(w-b))>17.14\).
+Thus all seven labels occur and at most two of the six others touch only one wall.
+
+\heading{3}{The finite computation}
+After relabeling and choosing the start and direction, the possible words
+are as follows. In the last case label 1 is the singleton in Section 2.
+\begin{center}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Word & One-wall limit & Graphs & Placements & Tests\\ \midrule
+\(012345\) & 2 & 84 & 1,086 & 1,306\\
+\(0123456\) & 5 & 42 & 5,502 & 2,770\\
+\(01023456\) & 2 among labels 1--6 & 14 & 2,148 & 2,538\\ \bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Enumerating graphs.} Include the cycle of consecutive wall labels.
+With a repeated 0, delete 1 temporarily and use the order \(0,2,3,4,5,6\).
+The edge \(01\) is then the only edge to restore. For each order include
+any subset of the remaining boundary chords. With an interior label
+also allow any spokes to it. Reject two edges with alternating endpoints
+on four distinct boundary labels. Also reject a chord alternating with
+a path of two spokes on four distinct boundary labels. Both tests follow
+from disjoint crosscuts, since the corresponding label groups are connected
+and disjoint. Only inclusion-maximal surviving graphs need testing.
+A certificate for any such graph works for all its subgraphs.
+
+\lead{Placing corners.} Start the traversal in each possible run and repeat
+that run at the end. Place the five intervening corners at nondecreasing
+run indices. Include both endpoint runs on each wall. Single-label corner
+neighborhoods persist after merging. The placements count distinct wall
+sets after the one-wall tests. For symmetry reduction encode each label by
+its six wall bits. Minimize the sorted list of codes over the twelve
+hexagon symmetries. Among all orderings realizing it, take the least
+adjacency mask in the lexicographic list of unordered pairs, with pair
+\(01\) the low bit. Count each resulting pair of codes and mask once.
+
+\lead{Verifying the lower bounds.} Give label \(i\) a convex body \(K_i\),
+with \(p_i=\sqrt{|K_i|}\) and support \(h_i\). For each adjacent pair
+require all cross-distances at most one. Write \(F_j\) for the set of
+wall labels on side \(j\) with outer normal \(n_j\). As in \cite[Section 1]{pent},
+summing the full Wulff inequalities and using the merging saving gives
+\begin{align*}
+ L&\ge 2\sum p_i-s\sum_{j=0}^5\max_{i\in F_j}h_i(n_j)
+                +(.70-2\max p_i)D\\
+ &\ge 2\sum p_i-s\sum_{j=0}^5\max_{i\in F_j}h_i(n_j)
+                -.64(\max p_i-.35)_+ .
+\end{align*}
+The command \src{python3 checks/hexagon.py} enumerates all 6,614 patterns up to symmetry.
+The witnesses in \src{hexagon-bodies.json} cover 6,613 of them with least rounded bound
+\(8.590369>T\). Each record supplies the seven codes, the mask and seven
+vertex lists in millionths. The checker verifies convex order and all
+vertex-pair distances. It rounds each \(p_i\) down by integer square root
+of shoelace area, safe by monotonicity of the full expression. It bounds
+signed wall costs upward using radical intervals for \(s n_j\) on a
+\(10^{-14}\) grid and rounds the penalty up. It also checks all scalar margins.
+
+\heading{4}{The wheel and equality}
+\lead{The remaining test.} Label corner \(i\) between walls \(i-1,i\) modulo
+six and use label 6 in the center. The remaining maximal pattern consists
+of the six corner adjacencies \(i,i+1\), all six spokes \(i,6\), and
+\(F_j=\{j,j+1\}\). The following bound works also if some edges are missing.
+Let \(u_i\) point from the origin to corner \(i\), with unit length.
+Take point bodies \(K_i=\{v_i\}\) with \(v_i=-u_i\), and \(v_6=0\).
+Adjacent vectors have distance one and both supports on each wall
+equal \(-\sqrt3/2\). Consequently
+\[
+ L\ge 6s\,\frac{\sqrt3}{2}+.70D=6r+.70D .
+\]
+Together with the construction this proves sharpness.
+
+\lead{Passing to equality.} For a minimizing partition take exact polygonal
+approximants with lengths tending to \(\Ls\). Eventually the wheel is the
+only possible test and \(D\to0\). Pass to a subsequence fixing the labels
+and symmetry. Merging changes at most \(2D\) area, so the merged partitions
+have the same limit in measure. Lower semicontinuity forces their lengths
+to converge to \(\Ls\). Thus the wall and interface restrictions hold
+in the limit, by the pair-measure argument of \cite[Section 11]{sq}.
+Indeed, including the exterior label, the weak limits of the pair measures
+sum at each label to its perimeter measure by lower semicontinuity and
+total mass convergence. Only two phases meet almost everywhere, identifying
+each pair measure. The point-body inequality is now an equality. Its
+edge inequality forces \(\nu_i=v_i-v_j\) at almost every point of the
+interface with \(j\), where \(\nu_i\) points out of \(i\).
+
+\lead{Identifying the partition.} Put \(V=v_i\) on region \(i\).
+In the open hexagon \(DV=-\nu_i\otimes\nu_i\) times length on the
+interfaces. In particular \(DV\) is symmetric negative semidefinite.
+It follows that \(V\) is the gradient of a concave Lipschitz function
+\(\phi\). Indeed, mollify \(V\) on convex inner hexagons. The smooth
+fields have symmetric derivative and hence potentials, obtained by
+integrating from the origin. Their Hessians are negative semidefinite.
+Normalize the potentials at zero and take a locally uniform subsequential
+limit using the uniform Lipschitz bound. Its gradient is \(V\) distributionally.
+
+At a differentiability point with gradient \(v_i\) there is a supporting
+plane from above, \(v_i\cdot X+c_i\). Two such planes with the same slope
+have the same constant by testing them at the two contact points. Each
+gradient occurs on area one. Thus almost everywhere, the assigned vector
+minimizes \(v_i\cdot X+c_i\) over \(i\). Compare with the model on page one.
+It also minimizes affine functions of the same slopes, with the constants
+\(c_i^0=(\sqrt3/2)t\) at the corners and \(c_6^0=0\) in the center.
+These inequalities give precisely its six sectors outside the central hexagon.
+
+For any such minimizing assignment, the integral of \(V(X)\cdot X\)
+is least among assignments of these seven vectors with equal areas.
+Indeed, adding the corresponding constants changes every integral by
+the same \(\sum_i c_i\). Both the actual and model assignments therefore
+give the same integral. The model's pointwise minimum must hold almost
+everywhere for both, and ties occur only on finitely many lines.
+This proves uniqueness. \closer
+
+\begingroup\footnotesize
+\renewcommand{\refname}{\normalsize\color{deep}References}
+\begin{thebibliography}{4}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{cox} S.~J. Cox and E. Flikkema.
+\href{https://doi.org/10.37236/317}{The minimal perimeter for \(N\) confined deformable bubbles of equal area}.
+\emph{Electron. J. Combin.} \textbf{17} (2010), R45, Section 3.4 and Table 1.
+\bibitem{pol} Companion note, \emph{Equal areas in polygons}, Sections 1--2 and 5.
+\bibitem{pent} Companion note, \emph{Six equal areas in a regular pentagon}, Section 1.
+\bibitem{sq} Companion note, \emph{Three and five equal areas in a square}, Sections 3 and 11.
+\end{thebibliography}\endgroup
+\end{document}

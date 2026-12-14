@@ -1,0 +1,530 @@
+\documentclass[11pt,letterpaper]{article}
+\newcommand{\runningtitle}{EIGHT REGIONS \enspace/\enspace THE SEVEN-CONTACT WHEEL}
+\input{proofstyle}
+\hypersetup{pdftitle={Eight equal areas in regular polygons. The seven-contact wheel},
+ pdfsubject={Optimality, equal areas and the order of the boundary contacts}}
+\newcommand{\Ls}{L_\star}
+\newcommand{\Ja}{\mathcal J}
+\newcommand{\scal}{\sigma}
+\newcommand{\score}{\mathcal C}
+\begin{document}
+\opening{RESEARCH DRAFT}{Eight equal areas in regular polygons\\The seven-contact wheel}
+\lead{Theorem.} Let \(m\ge5\) and let the regular \(m\)-gon have side
+length \(s\), perimeter \(p=ms\), inradius \(r_0=s/(2\tan(\pi/m))\)
+and area \(A=pr_0/2\). Divide it into eight measurable regions of
+equal area, allowing disconnected pieces. The least sum of full
+De Giorgi perimeters is
+\[
+                 \boxed{P_{m,8}(s)=p+2r_0\Ls .}
+\]
+Here \(\Ls\) is the internal length at inradius one given by Section 1.
+The minimizer is unique up to symmetries, labels and null sets.
+
+\fig{.97}{eight-gallery.pdf}
+\smallnote{The seven numbers count corners in the outer pieces starting
+at the bottom contact and moving counterclockwise. The yellow region
+has one eighth of the area in each example.}
+
+\lead{Where the arms end.} The central region has seven neighbors.
+Their corner counts in cyclic order are
+\[
+ g_i=\left\lfloor\frac{(i+1)m}7\right\rfloor
+       -\left\lfloor\frac{im}7\right\rfloor,\qquad 0\le i<7 . \tag{1}
+\]
+For \(7\mid m\), seven straight arms reach side midpoints and seven
+congruent circular arcs bow toward the center. Put
+\(b=(\cot(\pi/7)-\sqrt3)/4\). Then
+\[
+         \boxed{P_{m,8}(s)=p+14r_0-4\sqrt{7(b-\pi/42)}\sqrt{A/8}.}
+\]
+At \(m=5,6\) the reduction in \cite{red} leaves five additional
+patterns. The companion proof \cite{small} excludes all five.
+
+\smallnote{AI-assisted research draft with interval certificates.
+No human peer review or formal verification has taken place.}
+
+\heading{1}{The critical equations and construction}
+Put \(x=\pi/m,\ t=2x,\ S=\sqrt{\tan x/x}\) and use \(\sigma=1\)
+for the finite systems, \(\sigma=S\) for the continuous families.
+Choose either scale for the explicit symmetric construction.
+The inradius, target area, normal gaps and normals in these variables are
+\[
+ r=1/\sigma,\quad a=\pi S^2/(8\sigma^2),\quad
+ \theta_i=tg_i,\quad \psi_i=\sum_{j<i}\theta_j,\quad N_i=(\cos\psi_i,\sin\psi_i).
+\]
+Use indices modulo seven and write \(j=i+1\). Let \(\Ja\) be rotation
+by \(\pi/2\) and \(X\times Z=(\Ja X)\cdot Z\).
+For fourteen coordinates \((D_i,u_i)\) and seven prices \(p_i\) put
+\[
+ \begin{aligned}
+ X_i&=(r-D_i)N_i+u_i\Ja N_i,& e_i&=|X_j-X_i|/2,\\
+ T_i&=p_{i-1}-p_i,& F_q(d)&=\int_0^d\sqrt{1-q^2s^2}\,ds ,\\
+ G_i&=a-g_i\tan x/\sigma^2+
+     \big((r+D_i)u_i-(r+D_j)u_j+X_i\times X_j\big)/2 .&&
+ \end{aligned}
+\]
+Form the action and solve the twenty-one equations
+\[
+ \Phi=\sum_i\left[F_{T_i}(D_i)+2F_{p_i}(e_i)+p_iG_i\right],\qquad
+        \boxed{\nabla_{D,u,p}\Phi=0,\quad \Ls=\sigma\Phi^*.} \tag{2}
+\]
+For \(7\nmid m\) the star denotes the unique root in the box of
+Section 4 or 6.
+Use the constants \(P,\rho,a_0\) of \cite{angles} throughout.
+When \(7\mid m\), take
+\(D_i=(1-S\rho)/\sigma,\ u_i=0,\ p_i=P\sigma/S\),
+giving \(\Ls=7-2SPa_0\).
+
+\lead{Drawing the minimizer.} In the starred data draw arm \(i\) from
+\[
+ H_i=rN_i+\left(u_i+\frac{T_iD_i^2}{1+\sqrt{1-T_i^2D_i^2}}\right)\Ja N_i
+\]
+to \(X_i\), starting with tangent \(-N_i\) and curvature \(T_i\).
+Draw the short arc of curvature \(p_i\) from \(X_j\) to \(X_i\).
+Positive curvature turns counterclockwise. The signed turns are
+\(\arcsin(T_iD_i)\) and \(2\arcsin(p_i e_i)\). Use a segment at zero
+curvature. Multiply coordinates by \(r_0\sigma\).
+The signed areas of \cite[Section 1]{angles} on these paths are
+\(-\partial_{T_i}F_{T_i}(D_i)\) and \(-2\partial_{p_i}F_{p_i}(e_i)\).
+Thus \(\Phi_{p_i}=a-a_i'\) for outer area \(a_i'\). The geometry
+tests below give side fit and separation. All areas agree and the
+curve equalities give internal length \(\Phi^*\) in the chosen scale.
+
+\heading{2}{Selecting the boundary order}
+By exact polygonal density \cite[Section 5]{pol}, it suffices to
+bound polygonal partitions with a single label near each corner.
+Use \(L\) for the competing internal length at inradius one.
+The constructions below lie strictly below the cutoffs of \cite{red},
+so we need only consider lengths below those cutoffs. Apply that
+reduction and, at \(m=5,6\), the exclusions of \cite{small}.
+The comparisons below require only the wheel outcome.
+
+\lead{Five through fifteen sides.} The seventeen orders in
+\cite[Section 6]{red} comprise (1) and one alternative each at
+\(m=9,10,11,12,13,15\). Section 4 gives critical lengths below the
+cutoff for (1) and above the cutoff for each alternative, using the
+same scale when comparing. This handles the alternatives with a
+different multiset of corner counts as well.
+
+\lead{At least sixteen sides.} If \(7\mid m\) the spacing theorem
+\cite{angles} gives the result with the explicit construction.
+Otherwise write \(m=7l+j,\ 1\le j\le6\), and put
+\[
+       \score(L)=\frac{(L-7)/S+2Pa_0}{t^2},\qquad
+       Q_j=j(7-j)/7 .
+\]
+The interval checks of Sections 4--6 give the following strict bounds
+on the scores of the stationary values for all orders of \(l,l+1\).
+\begin{center}
+\begin{tabular}{@{}rccc@{}}
+\toprule
+\(j\)&Orders up to symmetry&Order (1)&All alternatives\\\midrule
+\(1,6\)&1&\((.19,.196)\)&none\\
+\(2,5\)&3&\((.20,.213)\)&\((.28,.66)\)\\
+\(3,4\)&4&\((.20,.213)\)&\((.28,.66)\)\\\bottomrule
+\end{tabular}
+\end{center}
+Only the first order must yield a drawing. An alternative root is used
+just to center a lower bound. The equation still makes sense with arm
+ends on the extensions of sides.
+
+Write \(C_j\) for the upper endpoint of the third column. To prove
+minimality we may restrict to competitors with \(\score(L)<C_j\).
+This is the length hypothesis in \cite[Section 5]{angles}, since the
+internal length there is \(L/S\). Thus only the table orders occur.
+Also
+\[
+ \sum_i\big((\sigma D_i-1+S\rho)^2+\sigma^2u_i^2\big)
+           < S^2t^2(C_j-.069Q_j)/.036 <4S^2t^2 . \tag{3}
+\]
+We now prove that every such partition costs at least the stationary
+value of its order.
+
+\heading{3}{The comparison on each pair of junctions}
+Use the scale of Section 1. The allowed price intervals are
+\([-.50,1.60]\) at 5, \([-.70,1.70]\) at 6 and \([-.80,1.80]\)
+otherwise. For \(m\ge16,\ \sigma=1\) translating prices into the
+scale of area \(\pi\) multiplies them by \(S\). Since \(2.6S<2.82\),
+the surplus budget of \cite[Section 6]{red} applies throughout.
+For \(j=i+1\) put
+\[
+ \begin{aligned}
+ \lambda_i&=(p_{i-1}^*+p_i^*)/2-\nu(D_i-D_i^*),\\
+ w_i&=(D_i,u_i,D_j,u_j),\qquad \Delta w_i=w_i-w_i^*,\\
+ f_i(w_i,q)&=\tfrac12 F_{2(\lambda_i-q)}(D_i)
+        +\tfrac12 F_{2(q-\lambda_j)}(D_j)+2F_q(e_i)+qG_i .
+ \end{aligned}
+\]
+The slope \(\nu\) is given in Sections 4 and 7. Choose \(q_i\) in
+the indicated interval. Require the absolute product of each
+coefficient with the path length to be at most 2.08 and with the wall
+distance or half chord to be at most .83. Set \(p_i=q_i\) in (2). The two coefficients
+on each arm average to \(T_i\). The signed area identities yield
+\[
+ L\ge\sigma\Phi+.002Y\ge\sigma\sum_i f_i(w_i,q_i)+.002Y . \tag{4}
+\]
+Here \(Y\) is as in \cite{red}. The last inequality follows from
+concavity of the primitive in its coefficient.
+
+At the starred data the two coefficients on each arm coincide.
+The difference between \(\Phi\) and the sum therefore vanishes to
+first order, including derivatives through the \(\lambda_i\).
+In particular \(f_{i,q}^*=0\) and the linear parts in \(w_i\) sum
+to zero by (2). For polynomials \(V_i\) with no constant or linear
+terms, write \(a_i=(D_i-D_i^*,u_i-u_i^*)\). We find prices so that
+\[
+ E_i=f_i(w_i,q_i)-f_i^*-\nabla_w f_i^*\cdot\Delta w_i+
+                V_i(a_i)-V_j(a_j)\ge0 , \tag{5}
+\]
+strictly for \(w_i\ne w_i^*\). The two potentials at a junction cancel.
+For arm and link lengths \(\ell_i,\ell_i'\), with signed areas
+\(\gamma_i,\eta_i\) of \cite[Section 1]{angles} in this scale, the
+fourteen nonnegative deficits \(B_k\) before averaging are
+\(\ell_i-T_i\gamma_i-F_{T_i}(D_i)\) and
+\(\ell_i'-p_i\eta_i-2F_{p_i}(e_i)\). Keeping these in (4) gives
+\[
+ L-\sigma\Phi^*\ge\sigma\left(\sum_i E_i+\sum_{k=1}^{14} B_k\right)+.002Y .
+\]
+
+
+\heading{4}{The 272 finite systems}
+For \(5\le m\le15\) take the seventeen orders of Section 2. For
+\(16\le m\le125\) omit multiples of seven and take all orders in the
+table. For those larger \(m\), form all binary words of length seven
+with \(j\) ones. Reduce each to its least rotation or reversed rotation.
+Sort the distinct words in decreasing lexicographic order and add
+\(l\) to each entry. The first is (1), as checked for the six residues.
+
+Each key of \src{eight-starts.json} gives \(m\) followed by \src{a},
+\src{b}, \src{c} or \src{d} in this order, with \src{a} always for (1).
+Take \(\sigma=1\). The first list in a record gives a center in
+millionths with coordinates
+\((D_0,u_0,\ldots,D_6,u_6,p_0,\ldots,p_6)\).
+Take radius \(10^{-5}\) in every coordinate. At \(m=7,14\)
+the explicit symmetric root lies strictly in this box by direct
+interval substitution.
+
+\lead{The root.} Use interval differentiation on the grid of step
+\(10^{-44}\) as in \cite[Sections 4--5]{seven}. Take four midpoint
+Newton steps. To propose inverse matrices use Gauss--Jordan elimination
+on grid midpoints with largest absolute available pivot, rounding
+quotients and the products in row subtractions down on the same grid.
+With the fixed proposed inverse \(B\) at the last center, the map
+\(z\mapsto z-B\nabla\Phi(z)\) has maximum row-sum derivative norm below
+\(1/2\) on the original box. Thus \(B\) is invertible. The final center
+displacement is below \(10^{-26}/4\). Its box of radius \(10^{-26}\)
+lies inside the original box and maps into itself. This proves existence
+and uniqueness and supplies the length comparisons.
+
+\lead{Drawings.} For order (1) test the seven wall offsets strictly
+inside the sides, in order when two lie on one side. Enclose each
+arc in its triangle of endpoints and tangent intersection, degenerating
+to a segment if straight. Test containment against the polygon
+supports. Test all 91 pairs for separation as in \cite[Section 4]{seven},
+allowing the shared junction of incident arcs.
+
+\lead{The local inequality.} Through 15 sides take \(\nu=1.30\).
+The second list gives the coefficients of \(V_i(a,b)\) in thousandths
+for \(a^2,ab,b^2,a^3,a^2b,ab^2,b^3\).
+From 16 sides take \(\nu=1.25,\ V_i=1.05ab\), except at \src{16c}
+where \(\nu=1.30,\ V_i=.90ab\).
+On \(\|\Delta w_i\|_\infty\le.00005\) use the affine price with
+value \(p_i^*\) and slopes \(-f_{i,qw}^*/f_{i,qq}^*\) rounded to
+thousandths. The price and path tests pass and the interval Hessian
+pivots for (5) exceed .28.
+
+\heading{5}{The finite cover and the continuous families}
+\lead{Four-coordinate cover.} Let \(A,B\) be the arm and link caps of
+\cite[Section 6]{red}, using .90 and .82 for \(m\ge16\) since
+\(.89S<.90,\ .81S<.82\). Use \(0\le D\le A,\ |u|\le\sec x\) at both
+junctions, with the circumradius and link bounds. A wall endpoint lies
+within \(\tan x\) of its midpoint and the adjacent side also supports
+the polygon. Thus we may impose
+\[
+ D^2+(|u|-\tan x)_+^2\le A^2,\qquad
+ (1-D)\cos t+|u|\sin t\le1 .
+\]
+Use (3) on each pair when \(m\ge16\). Otherwise a redundant pair
+radius of 2.8 works since \(|D-1+S\rho|<1\) and \(\sec x<1.24\).
+
+Apply the interpolation in \cite[Sections 3--4]{angles} with a
+fixed price and supporting projection, bisecting a longest interval
+in the order of \(w_i\) for ties. For a half-weight arm put
+\(w=2(\lambda_i-q)\). The upper second derivative bound in \(D_i\)
+is \(\max(0,-w^2D_i+4\nu wD_i^2)\), by \(w'=-2\nu\). Use evenness
+for the other arm and check both products over whole intervals.
+Add the upper second derivatives of the potentials for each coordinate
+and use the positive parts for interpolation. Test all 16 vertices
+with the projected primitive extended linearly at negative distance.
+The projection is affine, so checking its product at vertices suffices.
+Check the true half chord separately up to \(B/2\).
+
+\lead{At least 126 sides.} For \(j\ne0\) set \(\sigma=S\). Take each
+of the sixteen orders of Section 2 and put
+\[
+ \alpha=2\pi/7,\quad c_i=g_i-m/7,\quad\theta_i=\alpha+c_i t,\quad
+ 0\le t\le.05,\quad .99989\le r\le1 .
+\]
+Use \(a=a_0=\pi/8\), replacing \(g_i\tan x/S^2\) by \(\theta_i/2\).
+Treat \(t,r\) as independent in this smooth action. Let \(z\) be the
+fourteen entries \((D_i-r+\rho,u_i)\) followed by the seven
+\(p_i-P\). Write \(F(z,t)=\nabla_z\Phi_r(z,t)\). By the reference
+calculation in \cite{angles} and \(\sum c_i=0\),
+\[
+ F(0,0)=0,\quad \Phi_r(0,0)=7r-2Pa_0,\quad
+ \partial_t\Phi_r(0,0)=0 .
+\]
+At \(r=1,z=t=0\) propose an inverse \(B\) of \(F_z\) as in Section 4.
+For vectors rounded to millionths take
+\[
+ y=\operatorname{round}(-BF_t),\qquad
+ b=\operatorname{round}(-B[t^2]F(ty,t)),\qquad z_c(t)=ty+t^2 b .
+\]
+
+\heading{6}{A weighted contraction for all sixteen families}
+Give the first fourteen coordinates weight one and the last seven
+weight four. With weights \(w_i\), use
+\(\|v\|_w=\max_i |v_i|/w_i\) and the induced matrix norm.
+Take for (2) the closed box
+\[
+                    \boxed{\|z-z_c(t)\|_w\le .001t .}
+\]
+Over each family verify the following with the ordinary row-sum norm
+on the middle matrix.
+\[
+ \|I-BF_z\|_w<.37,\quad \|F_z\|_\infty<13,\quad
+          \|BF(z_c(t),t)\|_w<.00048t\quad(t>0). \tag{6}
+\]
+Thus \(z\mapsto z-BF(z,t)\) contracts the box into itself since
+\(.00048+.37(.001)<.001\). The first bound implies invertibility
+of \(B\), so the unique fixed point solves the equations.
+
+Use 32 equal intervals in \(t\), always allowing the full range of
+\(r\). The first two bounds follow by interval differentiation on
+the boxes. For the last one and the score, use Taylor coefficients of
+\[
+                 R(t)=BF(z_c(t),t),\quad U(t)=\Phi_r(z_c(t),t).
+\]
+Use subscript \(i\) for coefficients at zero and \([3]\) for the
+third derivative divided by six over the intervals.
+Since \(R_0=0,\ U_1=0\), we have
+\[
+ \begin{aligned}
+ \|R(t)\|_w/t&\le\|R_1\|_w+.05\|R_2\|_w+.05^2\sup\|R_{[3]}\|_w,\\
+ |\score(S\Phi^*)-U_2|&\le .05\sup|U_{[3]}|
+                  +63(.001)^2\sup\|F_z\|_\infty .
+ \end{aligned}
+\]
+The score uses \(Sr=1\) at the desired parameters. Expand about
+the stationary root to obtain the last term. The symmetric Hessian
+has spectral norm at most its row-sum norm and \(\sum w_i^2=126\).
+The resulting enclosures pass the score tests of Section 2.
+
+As in \cite[Section 6]{seven}, put \(w=qD\) and
+\(h(w)=\int_0^1 wv^2/\sqrt{1-w^2v^2}\,dv\). Then
+\[
+ F_q(D)=D\big(\sqrt{1-w^2}+wh(w)\big),\quad
+                  \partial_q F_q(D)=-D^2h(w).
+\]
+For Taylor coefficients through order three the absolute coefficients
+of \(w\) are bounded by \(.2,2,2,2\). The polynomial majorant on
+radius .1 is .422. Omitting powers from 57 onward in the odd series
+for \(h\) costs at most \(10^3(.422)^{57}/(1-.422)<10^{-17}\)
+in each coefficient.
+
+
+\heading{7}{A uniform comparison near the regular heptagon}
+\lead{Drawing the first order.} On the six families of (1) verify
+\(D_i>0\) and wall offsets in Section 1 of magnitude below
+\(.498t<r\tan(t/2)\) for \(t>0\). Factor \(t\) out of \(u_i\) and
+\(T_i\) before this test. Except for the wall points all vertices
+of the fourteen tangent triangles lie inside the incircle.
+The separation tests of Section 4 pass throughout.
+
+\lead{Displacements.} For one sector put
+\(\Delta w_i=(a,b,f,g)\) in the order \(D_i,u_i,D_j,u_j\).
+For all sixteen families, the joint Euclidean norm of each pair of
+starred junction displacements from the symmetric configuration is
+below \(.5t\) for \(t>0\) by the interval tests. Hence (3) gives
+\(|\Delta w_i|\le2.5t\le.125\). Take
+\[
+       \nu=1,\qquad Q=-.6(a+f)+.4(b-g),\qquad
+       q=p_i^*+Q,\qquad V_i(a,b)=.65ab .
+\]
+The form \(Q\) has norm below 1.09, so \(|Q|<.14\).
+By evenness write both arm coefficients as \(2(\lambda-q)\).
+Their changes \(-2(a+Q)\), \(-2(f+Q)\) have norms below 1.84.
+
+Write \(W=X_j-X_i,\ n=W^*/|W^*|\), and put
+\[
+                l=n\cdot\Delta W/2,\qquad h=(\Ja n)\cdot\Delta W .
+\]
+Throughout the boxes the interval tests give
+\[
+ D_i^*<.63,\quad |T_i^*|<.05,\quad |p_i^*|<.50,\quad .16<e_i^*<.17 .
+\]
+Thus \(D_i\le1-\rho+2t<.72\) and \(0<e_i^*+l\le e_i<.26\),
+using \(|\Delta W|\le\sqrt2\,|\Delta w_i|\). The coefficients have
+magnitude below one and the relevant products with distances and
+half chords are below .21. These bounds imply the price and path
+tests of Section 3. Since \(\partial_DF_q(D)\ge.975\) on this range,
+\[
+ 2F_q(e_i)-2F_q(e_i^*+l)\ \ge\
+            \frac{.975h^2}{|W|+n\cdot W}\ \ge\ .93h^2 . \tag{7}
+\]
+Here \(|W|^2-(n\cdot W)^2=h^2\) and \(4e_i<1.04\).
+
+Expand \(\Delta G_i=G_1+G_2\) into linear and quadratic parts
+in \(\Delta w_i\). The remainder from \(qG_i\) after subtracting
+its full tangent including the price derivative is \(QG_1+qG_2\).
+The total price derivative of \(f_i\) at the reference vanishes.
+
+\heading{8}{A positive quadratic remainder}
+For \(F_s(D)=D\phi(sD)\), write \(z=sD\).
+On \(|z|\le.21\) the defining integral gives
+\[
+ |\phi'(z)|\le\frac{|z|}{3\sqrt{1-z^2}},\qquad
+ |\phi''(z)|/2\le\frac1{6(1-z^2)^{3/2}}<.18 .
+\]
+Take increments \(a,b\) of \(D,s\) with \(D+a\ge0\) and
+\(\max\{|sD|,|(s+b)(D+a)|\}\le.21\). After subtraction of the
+tangent at \(D,s\), the remainder is at least
+\[
+     \phi'(z)\big(sa^2+(2D+a)ab\big)
+            -.18(D+a)\big(sa+(D+a)b\big)^2 . \tag{8}
+\]
+Indeed the increment in \(z\) is \(sa+(D+a)b\). Expand in \(z\)
+before multiplying by \(D+a\). For the following bounds (8) is at
+least \(-A a^2-B b^2\).
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Term&\(\max|s|\)&\(\max D\)&\(\max(D+a)\)&\(A\)&\(B\)\\\midrule
+Arm&.05&.63&.72&.020&.080\\
+Projected link&.50&.17&.26&.090&.008\\\bottomrule
+\end{tabular}
+\end{center}
+Use \(2D+a=D+(D+a)\) to bound the absolute coefficient losses by
+substitution. Subtract the diagonal losses from \(A,B\). Both
+differences are positive, with four times their product exceeding
+the square of the mixed coefficient.
+
+In the notation \((a,b,f,g)\) of Section 7 apply (8) with weight
+\(1/2\) to the two arms and with weight two to the projected link.
+Together with (7) this bounds \(E_i\) from below by
+\[
+ \begin{aligned}
+   &.65(ab-fg)+QG_1+qG_2+.93h^2-.18l^2-.016Q^2\\
+   &\qquad -.010(a^2+f^2)-.16\big((a+Q)^2+(f+Q)^2\big).
+ \end{aligned}\tag{9}
+\]
+Treat \(q\) in \(qG_2\) as a parameter. Test \(p_i^*\pm.14\)
+by affine dependence. All other coefficients are enclosed on the
+same 32 intervals per family. At both endpoints the Hessian of (9)
+has interval elimination pivots above .46 for all seven gaps of every
+family. After subtracting \(.07I\) from the Hessian the pivots
+remain positive. Thus \(E_i\ge .035|\Delta w_i|^2\), completing the
+fixed-order comparison and the minimum calculation.
+
+\heading{9}{Rigidity and verification}
+\lead{Rigidity.} Approximate a minimizer in measure and length by
+exact polygonal partitions. At fixed \(m\) the strict cutoffs permit
+the reduction for all sufficiently late terms. Pass to a subsequence
+fixing labels, orientation and side choices. All alternative wheel
+orders are excluded by the strict comparisons.
+
+For \(7\mid m,\ m\ge16\), the spacing theorem forces convergence
+of the junctions and \(Y\to0\). In the first inequality of (4)
+use \(p_i=P,\ \sigma=S\) without splitting the arm prices.
+These coefficients pass the path tests and \(\sigma\Phi\to\Ls\).
+For the other cases (5) forces convergence to the starred junctions.
+Indeed the positive vertex bounds after allowances have a positive
+minimum over the finitely many globally accepted boxes. Eventually
+every sector uses a local price, so the Hessian bounds give the result.
+In the continuous test use (9). In all cases \(Y\to0\), so reassignment
+changes vanishing area, and the prices tend to their starred values.
+
+The fourteen nonnegative curve deficits tend to zero. Pass to
+uniformly convergent subsequences of the constant-speed paths with
+convergent lengths. The signed areas converge by integration by parts
+and bounded variation. Lower semicontinuity and the signed curve
+inequalities at the limit force equality without length loss.
+Thus the equality cases of \cite[Section 4]{sq} give exactly the
+minor arcs or straight segments of Section 1. Each ball compactly
+inside a face of this drawing eventually avoids all interfaces of
+the reassigned partitions. By connectivity the limiting label is
+constant almost everywhere on each face, and the equal areas force
+a bijection with the eight labels. This proves uniqueness. \closer
+
+\lead{Reproduction.} Run these from the directory containing the checks.
+\begin{verbatim}
+python3 checks/eight_reduction.py
+python3 checks/small_eight.py
+python3 checks/eight_angles.py
+python3 checks/eight_finite.py --jobs 3
+python3 checks/eight_many.py
+\end{verbatim}
+The first three verify the companion reductions. The fourth uses
+Python interval arithmetic and the C++20 vertex method of \cite{angles}.
+Floating point suggests the price and projection only. On 1,904
+sectors one run excluded 193,364 boxes, accepted 17,178,966 by
+vertices and included 163,097 in local boxes. The last program
+verifies (6), the drawings for (1), the Taylor scores and the
+quadratic comparisons on all sixteen families.
+
+\heading{10}{Examples and the disk limit}
+\lead{Side length one.} The values below are rounded down at ten
+decimal places. The corner counts proceed counterclockwise from a
+chosen side as in (1).
+\begin{center}
+\begin{tabular}{@{}rcc@{}}
+\toprule
+Sides&Corner counts&Minimum full perimeter sum\\\midrule
+7&\(1,1,1,1,1,1,1\)&20.7768404143\\
+8&\(1,1,1,1,1,1,2\)&24.3335750084\\
+9&\(1,1,1,2,1,1,2\)&27.5395021479\\
+10&\(1,1,2,1,2,1,2\)&30.7055317863\\
+11&\(1,2,1,2,1,2,2\)&33.8621575899\\
+12&\(1,2,2,1,2,2,2\)&37.0116072902\\
+13&\(1,2,2,2,2,2,2\)&40.1402311335\\
+14&\(2,2,2,2,2,2,2\)&43.1102401566\\
+15&\(2,2,2,2,2,2,3\)&46.4232028120\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Limit at inradius one.} The scores give
+\(\Ls=7-2Pa_0+O(m^{-2})\).
+The sum including the outer wall tends to
+\[
+             2\pi+14-\pi P/2=19.5776473439401124\ldots .
+\]
+This is the minimum for the unit disk. The sector maps of
+\cite[Section 17]{fourths} from the disk to the polygons have
+constant Jacobian and Lipschitz constants tending to one.
+Every disk competitor thus bounds the limiting polygon minimum
+from above along multiples of seven. The regular curved heptagon
+and seven radii extended to the circle attain this value by the
+calculation in \cite[Section 1]{angles}.
+
+\lead{Numerical evaluation.} In \src{perimeter.py} the function
+\src{eighth\_layout(m)} returns \(\Ls\), the corner counts and
+the twenty-one parameters at inradius one. Its iteration is separate
+from the certificates. The wheel agrees with the numerical disk
+candidate in \cite{cox}, who use area one per piece and count each
+interface once.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{red} Companion note, \emph{Eight equal areas in regular polygons. Wall and contact reduction}.
+\bibitem{small} Companion note, \emph{Eight equal areas in a regular pentagon or hexagon}.
+\bibitem{angles} Companion note, \emph{Eight equal areas in regular polygons. Spacing the seven contacts}.
+\bibitem{seven} Companion note, \emph{Seven equal areas in regular polygons with at least seven sides}.
+\bibitem{pol} Companion note, \emph{Equal areas in polygons}.
+\bibitem{sq} Companion note, \emph{Three and five equal areas in a square}.
+\bibitem{fourths} Companion note, \emph{Four equal areas in regular polygons}.
+\bibitem{cox} S. J. Cox and E. Flikkema. \href{https://doi.org/10.37236/317}{The minimal perimeter for \(N\) confined deformable bubbles of equal area}. \emph{Electron. J. Combin.} 17 (2010), R45, Fig.~1 and Table~1.
+\end{thebibliography}
+\endgroup
+\end{document}
+

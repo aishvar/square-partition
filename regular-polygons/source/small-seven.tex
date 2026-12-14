@@ -1,0 +1,365 @@
+\documentclass[11pt,letterpaper]{article}
+\newcommand{\runningtitle}{SEVEN REGIONS \enspace/\enspace SQUARE AND PENTAGON}
+\input{proofstyle}
+\hypersetup{pdftitle={Seven equal areas in a square and a regular pentagon},
+ pdfsubject={The central curved hexagon and its six neighbors}}
+\newcommand{\Ls}{L_\star}
+\begin{document}
+\opening{RESEARCH DRAFT}{Seven equal areas in a square\\and a regular pentagon}
+\lead{Theorem.} For \(m=4,5\), divide a regular \(m\)-gon of side \(s\)
+into seven measurable regions of equal area. Allow disconnected regions.
+The least sum of the seven full De Giorgi perimeters is
+\[
+ \boxed{\displaystyle P_{m,7}(s)=s\big(m+\Ls/\tan(\pi/m)\big).} \tag{1}
+\]
+Here \(\Ls\) is the internal length at inradius one, specified by
+Section 1. The minimizing partition is unique up to polygon symmetries,
+labels and null sets. At side one the values are
+\[
+        P_{4,7}(1)=10.5614529285458\ldots,\qquad
+        P_{5,7}(1)=13.6682365317991\ldots .
+\]
+
+\fig{.99}{small-seven-gallery.pdf}
+\smallnote{The middle piece has one seventh of the area. Numbers count
+corners in successive outer pieces, starting at the leftmost contact
+on the bottom side and moving counterclockwise. The regular hexagon
+at right is treated separately in \cite{hex}.}
+
+\lead{Geometry.} A central region bounded by six arcs has six neighbors.
+In the square, two opposite sides carry two contacts apiece. In the
+pentagon just one side carries two. These are the layouts in the
+numerical study of Cox and Flikkema \cite[Figure 1]{cox}.
+
+\lead{Proof strategy.} First control disconnected pieces by their
+perimeter cost. Next rule out all other contacts and wall placements
+using cuts and convex polygons. Finally use a separate inequality
+for each pair of neighboring junctions to prove sharpness.
+
+\smallnote{AI-assisted mathematical draft. No human peer review or
+formal proof verification has taken place.}
+
+\heading{1}{Formula and two normalizations}
+Put \(\tau=\tan(\pi/m)\). At inradius one let
+\[
+           g_i=\lfloor(i+1)m/6\rfloor-\lfloor im/6\rfloor,\quad
+           0\le i<6 .
+\]
+These are \(011011\) for the square and \(011111\) for the pentagon.
+Use Section 1 of \cite{wheel} with scale \(\sigma=1\), indices modulo
+six and this order. For clarity write \(N_i\) for the unit vector at
+angle \(2\pi\sum_{j<i}g_j/m\), and \(J_0\) for positive quarter-turn.
+With \(j=i+1\) define
+\[
+\begin{aligned}
+ X_i&=(1-D_i)N_i+u_i J_0N_i,& e_i&=|X_j-X_i|/2,\\
+ T_i&=p_{i-1}-p_i,& F_q(d)&=\int_0^d\sqrt{1-q^2v^2}\,dv,\\
+ G_i&=(m/7-g_i)\tau+
+ \tfrac12\big((1+D_i)u_i-(1+D_j)u_j+X_i\times X_j\big).
+\end{aligned}
+\]
+Here \(X\times Z=(J_0X)\cdot Z\). With six distance coordinates,
+six tangential coordinates and six prices take
+\[
+ \Phi=\sum_i\left(F_{T_i}(D_i)+2F_{p_i}(e_i)+p_iG_i\right),
+ \qquad \nabla\Phi=0,\qquad \Ls=\Phi^* . \tag{2}
+\]
+Take the unique root in the box of Section 6. Join \(X_j\) to \(X_i\)
+by the minor arc of signed curvature \(p_i\). Draw the arc ending at
+\(X_i\) from its wall, with initial tangent \(-N_i\) and curvature
+\(T_i\), as in \cite[Section 1]{wheel}. Take a line for curvature zero.
+Side fit, order, containment and nonintersection are checked in Section 6.
+The pressure derivatives in (2) say exactly that the areas are correct.
+The arc lengths sum to \(\Ls\), giving the construction for (1).
+
+\lead{Area seven.} For Sections 2--5 rescale to inradius
+\(R=\sqrt{7/(m\tau)}\), so each target area is one. Consider an exact
+polygonal partition with one label near each corner and internal length
+\(L\le T\), counting each internal edge once. Use the following constants.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\(m\)&\(T/R\)&\(U\)&\(R\Ls<T\)\\\midrule
+4&6.56146&.157&yes\\
+5&6.29785&.13&yes\\
+\bottomrule
+\end{tabular}
+\end{center}
+The strict upper comparisons ensure that the approximants from exact
+polygonal density \cite[Section 5]{poly} suffice for the minimum
+and its equality case.
+
+\heading{2}{Components and relative perimeters}
+In a conforming triangulation retain one largest edge-connected component
+of each label. Write \(1-q_i\) for its area. Let \(Y\) be the sum of the
+square roots of all discarded component areas. By \cite[Section 4]{gain},
+\[
+ M=\sum q_i<U,\quad Y\ge\sqrt M,\quad
+ D=\sum_i(1-\sqrt{1-q_i})\le d(M),\quad d(z)=1-\sqrt{1-z}.
+\]
+For the last estimate \(d\) is convex with \(d(0)=0\). Also
+\(Y\ge(1+\sqrt2)D\) since \(\sqrt{q_i}\ge(1+\sqrt2)d(q_i)\)
+for \(q_i\le1/2\).
+
+Group discarded triangles by edge connectivity ignoring labels. Give
+each group to a retained neighbor with longest common boundary. Let
+\(L_G\) be the reassigned internal length and \(J=L-L_G\). The regions
+are now connected. Their total area surplus above one equals the
+total deficit and is at most \(M\).
+
+Put \(B=\sqrt{2\pi(m-2)/m},\ W=\sqrt{2\pi},\ C=2\sqrt\pi\).
+For \(0\le z\le7/2\) the relative profile of \cite[Sections 1--2]{poly}
+is given by
+\[
+ I(z)^2=
+ \begin{cases}
+ \min\{\pi z,7\}, & m=4,\\
+ \min\{B^2z,(2\pi/5)(z+R^2(\tan(2\pi/5)-2\tau))\},&m=5.
+ \end{cases}
+\]
+In particular \(I(z)=B\sqrt z\) through area one. As in
+\cite[Section 2]{red},
+\[
+                  J\ge j(M),\qquad j(z)=B\sqrt{z/37}. \tag{3}
+\]
+
+Indeed a group with internal interfaces of length \(E\) and retained
+contacts of total length \(H\) saves at least \(E+H/7\). The discarded
+perimeters count \(2E+H\), so \(7J\ge BY\). For one original label
+\(i\) they count \(E\) at most once and touch at most six retained
+neighbors, giving \(6J\ge B\sqrt{q_i}\). Thus \(\sqrt{q_i}\le6J/B\)
+and \(\sum\sqrt{q_i}\le7J/B\). Concentrating at the cap gives
+\(M\le(6J/B)^2+(J/B)^2\).
+
+\lead{Wall costs.} Assign a rate \(t_i=B,W,C\) when merged label \(i\)
+meets respectively at least two sides, one side or no side along
+positive lengths. Each retained component has relative perimeter at least
+\(t_i\sqrt{1-q_i}\) by the profile, half-plane reflection or planar
+isoperimetry. Its wall contacts are a subset of the merged ones.
+Discarded components contribute at least \(BY\ge CD\) since
+\(B(1+\sqrt2)>C\). Thus \(2L\ge\sum t_i\). As \(3C+4B>2T\),
+at least five labels meet the wall. The merged relative perimeter of
+each label is itself at least \(t_i\sqrt{1-q_i}\), since both the
+label and its complement have area at least \(1-q_i\).
+
+\heading{3}{Repeated wall labels}
+Extend the triangulation radially to a thin exterior collar with labels
+inherited from the merged partition. Count contacts by shared edges of
+positive length including collar edges. Only lengths and areas in the
+original polygon are charged. A run is a maximal wall interval of a
+single label, ignoring its endpoints. The corner fans stay monochromatic.
+
+\lead{Separation.} A label with two or more runs separates the other
+labels into groups with no contacts between different groups. Indeed,
+a simple path inside the label joining interior points of two runs
+separates the intervening wall arcs. Paths through open triangles and
+shared open edges can avoid all vertices. Thus an edge-connected component
+of the remaining triangles meets at most one of the wall gaps between consecutive
+runs. Group the components by gap, assigning any that miss the wall
+arbitrarily. Each gap has at least one other label.
+
+For a group of \(i\) labels its relative perimeter is at least
+\(A_i=I(\min(i,7-i)-M)\), since either side loses at most \(M\).
+The group perimeters add to the separating label's relative perimeter.
+In particular every repeated label has relative perimeter at least
+\(A_1+A_2>W\) by combining into two groups.
+
+\lead{Two repeats.} Select two repeated labels. Among the five others,
+at most \(m\) can have a single run containing a corner. Any remaining
+label either repeats, has a run on a single side, or misses the wall.
+Its cost is at least \(W\sqrt{1-q_i}\). Consequently
+\[
+       2L\ge 2(A_1+A_2)+mB+(5-m)W-Wd(M)+2j(M).
+\]
+For \(M=0,U\) this exceeds \(2T+.32\), and concavity gives the
+same conclusion between the endpoints.
+
+\lead{Three or more runs of one label.} Combine the gaps into three
+nonempty groups of sizes \(a,b,c\). The possibilities up to permutation
+are \(1,1,4\), \(1,2,3\), \(2,2,2\). The same count gives
+\[
+       2L\ge A_a+A_b+A_c+mB+(6-m)W-Wd(M)+2j(M).
+\]
+The right side exceeds \(2T+.66\) by the two endpoint tests.
+Thus at most one label repeats, and only twice.
+
+\heading{4}{From wall runs to a finite list}
+Use the disk graph list of \cite[Section 4]{red}. Number the \(k\)
+wall vertices first in cyclic order, starting at 0. With two wall
+vertices use a single edge for their cycle. Include all maximal graphs
+satisfying the disjoint path and common neighbor restrictions there.
+These graphs cover all possible contact graphs by taking subgraphs.
+
+For a prescribed list of wall runs, generate all weak compositions of
+\(m\) into as many parts as runs, recording the corners crossed in
+each run. Start on side zero. Charge a run to every side from its
+start to its end inclusive, using lifted indices and reducing modulo
+\(m\). This includes both zero steps and a full turn. The charges
+give the wall contacts used to compute the rates \(t_i\).
+
+\lead{One run per wall label.} With \(k=5,6,7\), use the 14, 11 and
+4 graph classes of \cite[Section 5]{red}, respectively. Keep the least
+corner tuple under symmetries of the graph preserving the cyclic order
+up to reversal and permitting permutations of interior labels. Discard
+the tuple if \(\sum t_i>2T\). Set aside the full wheel \(6\)-0 at
+the order in Section 1. Any proper subgraph containing its rim is also
+covered by another class since a missing spoke allows a diagonal.
+
+\lead{Two runs of label zero.} Let the groups have \(i,6-i\) labels,
+\(1\le i\le3\), with \(h,l\) interior labels respectively. Require
+\(h+l\le2,\ h<i,\ l<6-i\). Number the wall labels first in each
+group so that the word is
+\[
+               0,1,\ldots,i-h,\ 0,i+1,\ldots,6-l .
+\]
+No symmetry removal is needed. With \(v=\min(6-i,1+i)\), use
+\[
+ 2L\ge\sum_{r=1}^6 t_r-\max_{1\le r\le6}t_r\,d(M)
+        +2j(M)+A_i+A_v . \tag{4}
+\]
+When \(i=1\) sharpen the first group term to
+\(t_1\sqrt{1-M}\). Test \(M=0,U\) by concavity. For a surviving
+tuple take the Cartesian product of the two graph lists, one per
+group together with 0, in their given orders. There are no other
+contacts. This uses the disk construction by retaining the exterior
+edge to 0 at the appropriate run and deleting the other group.
+
+\heading{5}{The support inequalities}
+Give each label a convex polygon \(K_i\), allowing points or segments.
+Write \(b_i=\sqrt{|K_i|}\) and \(b_+=\max_i b_i\). Require all
+cross-distances on each possible contact to be at most one. With
+\(n_j\) the outer normal of side \(j\), \(F_j\) its set of charged
+labels and \(h_i\) the support function of \(K_i\), put
+\[
+ S=2\sum b_i-2R\tau\sum_j\max_{i\in F_j}h_i(n_j).
+\]
+By the Wulff argument of \cite[Section 5]{red}, each merged area
+being at least \(1-q_i\),
+\[
+                  L\ge S-2b_+ d(M)+J . \tag{5}
+\]
+For each ordinary test take \(J\ge j(M)\) and check \(M=0,U\).
+The bound is concave between these points. All tests exceed \(T+.0001\).
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+&Square&Pentagon\\\midrule
+Single runs, placements&2,318&4,554\\
+Excluded by rates&747&1,167\\
+Ordinary support tests&1,570&3,386\\
+Repeated label, placements&2,796&6,198\\
+Remaining after (4)&84&66\\
+Support tests on products of graphs&1,069&924\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{The remaining wheel.} A group assigned to a wall label has at
+most four retained neighbors since the recipient has degree three.
+Groups assigned to the center miss the wall. Thus
+\(J\ge\min(B/4,C/7)Y=BY/4\) as in \cite[Section 3]{red}.
+Apply (5) with \(J\ge B\sqrt M/4\) at \(.045,U\). Both tests exceed
+\(T\), giving \(M<.045\). It follows that
+\[
+             J/R-2.4M/R^2\ge.01Y \tag{6}
+\]
+since \(M\le\sqrt{.045}Y\) and \(B/4-2.4\sqrt{.045}/R>.01R\).
+This pays for prices in \([-1.2,1.2]\) at inradius one.
+
+\heading{6}{Path lengths and the sharp comparison}
+Mark one possible contact and require its cross-distances at most
+\(1/2\). This adds half its length to (5). Use \(b_+\le1.6\).
+Since \(B(1+\sqrt{.955})/4>3.2\sqrt{.045}\), the saving
+\(J\ge B\sqrt M/4\) pays the full loss \(2b_+d(M)\). For each of
+the twelve contacts we check \(S+.44R>T\), giving length below
+\(.88R\). The cycle and degree argument of \cite[Section 8]{red}
+identifies these contacts as six links and six arms, allowing
+collapses when the collar is removed. Disjoint arms preserve cyclic
+order in the annulus, so each link bounds the face of the intervening run.
+
+\lead{Return to inradius one.} The central vertex in the contact graph
+has all six neighbors. The signed areas in \cite[Section 1]{wheel}
+use \(g_i\tau\) for the midpoint wall contribution, including zero
+on a side with two contacts. Use the full supporting lines for
+perpendicular closures. The area errors sum in absolute value to at
+most \(2M/R^2\), costing at most \(2.4M/R^2\). Thus (6) gives the comparison
+as (4) in \cite[Section 3]{wheel}, including the remainder \(.01Y\).
+Use its fixed-order comparison (5) and its finite verification in
+Sections 4--5 with the following data.
+
+The file \src{small-seven.json} begins each side count with the
+order, a center for (2) in millionths, the quadratic triples in
+hundredths and thirteen lists of bodies. Take radius \(10^{-5}\)
+in every coordinate about this center. Four interval-checked Newton
+steps with rounded midpoints and a contraction as in \cite{wheel}
+enclose the unique root in a box of radius \(10^{-26}\) about the
+refined center. Check the order of wall offsets on each common side
+and the 66 pairs of enclosing triangles with \src{seven\_local.py}.
+
+For the local Hessians use spatial radius .00005 in the square and
+.00000625 in the pentagon. The pivots exceed .125. For the global
+comparison use \src{seven\_boxes.cpp} with the same .88 path limits.
+The four-coordinate radius 2.8 there is redundant, since the reference
+radial coordinate lies in \((0,1)\) and \(2(1+\sec^2(\pi/m))<2.8^2\).
+Every sector then has nonnegative excess, with equality only at the
+starred junctions. The potentials and first variations cancel when
+summed, so \(L/R\ge\Ls\).
+
+As in \cite[Section 9]{wheel}, equality in the limit forces \(Y\to0\),
+convergence of all junctions, and vanishing curve deficits. Thus each
+limiting arm and link is the prescribed minor arc or segment. The
+seven faces determine the partition up to labels and null sets.
+This proves (1) and uniqueness. \closer
+
+\heading{7}{Checking the calculation}
+From the directory containing the checks, run
+\begin{verbatim}
+python3 checks/small_cells.py
+python3 checks/small_seven.py
+\end{verbatim}
+The first verifies the component estimate. The second generates the
+orders and graphs, checks the support bounds, then checks the two
+critical points, drawings and comparisons. It uses a C++20 compiler
+supporting signed 128-bit integers.
+
+\lead{Support data.} Following the wheel data in each record is a table
+indexed by graph. Its keys use the numbering of \cite[Section 5]{red}.
+For two runs of 0, the key is \src{r} followed by \(i,h,l\), a dash
+and the zero-based position in the product of the two lexicographically
+sorted graph lists, the second factor varying fastest. For each key
+the table supplies lists of bodies and their indices in lexicographic
+order of the remaining corner tuples. There are 1,793 lists for the
+square and 1,825 for the pentagon. The thirteen special witnesses
+check (5) on \([.045,U]\) followed by each mark in lexicographic order
+of unordered pairs.
+
+All body coordinates are integers in millionths. Check strict convexity
+and orientation for polygons with at least three vertices, and bound
+the squared cross-distances on vertices. Round square roots of areas
+down to millionths, with one unit added for \(b_+\). Bound all wall
+supports above, allowing negative values, using the interval routines
+of \cite{red} with step \(10^{-44}\).
+
+\lead{Spatial subdivision.} A run gave the following counts, using
+\(2^{-50}\) integer units for the four-coordinate vertex tests.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+&Excluded&Vertex comparisons&Local inclusions\\\midrule
+Square&810&127,968&358\\
+Pentagon&716&329,633&1,663\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{gain} Companion note, \emph{A perimeter cost for disconnected pieces}.
+\bibitem{wheel} Companion note, \emph{Seven equal areas in regular polygons with at least seven sides}.
+\bibitem{red} Companion note, \emph{Seven equal areas in regular polygons. Reduction to a wheel}.
+\bibitem{hex} Companion note, \emph{Seven equal areas in a regular hexagon}.
+\bibitem{poly} Companion note, \emph{Equal areas in polygons}.
+\bibitem{cox} S. J. Cox and E. Flikkema, \emph{The minimal perimeter for N confined deformable bubbles
+of equal area}, Electron. J. Combin. 17 (2010), R45.
+\end{thebibliography}
+\endgroup
+\end{document}

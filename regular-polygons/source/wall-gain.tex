@@ -1,0 +1,406 @@
+\documentclass[11pt,letterpaper]{article}
+\newcommand{\runningtitle}{REGULAR POLYGONS \enspace / \enspace WALL AND COMPONENT COSTS}
+\input{proofstyle}
+\hypersetup{pdftitle={Sharper wall estimates with disconnected pieces},
+ pdfsubject={A positive boundary correction in every regular polygon}}
+\begin{document}
+\opening{RESEARCH DRAFT}{Sharper wall estimates\\with disconnected pieces}
+Write \(P_{m,n}(s)\) for the least sum of the full perimeters of
+\(n\) equal-area measurable pieces of a regular \(m\)-gon of side \(s\).
+The pieces may be disconnected. Let \(A,p\) be the polygon's area
+and perimeter. Set
+\[
+ c=12^{1/4},\qquad H=2c,\qquad h=\sqrt{A/n},\qquad
+ E=P_{m,n}(s)-H\sqrt{An}.
+\]
+Thus \(E\) measures the excess over the cost of \(n\) regular hexagons
+of area \(A/n\).
+
+\lead{Theorem.} For \(m\ge3,\ n\ge2\),
+\[
+ \boxed{\displaystyle E>.065p,\qquad E\ge .1085p-.176(m-3)h .} \tag{1}
+\]
+In particular, for any fixed regular polygon the lower limit of
+\(E/p\) as \(n\to\infty\) is at least \(.1085\). For the unit square,
+\[
+          P_{4,n}(1)\ge H\sqrt n+.434-.176/\sqrt n .
+\]
+For \(m\ge6,\ n\ge8\) we also have \(E\ge\lambda p-bh\) with
+each of the following pairs.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Wall coefficient \(\lambda\)&.075&.095&.104&.1085\\
+Loss \(b\)&.100&.326&.455&.596\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{A stronger statement for the approximants.} Scale areas by \(h^2\)
+and lengths by \(h\), so each target area is one. Write \(\widehat p=p/h\).
+For a polygonal partition with one label near each corner, let \(x_i\)
+be the individual component areas, using edge connectivity in a
+conforming triangulation. If \(P_{\rm sum}\) denotes the full perimeter
+sum in this scale, the estimates with a loss term above come from
+\[
+ P_{\rm sum}\ge Hn+\lambda\widehat p-b+\sum_i g(x_i). \tag{2}
+\]
+The second estimate in (1) uses \(\lambda=.1085,\ b=.176(m-3)\).
+Section 1 specifies the gain \(g\) for each estimate.
+The proof refines the boundary and merger estimates in
+\cite{wall,cells}. The term for the components will be useful when
+only a little area can be outside the largest component of each piece.
+
+\smallnote{AI-assisted mathematical draft. The geometric arguments and
+computer-assisted checks have not undergone human peer review or
+formal verification.}
+
+\heading{1}{The component term and the boundary convention}
+Use the cells, marks and boundary walks of \cite[Section 2]{wall}.
+In the flat convention mark every corner. In the turning convention,
+used here for \(m\ge6,\ n\ge8\), suppress unbranched corners and count
+the turn inside each wall path. Give each component its own identity.
+A merger removes only interfaces between the selected cells, retaining
+all other interfaces regardless of the original labels.
+
+\lead{Gain.} Interpolate linearly in each row of the table.
+Use \(g=g_6\) for the turning convention in a hexagon and \(g=g_*\)
+in every other case.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\(x\)&0&.16&.50&.75&1\\\midrule
+\(g_*(x)\)&0&.59&.69&.395&0\\
+\(g_6(x)\)&0&.55&.62&.37&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+For area \(x\) put \(\alpha=\min(x,1)\) and
+\(\psi(\alpha)=H\alpha+g(\alpha)\). Both choices of \(\psi\) are
+increasing and concave and have slopes between \(c/2\) and \(8.161\).
+If \(M\) is the total area outside a largest component of each original
+label, \cite[Section 4]{cells} gives
+\[
+   \sum_i g(x_i)\ge g(v)+g(1-v),\qquad v=\min(M,1/2). \tag{3}
+\]
+That argument uses only concavity and \(g(0)=g(1)=0\).
+
+\lead{Local goal.} A current cell has perimeter \(P=V+W\), with
+\(V\) internal and \(W\) on the wall. Count \(N\) edges including
+\(j\) on the wall. Write \(\Theta\) for the turn inside the wall
+edges, taken to be zero in the flat convention. Orient the boundary with
+the cell on the left. Let \(t\) be the sum of the signed areas between
+internal paths and their chords, clipping each to \([-1/2,1/2]\).
+After the mergers below we will prove
+\[
+    F+\mu\Theta\ge\psi(\alpha)+\gamma(6-N-j)+\lambda W,
+       \qquad F=P+ct . \tag{4}
+\]
+The flat estimate uses \((\gamma,\lambda,\mu)=(.088,.1085,0)\).
+For turning walls use \(\gamma=.0892\) and, in the order on page one,
+\(\mu=.101,.137,.1575,.180\). Internal contributions to \(t\)
+cancel between neighboring cells. The wall charges will then sum
+using only the number of corners or the total turn of the polygon.
+
+\heading{2}{Mergers and the relative perimeter}
+\lead{A cut in the turning convention.} For a set of area
+\(0<z\le n/2\), its perimeter inside the polygon is at least
+\[
+ B\sqrt{\min(z,1)},\qquad
+ (B,u_0)=
+ \begin{cases}
+ (2.04,.95)&m=6,\\
+ (2.10,.90)&m\ge7 .
+ \end{cases} \tag{5}
+\]
+Indeed the relative profile is nondecreasing up to half area and its
+ratio to \(\sqrt z\) is nonincreasing \cite[Sections 1--2]{poly}.
+By scaling it suffices to test area one at \(n=8\).
+With \(a=\pi/m,\ b_a=\tan(a)/a,\ v=\pi/2-la\) for supports \(l\)
+steps apart, the squared candidate is
+\[
+ \frac{32}{\pi}\left(\frac{v\cot v}{b_a}
+                   +v(v-3\pi/8)\right).
+\]
+Use the continuous value at zero. The one-side candidate is \(2\pi\).
+For \(6\le m\le8\) test the finitely many \(1\le l\le m/2\).
+For \(m\ge9\) replace \(b_a\) by the larger \(b_{\pi/9}\). The resulting
+function is convex since \((v\cot v)''\ge-2\) as in
+\cite[Section 3]{wall}. Its tangent at \(.92159\) exceeds \(2.1^2\)
+at both ends of \([0,\pi/2]\).
+
+\lead{Elementary mergers.} For \(N=2,3,4,5\) take area thresholds
+\(.145,.01,.005,.0035\), respectively. Merge a cell below its threshold
+into the neighbor sharing the
+most length. As in \cite[Section 1]{cells}, the shared length is at
+least \(8.161x/2\). For \(N=2\) with one turning edge the only internal
+edge has length at least \(B\sqrt{x}\) by (5). Thus
+\(\sum(P-\psi(\alpha))\) cannot increase.
+
+\lead{Additional merger for turning walls.} Choose a cell and take any
+edge-connected component of its complement of area \(u\le u_0\).
+Merge that component into the chosen cell. If \(x_i\) now denote the
+constituent cell areas of the component, the saving in the full
+perimeter sum is at least
+\[
+        B\left(\sum_i\sqrt{x_i}+\sqrt u\right)\ge\sum_i\psi(x_i).
+\]
+Indeed the sum of their relative perimeters counts internal interfaces
+twice and the boundary against the chosen cell once. Add the relative
+perimeter of the union to obtain precisely the saving. For the last
+inequality use \(\sqrt u\ge u/\sqrt{u_0}\) and
+\(\psi(x)\le B(\sqrt x+x/\sqrt{u_0})\), checked at the knots by
+concavity of the right side. The recipient's \(\psi\) cannot decrease.
+Rebuild the graph and repeat both rules until neither applies.
+
+\heading{3}{Reducing the local inequality}
+From \cite[Section 4]{wall}, with \(q=1-c/(2\sqrt\pi)\),
+\[
+ P\ge2\sqrt{\pi(x+2(-t)_+)},\qquad
+ V\ge2\sqrt\pi\,|t|,\qquad F\ge W+qV .
+\]
+For \(W\ge4.5\) use \(.8915W>H+3(.0892)\), since \(j\ge1\).
+This includes a cell owning the entire wall. If \(t\le-2.5\), use
+\(F-W\ge(2\sqrt\pi-c)2.5>H+4(.0892)\).
+
+\lead{Separated wall paths.} With turning marks and \(j\ge2\)
+the crosscut in \cite[Section 3]{wall} gives at least two complementary
+components and \(N\ge2j\). By the stopping rule, both each component
+and its complement have area above \(u_0\). Hence (5) gives
+\(V\ge2B\sqrt{u_0}>3.97\). For \(P\ge8\), \(F-\lambda W\ge qP>H\).
+For \(3.97\le P\le8\),
+\[
+ F-\lambda W\ge .8915P+.1085(3.97)-cP^2/(8\pi)+c\alpha/2
+              \ge\psi(\alpha).
+\]
+The last step uses concavity in \(P\) and the lower slope bound for
+\(\psi\), so it suffices to check both endpoints at \(\alpha=1\).
+
+\lead{Large caps.} If \(t\ge.5\) or some internal signed area is above
+\(1/2\), then \(V\ge\sqrt\pi\) by the path estimates in \cite{wall}.
+For \(W\ge4\) this gives
+\(F-\lambda W\ge .8915(4)+q\sqrt\pi>H+3(.0892)\).
+For \(W\le4\) we need at most \(.7016=3(.0892)+4(.1085)\)
+above \(\psi\). Use the respective estimates
+\[
+ \begin{aligned}
+ F&\ge2\sqrt{\pi\alpha}+c/2 &&(t\ge.5),\\
+ F&\ge2\sqrt{\pi(\alpha+1-2t)}+ct &&(-2.5\le t\le.5).
+ \end{aligned}
+\]
+The second follows by reflecting the negative caps when one positive
+cap exceeds \(1/2\). Both right sides exceed \(H\alpha+g_*(\alpha)+.7016\).
+
+\lead{Many edges or large area.} For \(N+j\ge15\) use
+\[
+ 2\sqrt{\pi(\alpha+2(-t)_+)}+ct\ge
+ H\alpha+g_*(\alpha)-9(.088)+4.5(.1085).
+\]
+In the turning convention \(x>n/2\) gives \(x\ge4\).
+The same left side with 4 in place of \(\alpha\) exceeds
+\(H+3(.0892)+4.5(.1085)\). All these tests reduce by concavity to
+the knots of \(g_*\) and endpoints of the stated intervals for \(t\),
+splitting at zero.
+
+\heading{4}{Sharper estimates for one wall path}
+In the turning convention a remaining wall path has length \(W>0\),
+chord length \(d\), signed cap \(Z\) and \(k\) corners with
+\(\Theta=2ka\), where \(a=\pi/m\). Put \(\zeta=Z/W^2\) and
+\(D=W-d\). By convexity and the path estimate,
+\(0\le\zeta\le1/(2\pi)<.16\). For \(k=0\) take
+\(\Theta=\zeta=D=0\).
+
+\lead{One turn.} The two wall segments bound a triangle, so
+\(8\zeta\le\sin(2a)\le\sin(\pi/3)\), giving \(\zeta<.109\).
+Using \(W^2-d^2=4Z\tan a\) and monotonicity in \(a\),
+\[
+ \Theta\ge\arcsin(8\zeta),\qquad
+ \frac D W\ge1-\sqrt{\frac{1+\sqrt{1-64\zeta^2}}2}.
+\]
+
+\lead{Two or more turns.} The ordered-pair estimate in
+\cite[Sections 6--7]{wall} gives
+\[
+ \begin{array}{c|c|l}
+ k&\text{lower bound on }\Theta&\text{upper bound on }\zeta\\\hline
+ 2&2\arcsin(4.5\zeta)&.0604(1-3.5\zeta^2)W\\
+ 3&3\arcsin(3.2\zeta)&.0555W\\
+ \ge4&10\zeta&.0555W
+ \end{array}
+\]
+Indeed that proof bounds \(\zeta/W\) by
+\(\sqrt{\pi/n}\,k\cos^{3/2}(a)/(12\sqrt{k^2-1})\).
+Use \(n\ge8\). For \(k=2\) the ordered-pair bound also gives
+\(4.5\zeta\le\sin(2a)\le2\sin a\). Concavity now gives
+\[
+ \cos^{3/2}a=(1-\sin^2a)^{3/4}\le1-\tfrac34\sin^2a
+          \le1-\tfrac{243}{64}\zeta^2\le1-3.5\zeta^2 .
+\]
+
+\lead{The chord loss.} Use arclength \(s\) and coordinates \(u,v\)
+parallel and perpendicular to the chord. Since the wall path is on
+one side, \(|Z|\le\int_0^W|v|\,ds=|\int_0^W v\,ds|\).
+Integrating by parts gives \(-\int(s-W/2)v'\,ds\) for the last
+integral before absolute values. Replace \(s\) by the midpoint of each
+straight segment, since \(v'\) is constant there. This subtracts
+\(\sum_i\ell_i^3/12\) from the squared norm \(W^3/12\) of the factor,
+where the \(\ell_i\) are the \(k+1\) segment lengths. Since
+\(\int(v')^2\le W-d^2/W\), Cauchy--Schwarz and Jensen give
+\[
+             D/W\ge1-\sqrt{1-12\zeta^2/(1-(k+1)^{-2})}.
+\]
+Use \(13.5\) for the coefficient of \(\zeta^2\) at \(k=2\) and
+relax it to \(12\) for \(k\ge3\).
+
+\heading{5}{The local certificates}
+Let \(X=\alpha-t-Z\) with \(Z=0\) for straight wall edges. The
+chord polygon has signed area at least \(X\), by Section 3 and
+\cite[Section 5]{wall}. For an interior cell with \(N=6,\ \alpha\ge.99\)
+and \(|t|\le.02\), use \cite[Section 3]{cells}, whose component
+gain is at least \(g_*\) on this interval.
+
+\lead{Polynomials.} Use the following coefficients in increasing powers
+of \(\zeta\), starting with power one and stepping by two for \(\Theta\),
+or starting with power two and stepping by two for \(D/W\).
+These lower bounds follow by truncating the series in Section 4
+with nonnegative coefficients and rounding down.
+\begin{center}\small
+\begin{tabular}{@{}cll@{}}
+\toprule
+\(k\)&\(\Theta\)&\(D/W\)\\\midrule
+1&\(8,85,2457,93622,4077700,192175000\)&\(8,160,5376,219648,9957376\)\\
+2&\(9,30,276,3240\)&\(6.75,22.75,153\)\\
+3&\(9.6,16.3,75.4\)&\(6,18,108\)\\
+\(\ge4\)&\(10\)&\(6,18\)\\\bottomrule
+\end{tabular}
+\end{center}
+Replace the polynomials by their tangents at the box midpoint in
+\(\zeta\), obtaining \(T\le\Theta\) and \(D_*\le D\) after multiplying
+the second tangent by \(W\). Take both bounds zero for flat walls.
+
+\lead{Certifying a box.} Follow \cite[Sections 7--9]{wall}, replacing
+the threshold there by
+\[
+ P_*=H\alpha+g_*(\alpha)+\gamma(6-N-j)+\lambda W-ct-\mu T.
+\]
+Failure of (4) entails \(P<P_*\) even in the hexagon.
+Use reflection, the truncated-sum test or the weighted chord tests
+there, including the internal loss. For \(k\ge1\) also use
+\[
+ P_*-W\le2.04\sqrt\alpha
+ \quad\text{or}\quad P_*-W\le\sqrt{2\pi(X+|t|)}
+\]
+as sufficient tests, by (5) or wall reflection. Each box uses a common
+test, including a common discount in a weighted chord test. Right side
+minus left side is separately concave on each sign range of \(t\)
+and each knot interval of \(g_*\). Checking the vertices therefore
+suffices. Before taking roots check nonnegative radicands. Discard
+infeasible boxes using the cap bounds in Section 4 at the smallest
+\(\zeta\) and largest \(W\).
+
+All cover coordinates use \(10^{-8}\) units. Round the gain up and
+individual tangent terms down, even when negative. The remaining
+rounding is as in \cite[Section 9]{wall}.
+
+\heading{6}{Coverage and summation}
+Use \(\max(2,j+1)\le N\le14\). For \(\alpha\) take the knot intervals
+intersected with the range left by the elementary mergers. Use
+\([-2.5,0]\) and \([0,.5]\) for \(t\), \(0\le W\le4.5\) for \(j>0\)
+and \(W=0\) otherwise. Use \([0,.109]\) for \(\zeta\) at \(k=1\),
+\([0,.16]\) at \(k\ge2\), zero otherwise. Bisect a longest interval
+after multiplying the widths in order by \(10,14,5,40\), taking
+the first in a tie. Run \src{python3 checks/wall\_gain.py}.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Flat, wall edges \(j\)&0&1&2&3&4&5&6\\
+Boxes&273&598&422&290&186&103&67\\\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Turning, \(\lambda\)&\(j=0\)&\(k=0\)&1&2&3&\(\ge4\)&Total\\\midrule
+.075&318&422&1497&2094&1565&1493&7389\\
+.095&318&508&1454&2060&1635&1562&7537\\
+.104&318&552&1720&1828&1631&1564&7613\\
+.1085&318&597&1429&1654&1537&1496&7031\\
+\bottomrule
+\end{tabular}
+\end{center}
+The five \(k\) columns all refer to \(j=1\). In total 31,509 terminal
+boxes, including the local tests and exclusions, prove (4) on the
+remaining ranges.
+
+\lead{Summation.} By the graph count of \cite[Section 10]{wall},
+\(\sum(6-N-j)\ge6-2m\) for flat marks and at least 6 for turning marks
+unless the outer wall is an isolated cycle. In that case the shortfall
+is at most 4. The wall cell has \(N,j\ge2\) and
+\[
+ F-\lambda W\ge .8915\widehat p
+ \ge .8915(2\sqrt{8\pi})>H+6(.0892),
+\]
+leaving more than \(4\gamma\) unused in (4). Thus flat marks give
+the loss \(2\gamma(m-3)\) and turning marks give
+\(2\pi\mu-6\gamma\), since \(\sum\Theta\le2\pi\).
+Rounding these latter losses up gives the four entries on page one.
+Undo the mergers using Section 2 to prove (2).
+Dropping the gain, using the exact polygonal density result
+\cite[Section 5]{poly} and restoring lengths by \(h\) proves the
+claimed estimates with losses.
+
+\heading{7}{A strict bound at every piece count}
+For \(m\ge6,\ n\ge8\), \(\widehat p\ge2\sqrt{8\pi}>10\).
+Consequently \(.075p-.100h>.065p\).
+For \(3\le m\le5,\ n\ge6\), use the flat estimate just proved.
+Since \(.0435(2\sqrt{6\pi})>.352\), we get
+\[
+             E\ge .1085p-.352h>.065p .
+\]
+For \(2\le n\le5\) the
+stronger \(E>.1p\) is proved in \cite[Sections 10--11]{wall}.
+
+\lead{Six and seven pieces.} It remains to take \(m\ge6\) and
+\(n=6,7\). Write \(L\) for the least internal length at inradius
+one. We use
+\[
+                L\ge5.3\quad(n=6),\qquad L\ge5.99\quad(n=7).
+\]
+For \(m=6\), the side-one six-piece value exceeds \(15.68\), and
+for seven pieces \(L=6\) \cite{hex}. For \(7\le m\le15\)
+use the side-one values in \cite{six,seven}. A side-one full
+perimeter \(P_1\) gives \(L=(P_1-m)\tan(\pi/m)\).
+For \(m\ge16\) the spacing estimates in \cite{angles} give
+\[
+ L\ge5+2\sqrt{\tfrac52\big(\pi/15-(\sqrt3-\cot(\pi/5))/2\big)}
+                  \sqrt{\pi/6}>5.3,\qquad L\ge6,
+\]
+respectively. These estimates apply after the reductions there.
+The construction cutoffs in those reductions exceed the required
+lower bounds, so only partitions below the cutoffs need to be treated.
+One can pass to the infimum using polygonal approximation.
+
+Put \(y=\sqrt{m\tan(\pi/m)}\). At inradius one, \(A=y^2,\ p=2y^2\).
+Thus \(E>.065p\) is equivalent to
+\[
+                       .935y^2+L-c\sqrt n\,y>0.
+\]
+Insert the lower bound on \(L\) in each case. Both quadratics are
+decreasing up to \(\sqrt{6\tan(\pi/6)}\) and positive there.
+This proves (1). \closer
+
+\begingroup\small
+\renewcommand{\refname}{\large\color{deep}Companion research drafts}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{wall}\emph{A finite honeycomb inequality for regular polygons}.
+\bibitem{cells}\emph{A perimeter cost for disconnected pieces}.
+\bibitem{poly}\emph{Equal areas in polygons}.
+\bibitem{hex}The six- and seven-piece notes on the regular hexagon.
+\bibitem{six}\emph{Six equal areas in regular polygons with at least seven sides}.
+\bibitem{seven}\emph{Seven equal areas in regular polygons with at least seven sides}.
+\bibitem{angles}The six- and seven-piece reduction and spacing notes.
+\end{thebibliography}
+\endgroup
+\end{document}

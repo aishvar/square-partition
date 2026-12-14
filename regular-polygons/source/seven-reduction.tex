@@ -1,0 +1,440 @@
+\documentclass[11pt,letterpaper]{article}
+\newcommand{\runningtitle}{SEVEN REGIONS \enspace/\enspace REDUCTION TO A WHEEL}
+\input{proofstyle}
+\hypersetup{pdftitle={Seven equal areas in regular polygons. Reduction to a wheel},
+ pdfsubject={Controlling fragmentation, planar contacts, wall placements and path lengths}}
+\newcommand{\rad}{\mathcal R}
+\begin{document}
+\opening{RESEARCH DRAFT}{Seven equal areas in regular polygons\\Reduction to a wheel}
+Normalize the regular \(m\)-gon to inradius one. Assume \(m\ge7\) and put
+\[
+ x=\pi/m,\quad \tau=\tan x,\quad b=\tau/x,\quad A=m\tau=\pi b,\quad a=A/7.
+\]
+A partition into seven equal areas has sum of full perimeters \(2A+2L\)
+where \(L\) counts each internal interface once. At side length \(s\)
+this gives \(ms+sL/\tau\).
+
+\lead{Reduction theorem.} Consider an exact polygonal partition with one
+label near each corner and \(L\le T\). Use the following cutoffs.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\(m\)&7&8&9&10&11\\
+\(10^5 T\)&614407&611193&607529&606913&605463\\\midrule
+\(m\)&12&13&14&15&\(\ge16\)\\
+\(10^5 T\)&600001&603916&603463&602592&602700\\
+\bottomrule
+\end{tabular}
+\end{center}
+Retain one largest component of each label. Let \(Y\) be the sum of the
+square roots of the other component areas in units of \(a\).
+We can reassign the latter components so the new partition, of length
+\(L_G\) and areas \(a_i\), has a central region surrounded by six others.
+Moreover
+\[
+ \boxed{\quad d=\sum_{i=0}^6(a_i/a-1)_+<.08,\qquad
+        J=L-L_G\ge .339Y,\qquad J-2.4ad\ge .01Y.\quad} \tag{1}
+\]
+Each of the six links around the center and six arms to the boundary
+has length below .88. A path may collapse.
+
+Number the wall contacts counterclockwise. Write \(g_i\) for the number
+of corners from contact \(i\) to \(i+1\) modulo six. For \(7\le m\le15\)
+one possible order, up to cyclic permutation and reflection, is
+\[
+       g_i=\lfloor(i+1)m/6\rfloor-\lfloor im/6\rfloor. \tag{2}
+\]
+The only other orders left by this reduction are \(111212\) at \(m=8\),
+\(121222\) at \(m=10\) and \(222323\) at \(m=14\). For \(m\ge16\),
+\(.30\le 2xg_i\le2.30\). The companion comparison chooses (2).
+Exact polygonal density \cite[Section 5]{pol} gives the required
+approximants whenever the infimum of \(L\) is strictly below \(T\).
+
+\smallnote{AI-assisted mathematical draft. The proofs and computer checks
+have not undergone human peer review or formal verification.}
+
+\heading{1}{A bound on fragmentation}
+Use a conforming triangulation of the partition. Components are maximal
+edge-connected sets of triangles of one label. In units of \(a\) let
+\(1-q_i\) be the area of the largest retained component of label \(i\),
+and \(y_i\) the sum of square roots of the discarded areas of this label.
+Put
+\[
+ M=\sum_i q_i,\qquad \delta_i=1-\sqrt{1-q_i},\qquad
+ D=\sum_i\delta_i,\qquad Y=\sum_i y_i.
+\]
+Full perimeters add over components. Planar isoperimetry gives
+\[
+ Y-D\le\frac{7a+T}{\sqrt{\pi a}}-7<.736.
+\]
+For \(m\ge16\) use \(a\ge\pi/7\) since \(7a<T\). We will use
+\[
+ M<.68,\qquad Y\ge\max\{\sqrt M,(1+\sqrt2)D\}. \tag{3}
+\]
+
+At a cap \(c=1-q\) on all component sizes, the least sum of square
+roots fills as many components to the cap as possible with at most one
+remainder. Indeed moving mass from a smaller component to a larger one
+can only decrease the sum. Thus for \(j=\lfloor 1/c\rfloor\) the excess
+for that label is at least
+\[
+ E(q)=j\sqrt c+\sqrt{1-jc}-1 .
+\]
+This is nondecreasing in \(q\), continuous at changes of \(j\), and
+concave on each branch. If \(M\ge.68\), first reduce entries to sum
+.68. Minimize the sum of the excesses by moving pairs to branch endpoints
+until at most one is interior. The possible nonzero lists are
+\((.68),(.5,.18),(2/3,1/75)\), since the only interior breakpoints are
+\(.5,2/3\). All three sums exceed .736.
+
+The square-root bound in (3) follows by squaring \(Y\). For the other
+bound use \(w=1-\delta_i=\sqrt{1-q_i}\). Then
+\[
+ y_i-(1+\sqrt2)\delta_i
+ \ \ge\ (j-1)w+\sqrt{1-jw^2}-(1+\sqrt2)(1-w).
+\]
+The right side is concave in \(w\) on each branch. It is nonnegative at \(1,1/\sqrt2,1/\sqrt3,\sqrt{.32}\).
+The argument uses the half-size cap only on individual discarded
+components. Their total can exceed half a target area in (3).
+
+\heading{2}{How much length the merger saves}
+Write \(I(z)\) for the least relative perimeter at area \(az\). The
+profile is symmetric about \(7/2\), concave and nondecreasing up to
+\(7/2\), with \(I(z)/\sqrt z\) nonincreasing there
+\cite[Sections 1--2]{pol}. We have
+\[
+ I(z)\ge B\sqrt z\ (0\le z\le.5),\quad B=1.47,\qquad I(1)>1.421.
+\]
+For a set missing the wall use \(C\sqrt z\), where
+\(C=2\sqrt{\pi a}>2.3748\). These bounds and all later cut tests use
+the lower envelope for \(I(z)^2/4\), for \(0<z\le7/2\), of
+\[
+ v\cot v+bv\big(v-(1/2-z/7)\pi\big),\qquad
+ v=\pi/2-jx,\qquad 1\le j\le m/2 ,
+\]
+allowing also value 1 at \(v=0\). The \(j=0\) value is larger than
+that at \(j=1\), since \(\tan x=bx\). For \(m\ge16\) allow both
+endpoints of \(1\le b\le1.0131\) and all \(v\in[0,\pi/2]\).
+On each of 256 equal intervals of width \(l\), use the smaller endpoint
+value minus \(1.0131l^2/4\). Indeed \(v\cot v\) is concave and the
+quadratic can fall below its secant by at most \(bl^2/4\).
+
+\lead{Reassignment.} Join discarded triangles into edge-connected
+groups ignoring labels. Every group has a retained neighbor. Assign
+the entire group to the retained neighbor with greatest total common
+length, breaking ties arbitrarily. This gives connected regions.
+The total surplus \(d\) in (1) satisfies \(d\le M\). As in
+\cite[Section 2]{six}, we have
+\[
+ J\ge B\max\{Y/7,\max_i y_i/6\}\ge B\sqrt{M/37}. \tag{4}
+\]
+In fact all internal group interfaces disappear. All contacts with
+retained triangles were interfaces, and at least a seventh of their
+length is erased. For discarded components of any one label at most six
+retained neighbors are possible and their internal contacts count at
+most once. For the last bound put \(v=\max_i q_i/M\) if \(M>0\).
+For \(v\ge36/37\) use \(\max y_i\ge\sqrt{vM}\), for
+\(.5\le v\le36/37\) use \(Y\ge(\sqrt v+\sqrt{1-v})\sqrt M\), and
+for smaller \(v\) use \(Y\ge\sqrt{M/v}\).
+
+\heading{3}{Passing to cuts of the merged partition}
+Extend the triangulation through a thin exterior collar by radial
+dilation, carrying each label with it. Count wall runs by positive
+length intervals and contacts by positive length edges, including
+collar edges. Charge lengths and areas only inside the original polygon.
+Each corner fan initially has one label, so the whole fan stays together.
+
+At most two merged labels can miss the wall. Their retained components
+also miss it. Estimate their relative perimeters by \(C(1-\delta_i)\)
+and the other retained perimeters by \(1.421(1-\delta_i)\).
+Discarded components pay for all losses since \(B(1+\sqrt2)>C\).
+Three missing labels would give \(2L\ge3C+4(1.421)>2T\).
+
+\lead{Stronger savings.} If each wall label in the merged graph has
+degree at most four, \(J\ge BY/5\). For a group assigned to a wall
+label, every retained neighbor except the recipient contacts the
+recipient after merging. Thus at most five retained neighbors occur.
+A group assigned to an interior label misses the wall and we can use
+\(C/7>B/5\) instead. For the wheel, wall degrees are three, so
+\(J\ge\min(B/4,C/7)Y\ge.339Y\).
+
+Use piecewise linear lower bounds on \(J\) through these knots in
+\((d,J)\), including the origin in each row.
+\begin{center}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+General&\((0,0)\)&\((.52,.1730)\)&\((.68,.2370)\)&\\
+Wall degree \(\le4\)&\((0,0)\)&\((.50,.2077)\)&\((.68,.3323)\)&\\
+Wheel&\((0,0)\)&\((.08,.0958)\)&\((.50,.2396)\)&\((.68,.3834)\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the general row use (4) through .52. For the other rows use
+\(Y\ge\sqrt d\) through .50. Thereafter in each row use the corresponding
+multiple of \(Y\) with \(Y\ge\sqrt{.5}+\sqrt{d-.5}\) by the half-size
+cap. Concavity on each interval justifies interpolation.
+
+For any list of cuts crossing each possible edge at most twice, sum the
+relative profiles of the cuts and add \(2J\) for a lower bound on \(2L\).
+Use \(C\sqrt z\) for a cut set consisting only of interior labels.
+For fixed \(d\), sending each deficit to surpluses expresses the area
+error vector as a convex combination of \(d(e_l-e_i)\) in target units.
+By concavity test just these transfers at the knots, including zero.
+
+\heading{4}{The contact graphs}
+Contract each connected label in the planar dual of the collared
+triangulation, including an exterior vertex. Keep one exterior edge per
+distinct wall label. Deleting the exterior star leaves a face in which
+these labels occur in the order of the chosen edges. Consecutive
+neighbors of the star can be joined close to its edges in that face,
+keeping the new copy if an edge is duplicated. This gives a graph in a
+disk with a boundary cycle. Use a single edge for two wall labels.
+
+\lead{A finite list containing the graphs.} Number the boundary
+vertices first, in order, starting at 0. Begin with this cycle and try
+all subsets of the remaining pairs. Reject two disjoint paths joining
+alternating boundary vertices through only interior vertices, by planar
+separation. Include paths with no intermediate vertex. Also reject two
+interior vertices with three common boundary neighbors, since together
+with the exterior vertex this would contain \(K_{3,3}\).
+These necessary conditions suffice for an upper list. Keep all
+inclusion-maximal graphs satisfying them.
+
+\lead{Repeated labels.} If 0 has separated wall runs, a simple path
+in 0 between points in distinct runs separates the other six labels
+into nonempty groups without mutual contacts. Indeed both open wall
+arcs contain another label, and paths through triangle interiors and
+across open edges can avoid the separating path and all vertices.
+Call the groups \(1,\ldots,j\) and \(j+1,\ldots,6\), \(1\le j\le3\).
+Each group contains a wall label. With no missing label, or one missing
+label and \(j=1\), apply the list above to each group together with 0,
+ordering its wall labels first after 0. In the latter case label 6
+is interior. One may reflect the two lists independently about 0
+for these cut tests. The 28 cut rows in \src{seven\_graphs.py}
+under \src{REPEAT} cover these pairs of lists.
+
+Otherwise allow each group together with 0 to be complete. Use all six
+other singletons and both groups, replacing a long group by its
+complement. For example at \(j=1\) add \(1,01\) to the six singletons.
+Test all placements of the missing labels. Section 3 excludes every
+repeat with excess over \(2T\) greater than .083.
+
+\heading{5}{From the graph to wall supports}
+Each wall label now occurs once. For \(k\) wall labels use the disk
+list in Section 4, up to rotations and reflections of the cycle and
+permutations of the interior labels. Represent a graph by its sorted
+list of pairs \(ij\), \(i<j\). Take lexicographically least
+representatives, then sort them lexicographically, sorting first by
+decreasing number of spokes when \(k=6\). Index from zero.
+\begin{center}
+\begin{tabular}{@{}lrrll@{}}
+\toprule
+\(k\)&Maximal&Classes&Cut exclusions, all \(m\)&Additional at \(m\ge16\)\\
+\midrule
+5&210&14&0 through 7&8 through 11\\
+6&84&11&none&4, 7, 8, 9, 10\\
+7&42&4&none&none\\
+\bottomrule
+\end{tabular}
+\end{center}
+The 17 rows \src{SIMPLE} pass Section 3 with excess above .014 in
+twice the length. Class \(6\)-0 is the full wheel. A missing spoke
+permits a diagonal between the two neighbors of that wall vertex, so
+any proper subgraph containing the boundary cycle is covered by another class. Only after
+excluding those classes will we use the wheel row for \(6\)-0.
+
+\lead{The wall test.} Assign each vertex a compact convex polygon
+\(K_i\), allowing segments and points. On every possible contact require
+all cross-distances at most one. Write \(b_i=\sqrt{|K_i|}\),
+\(b_+=\max_i b_i,\ b_-=\min_i b_i\), and let \(W\) be the integral
+of \(\max_{X\in K_i}X\cdot n\) on the outer wall, with \(n\) its unit
+outer normal and \(i\) the adjacent merged label. Then
+\[
+ L\ \ge\ 2\sqrt a\left[\sum_i b_i-b_+(1-\sqrt{1-d})
+                     +b_-(\sqrt{1+d}-1)\right]-W+J. \tag{5}
+\]
+Indeed the Wulff inequality \cite[Section 1]{pent} gives
+\(L_G+W\ge2\sum b_i\sqrt{a_i}\) by summing the two supports on
+every internal edge. Apply the transfers in Section 3. Test (5)
+at the knots by concavity, taking the general row except for \(6\)-1
+(wall degree at most four) and the wheel. For \(m\ge16\) use
+\(\sqrt{\pi/7}\) in place of \(\sqrt a\) on the nonnegative bracket.
+
+\heading{6}{Three tests and the discrete placements}
+The first test of (5) excludes all ordinary placements and, in the
+continuous range, large departures from the prescribed polar gaps.
+For the remaining wheels test \(d\ge.08\) by omitting the origin from
+the wheel row. This gives \(d<.08\). In particular it is the actual
+surplus after reassignment that is controlled. Since \(d\le M\le Y^2\)
+and \(a<.482\), we obtain the needed price allowance
+\[
+ J-2.4ad\ge\big(.339-2.4\cdot.482\sqrt{.08}\big)Y>.01Y
+\]
+when \(Y>0\), with the weak inequality also for \(Y=0\).
+
+\lead{Marked tests.} For one contact impose cross-distances at most
+\(1/2\). Add half the contact length to the right of (5). We use bodies
+with \(b_+\le1.6\). The saving pays for the entire negative term since
+\[
+ .339(1+\sqrt{.92})>2\sqrt{.482}\,(1.6)\sqrt{.08},
+ \qquad J\ge.339\sqrt d .
+\]
+Test (5) at \(d=J=0\) with .44 added. A strict result above \(T\)
+excludes length .88 or more. Mark each adjacent pair of runs and
+each outer label paired with the center. Section 8 identifies their
+interfaces with the claimed paths.
+
+\lead{Seven through fifteen sides.} Write \(P_i\) for the start of
+run \(i\) counterclockwise. Rotate so \(P_0\) is on side 0. Generate
+all nondecreasing intermediate side indices from 0 to \(m\) in
+lexicographic order. Take differences with endpoints 0 and \(m\),
+including zero steps and a full wrap. Keep the least tuples under
+symmetries preserving the graph, including those permuting the
+interior labels. A reflection reverses the entire figure.
+Charge each run on both end sides and all intermediate sides.
+Bound \(W\) by \(2\tau\) times the sum over sides of the largest
+support among the runs charged there.
+
+Set aside the twelve orders in the theorem for the wheel. The other
+943,941 placements pass the first test with 19,350 lists of bodies.
+The twelve orders pass the remaining \(12\cdot13=156\) tests.
+The excesses over \(T\) exceed .00005 and .004 respectively.
+
+\heading{7}{Many sides and a sum over endpoints}
+Let \(m\ge16\) and rotate so the lifted polar angles of the \(P_i\)
+run from \(u_0=0\) to \(u_k=1\) in turns. Set
+\[
+ w_i=u_{i+1}-u_i,\qquad
+ \epsilon=1/32+10^{-8},\qquad \rad=\sec(\pi/16).
+\]
+For each intermediate angle use an elementary interval
+\([l_i,r_i]\) of width \(1/256\), and use \(l_0=r_0=0\).
+On each \(K_i\) follow the supporting vertex counterclockwise as
+the outward normal turns, using the right-hand limit at ties. Starting at \(-\epsilon\), let \(C_i(q)\)
+denote the distance traveled up to angle \(q\), multiplied by \(\rad\).
+Count both traversals of a segment, and add a full scaled perimeter
+\(B_i\) for each full turn. Let \(U_i\) be the supporting vertex on
+\(K_i\) at \(l_i-\epsilon\), and \(V_{i-1}\) that on \(K_{i-1}\)
+at \(r_i+\epsilon\). The last vertex uses indices modulo \(k\).
+With \(Z^\perp\) denoting rotation through \(\pi/2\), we have
+\[
+ \begin{aligned}
+ W &\le B_{k-1}+\sum_{i=0}^{k-1} H_i(l_i,r_i),\\
+ H_i(l_i,r_i)
+ &= C_{i-1}(r_i+\epsilon)-C_i(l_i-\epsilon)
+     +\max_{P} P\cdot(V_{i-1}-U_i)^\perp .
+ \end{aligned}\tag{6}
+\]
+Maximize over the points at radii \(1,\rad\) on the two end rays of
+the interval and the intersection of the outer tangents. Their convex
+hull contains the entire annular sector.
+
+Indeed wall normals differ from polar angles by at most \(1/32\) turn.
+For run \(i\) append turns at its endpoints with the position fixed
+to cover the full range from \(l_i-\epsilon\) to \(r_{i+1}+\epsilon\),
+using \(r_k=1\). Integrate \(dP\cdot Z^\perp\) by parts with \(Z\)
+the supporting vertex. Each jump costs at most \(\rad\) times its
+length, since \(|P|\le\rad\). Collecting terms at each endpoint gives
+(6), including the extra circuit for the last run. In particular
+the dependence on the angular intervals is additive even for a run
+covering almost the entire boundary.
+
+\lead{Coarser intervals.} For one fixed list of bodies, take a maximum
+of each \(H_i\) separately over all its elementary subintervals.
+Their sum and the wrap term still give an upper bound. Thus on a
+product of dyadic intervals only one-dimensional tables are needed.
+
+\heading{8}{Covering the angles and recovering the paths}
+For ordinary graphs use the least gap tuple under the symmetries of
+Section 6. For each permutation \(\sigma\) whose first moved index is
+\(i\), require \(w_i\le w_{\sigma(i)}\). For the full wheel first
+test whether a chosen gap \(w_0\) can lie outside \([.096,.305]\),
+reflecting to make \(w_1\le w_5\). After exclusion restrict all gaps
+to that interval. For the surplus test put a smallest gap first with
+\(w_1\le w_5\). For the marked arm \(05\) take \(w_0\le w_5\),
+and for the marked link \(06\) take \(w_1\le w_5\).
+
+Use generic gaps first, with distinct entries, intermediate angles
+off grid lines under every permitted symmetry and strict inequalities at the range endpoints.
+Any relevant configuration is a limit of such choices up to the
+finite symmetries. For the restricted tests one can first mix the
+gaps slightly with the equispaced tuple and perturb within the
+allowed range. For a strict violation preserve the chosen violation.
+Passing to a subsequence fixes the symmetry and the elementary
+intervals. Their closed bounds in (6) still apply to the original
+wall points. The perturbations need only approximate the polar
+angles, since (6) already allows all radii in the annulus.
+
+For the normal gap \(\theta=2\pi g/m\) we have
+\(\lvert w-g/m\rvert\le1/m\). If \(\theta<.30\) and \(g=0\),
+\(w\le1/16\). If \(\theta<.30\) and \(g\ge1\),
+\(w\le2g/m<.30/\pi<.096\). If \(\theta>2.30\), then \(g\ge6\)
+and \(w\ge(5/6)g/m>5(2.30)/(12\pi)>.305\).
+All three cases are excluded.
+
+\lead{The twelve paths.} In the collared triangulation the boundary of
+label 6 is nonempty and has even degrees, hence contains a cycle. Every
+simple cycle of the interface graph encloses precisely the triangles of
+6, by edge connectivity and wall access of the other labels. This proves
+uniqueness. An interior vertex cannot have degree one, so branches off
+this cycle reach the wall. Suppress degree-two vertices, preserving both
+incident labels. With six leaves, one independent cycle and \(c\)
+components, the degree sum gives
+\(\sum_{\deg v\ge3}(\deg v-2)=8-2c\le6\).
+The six distinct neighbors require at least six junctions on the cycle.
+Thus \(c=1\), all six are trivalent, and each has one arm. These
+disjoint arms preserve cyclic order in the annulus, so each link
+bounds the face of the intervening run. Remove the terminal collar
+edges, allowing a zero length for a collapsed arm. This proves (1)
+and all the asserted path bounds. \closer
+
+\heading{9}{How to verify the reduction}
+Run \src{python3 checks/seven\_reduction.py} for all three stages.
+To run just one, append \src{-{}-part} and the stage name
+\src{graphs}, \src{finite} or \src{turns}. The last stage uses a
+C++20 compiler with signed 128-bit integers.
+
+\begin{itemize}
+\item \src{seven\_graphs.py} generates the graph lists, checks each
+cut load, and evaluates the scalar, profile and transfer bounds.
+The profile and interior costs are rounded down to millionths.
+\item \src{seven-discrete.json} lists the bodies and indices for Section 6.
+Each of the twelve orders in \src{seven-wheels.json} comes with
+thirteen witnesses.
+\item \src{seven-continuous.json} contains 9,980 lists of bodies in
+eleven ordinary families and four wheel tests. The checker rebuilds
+the cover using \src{seven\_turns.cpp}. Starting with dyadic node 1
+in each coordinate, bisect a smallest node number, breaking ties
+from the first. Its children are \(2j,2j+1\) at node \(j\).
+\end{itemize}
+Tighten interval endpoints for the order of the angles before testing
+the gap restrictions. Exclude boxes incompatible with the strict
+conditions of Section 8. Accept only if a single list gives a lower
+bound above \(T+.00005\) on the whole box using Section 7. A list is
+dropped for descendants only when even the sum of its best coordinate
+scores cannot pass. There are 116,627 exclusions and 1,600,145
+acceptances.
+
+Coordinates of bodies are integers in millionths. Check convexity,
+orientation and the squared distances on vertices. Round square roots
+of shoelace areas down to millionths, with one unit added for \(b_+\).
+Round a negative lower bound on the area bracket up to zero. The Python
+interval grid has step \(10^{-44}\), as in \cite[Section 8]{six}.
+For (6) enclose unit normals and sector vertices to within \(10^{-15}\)
+per coordinate, testing unique supports by dot products with this error.
+Advance by less than a quarter turn per step so that no whole circuit
+is missed. Round individual jump lengths up by squared comparison,
+then their scaled values and the endpoint maxima up, in units of
+\(10^{-8}\). Group the cumulative terms by body before comparing. Each difference
+for one body uses the same rounded jumps, cancelling the common prefix
+exactly. Its remaining jumps all have positive sign. No separate
+upper bound for an individual rounded endpoint term is needed.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{pol} Companion note, \emph{Equal areas in polygons}.
+\bibitem{six} Companion note, \emph{Six equal areas in regular polygons. Reduction to a wheel}.
+\bibitem{pent} Companion note, \emph{Six equal areas in a regular pentagon}.
+\end{thebibliography}
+\endgroup
+\end{document}

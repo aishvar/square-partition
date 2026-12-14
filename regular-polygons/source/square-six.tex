@@ -1,0 +1,745 @@
+\documentclass[11pt,letterpaper]{article}
+\newcommand{\runningtitle}{SIX REGIONS IN A SQUARE}
+\input{proofstyle}
+\hypersetup{pdftitle={Six equal areas in a square},
+ pdfsubject={A sharp computer-assisted perimeter bound for six regions}}
+\newcommand{\EA}{\mathbb E}
+\newcommand{\Ls}{L_\star}
+\newcommand{\Fs}{\Phi_\star}
+\newcommand{\ps}{p_\star}
+\newcommand{\Ns}{N_\star}
+\newcommand{\Ms}{M_\star}
+\newcommand{\zs}{z_\star}
+\newcommand{\as}{a_\star}
+\newcommand{\refp}{p_{\rm ref}}
+\newcommand{\cost}{\mathcal A}
+\begin{document}
+\opening{RESEARCH DRAFT}{Six equal areas in a square}
+\lead{Theorem.} Partition the unit square into six measurable regions of
+area \(1/6\). The least sum of their full perimeters is
+\[
+ \boxed{\displaystyle P_6=4+\frac{4\Fs}{\sqrt6}
+       =9.87989250321382859599\ldots .}
+\]
+Here \(\Fs\) is the critical value specified in Section 1. The minimum is
+unique up to square symmetries, relabeling and null sets. Regions may be
+disconnected. We use De Giorgi perimeter.
+
+\fig{.98}{six.pdf}
+\smallnote{The minimizing network and its upper half. There are four corner
+regions, one interior region and a region along the right side. The only
+straight interface is the segment from the left midpoint to \(W\).}
+
+\lead{Strategy.} The model fits the numerical topology in Cox and Flikkema
+\cite{cox}. A proof must justify the topology and symmetry. First retain
+one connected piece of each label. Randomly assign the other pieces to
+retained neighbors. In expectation the perimeter saving pays for the
+area errors of all six regions. A finite test of contacts and convex bodies
+then reduces the proof to the two networks in Section 7.
+
+The first network is a tree. A signed-area estimate and a small grid give
+a strict inequality. The other is a wheel. We reduce that case to two
+inequalities on seven variables, coupled through two common coordinates.
+The center of the calculation is a strictly convex local comparison.
+An integer subdivision check deals with the rest of the domain.
+
+\lead{Scale.} Enlarge the square to side \(s=\sqrt6\), put \(h=s/2\)
+and write \(L\) for half the sum of relative perimeters, so the original
+sum is \(4+2L/s\). Now the target areas are one. The value of \(L\) in
+the model is \(\Ls=2\Fs\). We work with \(L\le T=7.2014\), where \(T>\Ls\).
+All decimal cutoffs used for bounds are rational numbers.
+
+\smallnote{This is an AI-assisted, computer-assisted research draft. It has
+not undergone human peer review or formal verification. Section 15 lists
+the complete checks.}
+
+\heading{1}{An exact specification of the minimum}
+Use \([0,s]\times[-h,h]\). In the proposed symmetric model put
+\(W=(a,0),\ P=(x,y),\ R=(u,v)\). Write
+\[
+ F_t(d)=\int_0^d\sqrt{1-t^2r^2}\,dr,\qquad
+ i=\sqrt{(x-a)^2+y^2},\quad j=\sqrt{(u-x)^2+(v-y)^2}.
+\]
+For the upper left, upper right, central and right middle regions use
+prices \(p,0,M,N\), respectively. Define
+\begin{align*}
+ A_0&=(a+x)y/2+x(h-y),\\
+ C_0&=uv-(x+u)(v-y)/2-(a+x)y/2,\qquad D_0=(s-u)v,\\
+ \Phi&=a/2+F_p(h-y)+F_{-N}(s-u)+F_{M-N}(v)\\
+ &\quad+2F_{p-M}(i/2)+2F_{-M}(j/2)
+       +p(1-A_0)+M(1/2-C_0)+N(1/2-D_0).
+\end{align*}
+Take the unique zero of \(\nabla\Phi\) in the closed box of radius
+\(10^{-7}\) in the maximum norm about the following vector in the order
+\(a,x,y,u,v,p,M,N\).
+\[
+ \begin{gathered}
+ (.40746491,\ 1.01448880,\ .66969013,\ 1.51818394,\ .38827607,\\
+ \hfill -.17643677,\ .29078899,\ .47063491).
+ \end{gathered}
+\]
+Use a subscript \(\star\) for its entries and its value \(\Fs\).
+Section 12 verifies existence, uniqueness and the displayed digits.
+
+\lead{Realization.} Draw the minor circular arcs \(WP,PR\) with signed
+curvatures \(p-M,-M\), positive for a left turn. Draw \(PT,RS\) with
+curvatures \(p,-N\), meeting the top and right walls normally. The central
+arc, oriented from the reflection of \(R\) to \(R\), has curvature \(M-N\)
+and crosses the midline at \(K\). Reflect the other arcs and add the left
+spoke. With \(g_t(d)=(1-\sqrt{1-t^2d^2})/t\), we have
+\[
+ T_x=x+g_p(h-y),\qquad S_y=v+g_N(s-u),\qquad K_x=u+g_{M-N}(v).
+\]
+They lie in \((.987,.988),(.603,.604),(1.504,1.505)\), respectively.
+The two oblique arcs are monotone in each coordinate, since
+\(2\min(|\Delta x|,|\Delta y|)>|t|(\Delta x^2+\Delta y^2)\)
+on each chord. The endpoint ranges and the short turns of the other
+arcs now give disjoint interiors. Section 11 derives the area formulas.
+In particular the three price derivatives impose the three independent
+areas, and the upper half has interface cost \(\Fs\) with half the left spoke.
+
+\heading{2}{Controlling disconnected pieces}
+By the density, volume correction and trace arguments of \cite[Section 10]{square},
+we may prove the inequality on finite polygonal partitions with exact areas
+and a single label near each corner. Use a conforming triangulation. A piece
+is a maximal collection of triangles of the same label connected across
+edges. For each label \(i\), retain a largest piece of area \(m_i\) and put
+\[
+ d_i=1-\sqrt{m_i},\qquad y_i=\sum_U\sqrt{|U|},\qquad
+ D=\sum_i d_i,\quad Y=\sum_i y_i,\quad b=\sqrt{\pi},
+\]
+where \(U\) ranges over its discarded pieces. Full perimeters add over pieces.
+Ordinary planar isoperimetry gives \(2b(6-D+Y)\le 4s+2T\), hence
+\[
+ 0\le Y-D\le (2s+T)/b-6<.827 .
+\]
+Each \(y_i-d_i\ge0\). Under a common cap on summands with fixed sum,
+the sum of their square roots is least when the cap is filled repeatedly
+followed by one remainder. This follows by transferring mass between
+two unsaturated summands and using concavity. Thus \(m_i>.325\), since
+\(3\sqrt{.325}+\sqrt{.025}-1>.868\).
+
+\lead{A dichotomy.} Put \(r=1-1/\sqrt2,\ t=1-1/\sqrt3\) and
+\(d_0=1-\sqrt{.325}\). With the cap \(m_i\), the same argument gives
+\(y_i-d_i\ge f(d_i)\), where
+\[
+ f(d)=j(1-d)+\sqrt{1-j(1-d)^2}-1,\qquad
+ j=\begin{cases}1&0\le d\le r,\\2&r\le d\le t,\\3&t\le d\le d_0.\end{cases}
+\]
+The branches agree at shared endpoints. Each is increasing and concave
+by differentiation. If \(D\ge .43\), first reduce entries to total .43.
+Move pairs of entries to endpoints of their branch intervals until at most
+one is interior, without increasing the sum of \(f\). Since
+\(d_0<.43<2r\), one positive endpoint \(v\in\{r,t,d_0\}\) and one
+remainder suffice. The three values \(f(v)+f(.43-v)\) exceed
+\(.782,.845,.881\), respectively.
+
+Consequently if \(D\ge .43\), the total excess of the full piece perimeters
+over their separate disk bounds is less than
+\[
+ 2b(.827-.782)<.16.
+\]
+We rule this out by accounting for the four straight sides of the container.
+
+\heading{3}{The wall contribution and a mass estimate}
+\lead{Straight sides force excess.} In the last alternative of Section 2
+each piece has full perimeter \(P\le 2b+.16<3.71<2s\). It cannot touch
+opposite sides, by projecting its boundary onto their common normal.
+Use its convex hull, of perimeter at most \(P\) and area at least its area
+\(a\). Indeed the outer polygonal walk encloses the piece, and replacing
+its arcs between extreme vertices by chords cannot increase length.
+
+On each contacted side let \(l\) be the total length of contact. The hull
+contains a segment of length \(l\) on that wall. Attach an outward isosceles
+triangle of base \(l\) and height \(l^2/(2P)\). The triangles lie in disjoint
+exterior strips. They add area \(G=\sum l^3/(4P)\), with perimeter cost
+at most \(\sum l^3/(2P^2)\), by the square-root inequality. Apply ordinary
+isoperimetry to the enlarged hull and rationalize \(\sqrt{a+G}-\sqrt a\).
+Since \(a\le P^2/(4\pi)\), \(l\le P/2\) and \(\sum l\le P\), this gives
+\[
+ P-2b\sqrt a\ \ge\
+ \left(\frac{\pi}{1+\sqrt{1+\pi/4}}-\frac12\right)
+ \sum\frac{l^3}{P^2}\ \ge\ .84\sum\frac{l^3}{P^2}.
+\]
+There are at most two wall incidences per piece. Summing and using
+Hölder's inequality gives total excess at least
+\(.84(4s)^3/[2(4s+2T)]^2>.33\), a contradiction. Thus \(D<.43\).
+
+\lead{A lower envelope.} Let \(g\) interpolate linearly between
+\[
+ (0,0),\quad (.293,1.253),\quad (.46,2.230).
+ \qquad\text{We claim}\qquad bY\ge g(D).
+ \tag{1}
+\]
+Put \(c=2.414,\ k=3.30\). For \(d_i\le r\) we have
+\(y_i\ge\sqrt{2d_i-d_i^2}\ge c d_i\). For \(d_i\ge r\),
+\(y_i\ge cr+k(d_i-r)\) by concavity of \(f(d)+d\) on each branch
+and evaluation at \(r,t,d_0\). Thus \(y_i\ge c d_i\) throughout.
+
+For \(D\ge .293>r\), at most one entry exceeds \(r\). If one does, all the
+others are at most \(.43-r\), and \(\sqrt{2d-d^2}\ge3.68d\) there.
+If none does, minimize the sum of \(\sqrt{2d_i-d_i^2}\) under the cap \(r\),
+giving one full cap and a remainder. Either way
+\(Y\ge cr+k(D-r)\ge c(.293)+k(D-.293)\). Multiplying by \(b\) and
+checking the endpoints of both lines proves (1).
+
+\heading{4}{Averaging the assignments}
+Group discarded triangles by edge connectivity, ignoring labels.
+Every such group \(U\) shares edges with at least one retained piece.
+Let \(A_U^0\) be the set of these retained labels, \(k_U=|A_U^0|\), and
+\(H_U\) the total length of those contacts. Assign \(U\) uniformly to
+one of these labels, independently over groups. Every resulting region
+\(G_i\) is connected across edges, has area \(a_i\ge m_i\), and every corner
+retains a single label near it. Let \(L_G\) be the new interface length.
+
+Let \(I_U\) be the original interface length between discarded pieces in
+\(U\). Distinct groups share no edges. By maximality of pieces every
+discarded-to-retained edge originally separates different labels. Thus
+\[
+ \EA(L-L_G)=\sum_U (I_U+H_U/k_U),\qquad
+ bY\le\sum_U(2I_U+H_U)/c_U ,
+ \tag{2}
+\]
+where \(c_U=2,\sqrt2,1\) as \(U\) touches zero, one or at least two walls
+along intervals. Indeed each discarded piece has area at most \(1/2\).
+With no wall use planar isoperimetry, with one wall reflect once, and in
+general use the square inequality \cite[Section 1]{square}. In our scale the
+last gives relative perimeter
+\[
+ p(E)\ge\min\{s,b\sqrt{|E|},b\sqrt{6-|E|}\}.
+ \tag{3}
+\]
+Summing over pieces within a group proves the second bound in (2).
+
+\lead{The assertion to prove.} Every outcome admits a rate
+\(\beta\in[0,.48]\) depending only on its contacts such that
+\[
+ L_G+\beta bY\ge\Ls.
+ \tag{4}
+\]
+For any group, fixing all assignments except its own, the sum of the rates
+over its \(k_U\) choices is at most \(.996 c_U\).
+
+\lead{Consequence.} Then \(\EA\beta\le .996c_U/k_U\) for each group.
+With \(I=\sum I_U,\ H'=\sum H_U\), (2) gives
+\[
+ L\ge \EA(L_G+\beta bY)+.04 I+\frac{.004}{6}H'
+   \ \ge\ \Ls+.04 I+\frac{.004}{6}H'.
+ \tag{5}
+\]
+Here \(1-2\EA\beta/c_U\ge.04\). All quantities \(I_U,H_U,c_U,k_U,Y\)
+refer to the original partition. The correlation of rate and perimeter saving
+presents no problem. If there are no groups, \(Y=0\) and (5) is immediate.
+
+\heading{5}{Bounds from the contact graph}
+A pattern consists of four sets \(F_j\) of labels present along intervals
+on the right, top, left and bottom walls, and an undirected graph \(e\)
+on the six labels. Include every pair sharing an edge and every consecutive
+pair along the boundary. For the latter convention insert a thin collar
+by dilation about the center, extending each wall interval radially.
+The edge graph of this enlarged partition is exactly \(e\).
+
+\lead{Convex bodies.} Give each label a compact convex polygon \(K_i\),
+possibly a point or segment, and put \(p_i=\sqrt{|K_i|}\),
+\(p_{\max}=\max p_i\). Require \(|v-w|\le1\) whenever \(v\in K_i,\ w\in K_j\)
+and \(ij\in e\). For the support function \(h_K(n)=\max_{v\in K}v\cdot n\)
+and wall normals \(n_j\) put
+\[
+ B=2\sum_i p_i-s\sum_{j=1}^4\max_{i\in F_j}h_{K_i}(n_j).
+\]
+The full anisotropic perimeter of \(G_i\) is at least \(2p_i\sqrt{a_i}\)
+by the Wulff inequality. Translations have zero net flux. The supports
+at an interface sum to at most one. Subtracting the wall terms and using
+\(\sqrt{a_i}\ge1-d_i\) yields \(L_G\ge B-2p_{\max}D\), as in
+\cite[Section 6]{square}. All lengths here exclude the collar.
+
+Require \(B\ge T\) and use the least multiple of .001 at least .120 passing
+the following two tests with the rounded values of Section 15.
+\[
+ B+1.253\beta\ge T+.586p_{\max},\qquad
+ B+2.230\beta\ge T+.920p_{\max}.
+\]
+These check the remaining knots of \(B+\beta g(D)\ge T+2p_{\max}D\).
+Thus \(L_G+\beta bY\ge T\). A witness works also for any subset of its
+wall contacts and edges. Use the lowest rate obtained under relabelings
+and square symmetries.
+
+\lead{Enumeration.} Record the cyclic runs of boundary labels starting at
+the southeast corner. Disjoint connected label groups cannot alternate
+on the boundary, by Jordan separation \cite[Section 3]{square}. For each
+bipartition with connected induced graphs, the word therefore has at most
+two changes of group. Apply this to the five cuts of a spanning tree to
+bound its length by ten. Enumerate these words by first occurrence,
+all connected graphs among \(2^{15}\) possibilities containing consecutive
+pairs and passing the cut tests, and all nondecreasing intervening corner
+indices. Allow a repeat of the first run at the end. Each side includes
+both corner runs. Remove duplicate wall placements per word. Of 574,860
+choices, only the two classes in Section 7 lack a convex-body bound.
+
+\heading{6}{Every conditional sum}
+The two exceptional classes receive rates .480 and .430. The full
+calculation gives 186 pattern classes of rate above .120 including those
+two. We verify the conditional assertion in Section 4 for all of them.
+
+Build the collar once using the original wall edges independently of
+assignments. Hold all but one group fixed and regard the remaining group
+as a temporary label. Let \(A\) include all its neighbors in the enlarged
+graph, so \(A_U^0\subseteq A\). If the group is assigned to \(j\in A_U^0\),
+the observed pattern has
+\[
+ e_j=e_0\cup\{\{j,i\}:i\in A\setminus\{j\}\},\qquad
+ F_{j,v}=F_{0,v}\cup\begin{cases}\{j\}&\text{group touches wall }v,\\
+                \varnothing&\text{otherwise}.\end{cases}
+\]
+The subscript zero denotes contacts away from the temporary label.
+This follows by identifying that label with \(j\), suppressing loops and
+repetitions. It still holds when several groups meet at an old wall vertex,
+because their assignments are fixed.
+
+\lead{Finite test.} For \(k_U\le2\) the sum is at most .960. If every
+rate is at most \(1/6\), its being a multiple of .001 gives a sum at most
+\(6(.166)=.996\). Otherwise begin with an observed pattern of rate above
+\(1/6\), up to symmetry. For each possible current recipient \(j\) do the
+following.
+\begin{enumerate}
+\setlength\itemsep{1pt}
+\item Try every \(A\) of size at least three containing \(j\) and otherwise
+contained in the neighbors of \(j\) in \(e_j\).
+\item Remove any subset of the edges from \(j\) to \(A\setminus\{j\}\)
+to obtain \(e_0\). This allows these edges to occur elsewhere as well.
+\item Choose any subset of the walls containing \(j\) as those touched
+by the group. Remove \(j\) from an arbitrary subset of them to get \(F_0\).
+\item Form all outcomes for \(h\in A\) by the displayed rule. Sum the rates,
+using .120 for cases outside the stored list. The sum dominates the actual
+one by nonnegativity, since all actual outcomes are covered.
+\end{enumerate}
+The 131,332 tests give the following maxima. Each row satisfies the
+corresponding bound \(.996c_U\).
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Walls touched by group \(\backslash\ |A|\) & 3 & 4 & 5 & 6\\\midrule
+None &1.440&1.472&1.391&1.276\\
+One &1.129&1.111&1.135&1.008\\
+Two or more &.986&.881&.987&.902\\\bottomrule
+\end{tabular}
+\end{center}
+
+\heading{7}{The two exceptional networks}
+Up to symmetries and relabeling, the two remaining patterns are the following.
+The notation lists the four side sets in cyclic order and then the edges.
+\[
+\begin{array}{lll}
+\text{Tree}&01,\ 123,\ 345,\ 05 &01,02,04,05,12,23,24,34,45\\
+\text{Wheel}&01,\ 12,\ 23,\ 034 &01,04,05,12,15,23,25,34,35,45
+\end{array}
+\]
+In both graphs the complement of each vertex is connected. Thus each wall
+label occurs in just one run, by the same separation argument. Common
+corner labels and the wall sets force the indicated cyclic orders.
+
+\fig{.98}{six-skeletons.pdf}
+\smallnote{The edges are schematic polygonal paths. In the wheel put
+\(1=A_+,\ 0=B_+,\ 2=A_-,\ 3=B_-,\ 4=D,\ 5=C\), using a square symmetry.
+The right side is the one with three runs.}
+
+\lead{Tree.} In the collar the interfaces form a tree with six leaves
+\cite[Section 3]{square}. Suppress vertices of degree two. There are at
+most three non-leaf branches, and each of \(02,04,24\) requires one.
+Hence all junctions are trivalent. The face rule for consecutive leaves
+in that reference places the three corner regions \(1,3,5\) at the ends
+of the three branches from a central junction \(O\).
+
+\lead{Wheel.} Label \(C\) alone misses the wall. Any simple cycle of
+interfaces encloses only triangles of \(C\), since a wall label must be
+able to reach its wall through same-label triangles. There is a cycle
+bounding the interior face. There cannot be two distinct cycles, because
+each encloses all of \(C\) by edge connectivity, and only \(C\).
+The cycle component reaches the wall, since an isolated cycle with no
+outgoing branches would have just one exterior neighbor. Every other
+component would be a tree reaching the wall. With \(k\) components, adding
+the boundary gives \(5+1+1-k\) interior faces by Euler's formula, so \(k=1\).
+With five leaves and one cycle there are at most five junctions of degree
+at least three. The five distinct neighbors of \(C\) force at least five
+on the cycle. There is thus one spoke from each cycle vertex to a wall
+transition. In both cases remove the collar, allowing zero-length spokes.
+
+\heading{8}{The tree estimate}
+Assume \(L_G+.48bY\le T\). By Section 3, \(.48bY\ge2.05D\).
+Each of the three corner regions \(1,3,5\) has relative perimeter at
+least \(b(1-d_i)\). They share no edges. Each of the three arms from
+\(O\) has length at most \(T-3b<1.885\), and each corner perimeter is at
+most \(T-2b<3.657\), absorbing the deficits in \(2.05D\).
+
+A wall branch separating \(i,j\) has length at most
+\[
+ L_G-\tfrac12\left(p(G_i\cup G_j)+\sum_{k\ne i,j}p(G_k)\right).
+\]
+Indeed the subtracted term counts exactly the interfaces other than
+\(ij\). The pair perimeter is at least \(s(2-d_i-d_j)/2\) by (3),
+since the complement has area at least \(4-2D\) and \(b/\sqrt2>s/2\).
+Among the other four, at least one touches just one wall, with bound
+\(\sqrt2 b(1-d_k)\) by reflection. Use \(b(1-d_k)\) for the others.
+Thus the wall branch has length at most \(T-(s+3b+\sqrt2b)/2<2.065\).
+
+\lead{Local coordinates.} Give labels \(2,4\) the price \(\mu=.6\)
+and label 0 price zero. Write \(O=(A,B)\) from the southwest corner.
+In coordinates at a corner \(1,5,3\), respectively, write \(O=(a,b')\)
+and its outer junction \(P=(x,y)\). Use the following local data with \(g\)
+the neighboring price on the \(y\)-axis and \(\mu\) on the \(x\)-axis.
+\[
+ (a,b',g)=(B,s-A,0),\quad (A,s-B,0),\quad (s-A,s-B,\mu).
+\]
+Put \(d=|O-P|\). The two wall paths of perpendicular distances \(x,y\)
+have signed caps \(\delta_x,\delta_y\), positive for a gain by this corner.
+Its area is \(xy+\delta_x+\delta_y\). The adjacent side regions receive
+signed trapezoids \((b'-y)(a+x)/2,\ (a-x)(b'+y)/2\), respectively, less
+the corresponding caps, and opposite caps of \(OP\). The remaining rectangle
+of area \(AB\) belongs to label 0 and has zero price. These identities
+follow by closing along the perpendiculars from \(O\) to the walls and
+using Green's formula, so no monotonicity of the paths is required.
+They can first be read in the collar and then passed to the limit.
+
+\lead{Price budget.} For each label and \(0\le t\le1.2\),
+\(t(1-a_i)\le .48b y_i\), since \(a_i\ge m_i\) and every discarded
+piece has area at most \(1/2\), giving \(y_i\ge\sqrt2(1-m_i)\).
+We can therefore add the priced area errors before applying curve bounds.
+
+\heading{9}{A finite inequality for the tree}
+For a wall path of length \(\ell\), perpendicular distance \(x\) and
+signed cap \(\delta\), we use \(\ell-t\delta\ge F_t(x)\) if
+\(|t|\ell\le2\pi/3,\ |t|x\le5/6\). For fixed endpoints at distance \(d\)
+use \(2F_t(d/2)\) with the corresponding half-chord condition.
+These signed-area inequalities and \(|\delta|\le\ell^2/\pi\) for wall
+paths are proved in \cite[Section 4]{square}. Put
+\[
+ B_t(x)=x\big(1-(tx)^2/6-.044(tx)^4\big).
+\]
+For \(|tx|\le.8\), \(F_t(x)\ge B_t(x)\) by comparing derivatives and
+squaring. For a corner choose \(t=j/40\) from zero to \(1\) if \(g=0\),
+or to \(1.2\) otherwise, with \(|t-g|x,|t-\mu|y\le.8\). Its contribution
+from the two paths, after pricing, is bounded below by
+\[
+ H=B_{t-g}(x)+B_{t-\mu}(y)+t(1-xy).
+\]
+As an alternative spend that corner's budget directly, with its price zero.
+Writing \(P'\) for its relative perimeter and \(r_0=|g-\mu|/2\), use
+\[
+ H=1.77-r_0+(g+\mu)(.30-xy)/2 .
+\]
+Indeed \(g\delta_x+\mu\delta_y\) is at least the last term minus
+\(r_0(P')^2/\pi\), since \(a_i>.325\). Also
+\(P'-r_0(P')^2/\pi+2.05d_i\ge1.77-r_0\) by concavity and checking
+\(P'=b(1-d_i),3.657\). The three arms have \(|t|=|\mu-g|\) in the
+curve estimate. Thus \(L_G+.48bY\) is bounded below by \(2\mu\) plus
+the sum over the three corners of
+\[
+ H+d-(\mu-g)^2d^3/20
+   -g(b'-y)(a+x)/2-\mu(a-x)(b'+y)/2 .
+ \tag{6}
+\]
+The cubic bound follows from \(B_t\) since \(|t|d/2<.57\).
+
+\lead{Grid.} Use mesh \(s/20\) on each coordinate. Fix one admissible
+choice of \(H\) per \((x,y)\) cell. Split each \((a,x)\) and \((b',y)\)
+grid square along the increasing diagonal. The two differences now lie
+in one grid cell. Replace \(+d\) by projection toward that cell's center.
+Then (6) is concave in each coordinate pair separately, holding the other
+pair fixed. It dominates the product barycentric interpolation of its
+vertex values. Minimize these at fixed \(a,b'\), using the worst incident
+choices for \(H\) and the projection. The weights at the upper \(a\) and
+\(b'\) endpoints are their fractional grid positions, independent of \(x,y\).
+Thus the three bounds combine with the same bilinear weights on \(A,B\),
+allowing for coordinate reversals. The least rounded total at the 441
+vertices is \(7.2433795>T\), excluding the tree.
+
+\heading{10}{Length bounds for the wheel}
+Assume \(L_G+.43bY\le T\). For the wheel of Section 7 we use eight
+additional convex-body certificates. They give bounds on individual
+path lengths without assuming that those paths are short arcs.
+
+\lead{Area budget.} The first certificate gives \(B\ge7.138\) and
+\(p_{\max}\le .60\) in Section 5. As \(.43bY\ge .43b(2.414)D\), we get
+\[
+ T\ge 7.138+\big(.43b(2.414)-1.20\big)D ,
+\]
+so \(D<.1\). In fact \(D<.01\). For \(D\in[.01,.1]\) use
+\(Y\ge\sqrt{2D-D^2}\), by summing the square roots of the discarded
+areas. The concave function \(7.138+.43b\sqrt{2D-D^2}-1.20D\) exceeds
+\(T\) at both endpoints.
+
+Consequently \(1-m_i<.02\). For any six prices in \([-.9,1.3]\),
+\[
+ \sum_i t_i(1-a_i)\le .43bY .
+ \tag{7}
+\]
+Subtract their minimum, using \(\sum a_i=6\). Now
+\(2.2(1-m_i)\le2.2\sqrt{.02}\,y_i<.43b y_i\) for nonzero errors.
+
+\lead{Charging selected edges.} For the other certificates reduce the
+permitted body distance from 1 to \(1-\delta\) on selected pairs of
+total interface length \(J\). Section 5 now gives
+\(L_G\ge B-2p_{\max}D+\delta J\). Each has \(p_{\max}\le.91\), hence
+\(T\ge B+\delta J\). The last column follows from \(B+\delta J_{\max}>T\).
+A sign on a path indicates its upper or lower copy, as named by the
+combinatorial order alone. We have not assumed the junctions lie on
+the corresponding sides of the horizontal midline.
+\begin{center}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Path or paths & Pairs in Section 7 & \(\delta\) & \(J_{\max}\)\\\midrule
+Left spoke & 12 & .52 & .80\\
+Top spoke & 01 & .55 & .85\\
+Upper right spoke & 04 & .51 & 1.14\\
+\(WP_+\) & 15 & .49 & 1.26\\
+\(P_+R_+\) & 05 & .45 & .88\\
+\(R_-R_+\) & 45 & .55 & 1.09\\
+Both right spokes & 04,34 & .38 & 2.04\\\bottomrule
+\end{tabular}
+\end{center}
+Reflection gives the corresponding individual bounds below.
+
+\heading{11}{A comparison on each half of the wheel}
+In the upper frame write \(W=(a,w), P_+=(x,y), R_+=(u,v)\).
+For the lower frame reflect in the midline and use \(-w,x',y',u',v'\)
+in place of \(w,x,y,u,v\). Put
+\(z=(u+u')/2,\ l=u-z,\ d=(v+v')/2,\ r=\sqrt{d^2+l^2}\).
+The half chord between the two right junctions is \(r\le.545\).
+Use prices \(p,q\) on \(A_+,B_+\), independently \(p',q'\) on
+\(A_-,B_-\), and common \(M,N\) on \(C,D\). With perpendicular
+wall legs and straight chords the signed reference areas for the upper frame are
+\[
+\begin{aligned}
+ A_0&=(a+x)(y-w)/2+x(h-y),\\
+ B_0&=(x+u)(v-y)/2+s(h-v)-x(h-y),\\
+ C_0&=zv-(x+u)(v-y)/2-(a+x)(y-w)/2,\qquad D_0=(s-z)v .
+\end{aligned}
+\]
+Indeed integrate \(X\,dY\) around the faces, in the collar and then in
+the limit. The central chord contributes \(z(v+v')\) to \(C\).
+Only the two-frame sums for \(C,D\) are actual reference areas.
+
+Let \(\bar F_t(v)=F_t(v)\) for \(v\ge0\) and \(v\) otherwise. The two
+frames contribute the following expression each, with
+\(i=|(x-a,y-w)|,\ j=|(u-x,v-y)|\).
+\begin{align*}
+ \cost={}&\tfrac12 F_{2(p-\ps)}(a)+F_{p-q}(h-y)+F_{q-N}(s-u)
+           +\bar F_{M-N}(v)\\
+ &+2F_{p-M}(i/2)+2F_{q-M}(j/2)+p(1-A_0)+q(1-B_0)\\
+ &+M(1/2-C_0)+N(1/2-D_0)+.84l^2+\alpha w+\tau l .
+ \tag{8}
+\end{align*}
+For the choices in Section 12, \(L_G+.43bY\ge\cost+\cost'\).
+Indeed add (7), then use the curve estimates of Section 9. Each path's
+signed cap enters with the price difference between its two sides.
+The last two terms cancel. The left spoke has bound \(F_{p-p'}(a)\),
+at least the sum of the two half terms by evenness and concavity in the price.
+For \(t=M-N\), \(\bar F_t\) is concave, and on \([0,.545]\) its derivative
+is above .94. Now \(r-d\ge l^2/1.09\) since \(r+d\le1.09\)
+(and \(l=0\) if \(r+d=0\)). Thus
+\(2F_t(r)\ge\bar F_t(v)+\bar F_t(v')+1.68l^2\).
+
+\lead{The model.} At the symmetric data of Section 1, the minor arcs give
+equality in these curve actions. For a fixed chord or a perpendicular wall
+leg, differentiating the arc action with respect to curvature gives minus
+the signed cap, directly from \(F_t\). Thus the derivatives in \(p,M,N\)
+of \(\Phi\) are the corresponding target areas minus actual areas, per
+upper half. The remaining area follows by subtraction. This proves attainment.
+
+\heading{12}{The parameters and a local minimum}
+Put \(\zs=u_\star,\ \Delta a=a-\as,\ \Delta z=\min(z,1.95)-\zs\).
+Both frames use the same choices
+\[
+\begin{aligned}
+ M&=\Ms,\qquad N=\Ns+.90\Delta z,\\
+ \alpha&=\alpha_\star+1.45\Delta a+.10\Delta z,\qquad
+ \tau=\tau_\star-.30\Delta a-.08\Delta z,\\
+ \alpha_\star&=\frac{y_\star}{i_\star}
+     \sqrt{1-(\ps-\Ms)^2i_\star^2/4}
+      +(\Ms-\ps)(\as+x_\star)/2,\quad
+ \tau_\star=(\Ns-\Ms)v_\star .
+\end{aligned}
+\]
+In each frame it suffices to find \(p,q\in[-.9,1.3]\) such that
+\(\cost\ge\Fs\). Require the following bounds, in the displayed order,
+\[
+ \big(|2(p-\ps)|,\ |p-q|,\ |q-N|,\ |p-M|,\ |q-M|,\ |M-N|\big)
+ \le (1.82,1.61,1.79,1.27,1.66,.58).
+\]
+Also require the first three times \(a,h-y,s-u\), respectively, to be
+at most .83. By Section 10 the curve hypotheses all hold, including
+those for the actual price jump \(p-p'\) on the left.
+
+\lead{Root check.} Set \(X=(a,x,y,u,v,p,M,N)\) and let \(X_0\) be the
+rational seed in \src{six\_local.py}. Let \(B\) be the rational matrix
+formed from midpoints of outward intervals for the inverse of the midpoint
+Hessian at \(X_0\). With radius \(R=10^{-24}\), the checks give
+\(\|B\nabla\Phi(X_0)\|_\infty<R/4\) and
+\(\|I-B\nabla^2\Phi\|_\infty<1/2\) on both the small box and the
+larger box of Section 1. Hence \(X\mapsto X-B\nabla\Phi(X)\) is a
+contraction into the small box and has at most one fixed point in the
+larger box. The norm test implies \(B\) is invertible. This proves the
+specification and isolates the stated root.
+
+\lead{Local prices.} Let \(e\) be the deviation of \((a,z,w,x,y,u,v)\)
+from \((\as,\zs,0,x_\star,y_\star,\zs,v_\star)\). On \(\|e\|_\infty\le.002\) use
+\[
+ p=\ps+(-2,0,4,-4,2,0,1)\cdot e/4,\qquad
+ q=(0,1,0,1,1,-1,3)\cdot e/4.
+\]
+These prices satisfy the bounds above. At zero the comparison is \(\Fs\).
+The gradient vanishes by stationarity of \(\Phi\), the remaining area
+equation for \(q\), and the choices of \(\alpha_\star,\tau_\star\) canceling
+the \(w,l\) derivatives with \(u\) fixed. The Hessian is positive definite
+throughout the box by the interval elimination of Section 15. Thus the
+comparison is strict there except at the center.
+
+\heading{13}{The global inequality}
+Section 10 puts \((a,z,w,x,y,u,v)\) in the following closed box.
+Use \(s\in(2.449,2.45)\), \(i\le1.26,\ j\le.88\) and the bounds on
+the spokes, including \(2(s-z)\le2.04\).
+\[
+\begin{array}{c|rrrrrrr}
+     &a&z&w&x&y&u&v\\ \hline
+ \text{lower}&0&1.429&-.886&.429&.374&1.309&-.506\\
+ \text{upper}&.80&2.45&1.225&2.06&1.225&2.45&1.225
+\end{array}
+\]
+Also \(1.309\le 2z-u\le 2.45\) and \(|u-z|\le.545\).
+We split at \(z=1.95\) and use boxes. A box off the feasible domain
+can be omitted using the preceding tests. A box wholly within the local
+neighborhood uses Section 12. Otherwise try constant prices \(p,q\),
+checking all price bounds at the extremal arguments. Extend the wall
+primitives by the same linear rule as \(\bar F\) for negative arguments
+on the slightly enlarged box.
+
+\lead{Affine bounds.} Compute an enclosing interval \([l_0,l_1]\) for
+each of \(i,j\), intersecting with its known upper bound. For a displacement
+\(V\) whose norm lies there and any vector \(b'\), concavity in the radius gives
+\[
+ 2F_t(|V|/2)\ \ge\ b'\cdot V+
+ \min_{k=0,1}\{2F_t(l_k/2)-|b'|l_k\}.
+\]
+Use this on both oblique chords. Replace \(.84(u-z)^2\) by its affine
+tangent at the midpoint difference. It only remains to bound the resulting
+expression on the entire box. The affine substitutes themselves extend
+there even when a vertex violates a chord constraint.
+
+\lead{Vertex test.} In each coordinate separately the primitives left in
+(8) are concave, since their distance and price arguments use different
+coordinates. The polynomial part is separately affine except for a
+\(z^2\) coefficient \(.90v+.08\) when \(z\le1.95\). There subtract
+\[
+ \max(0,.90v+.08)(z-z_{\rm mid})^2 .
+\]
+This gives a separately concave lower bound, including in \(v\).
+Its minimum occurs at a vertex. At fixed \(a,z,x,u\) the endpoint minima
+over \(w,y,v\) are independent. This accounts for all 128 vertices with
+only 16 choices of the first four entries.
+
+The integer tests of Section 15 give a strict lower bound above \(\Fs\)
+on every box certified this way. When a test is inconclusive, bisect the
+box. All subdivisions terminate. The two comparisons (8) now prove (4)
+for the wheel and complete the lower bound by (5).
+
+\heading{14}{Rigidity in the limit}
+Consider a partition attaining the bound. Use exact polygonal approximants
+with \(L\to\Ls\) as in Section 2. By (2) and (5), \(Y\to0\). Choose an
+outcome with \(L_G+\beta bY\le L\), possible by the first inequality of
+(5). Eventually \(L<T\), so Sections 5 and 9 force the wheel. Pass to a
+subsequence fixing its placement and labels. The area reassigned tends
+to zero. In particular the merged partitions have the same limit in
+measure, and \(L_G\to\Ls\) by (4).
+
+\lead{Junctions.} Apply the two comparisons in (8). Each must approach
+\(\Fs\). The global vertex checks leave a uniform positive gap above
+\(\Fs\), so eventually both frames lie in the local box. There the
+continuous comparison with the local affine prices has just one equality
+point. Compactness gives convergence of all junctions to the specified
+symmetric ones and of the prices to their model values.
+
+\lead{Branches.} The sum of all signed-area action deficits tends to zero.
+Indeed these are nonnegative summands of the difference between
+\(L_G+\beta bY\) and the two comparisons. Parametrize each of the ten paths
+at constant speed on \([0,1]\), with orientations fixed by the face order.
+The length bounds give a uniformly convergent subsequence on each path,
+with convergent lengths. Signed caps converge too. For instance
+\(\int X\,dY\) converges by uniform convergence of \(X\) and weak convergence
+of the derivative measures, using the length bound and integration by parts.
+
+By lower semicontinuity the limiting action is at most the limiting
+action value. The curve inequality gives the reverse bound at the limiting
+endpoints, hence equality with no length loss. For fixed endpoints equality
+in the action proof of \cite[Section 4]{square} requires the unique
+constant-speed circular minimizer with
+\(|t|\ell/2=\arcsin(|t|d/2)\) for chord length \(d\) and nonzero price
+difference \(t\). The analogous doubled path gives the normal minor arc
+at a wall. A zero price difference gives a straight segment, perpendicular
+in the wall case. Thus the limiting paths coincide with Section 1.
+
+\lead{Faces.} On every open ball compactly contained in a face of the model,
+the approximating merged indicators eventually have zero derivative.
+The limiting indicators are constant almost everywhere on each connected
+face. There are six faces of area one and six unit-area labels, so the
+assignment is a bijection. This proves the stated uniqueness. \closer
+
+\heading{15}{Reproducing the computation}
+Use Python 3.9 or later with the standard library, from the directory
+containing \src{checks}. No optimization package or trusted numerical
+solution is needed.
+\begin{verbatim}
+python3 checks/six_scalars.py
+python3 checks/six.py
+python3 checks/six_tree.py
+python3 checks/six_local.py
+python3 checks/six_wheel.py
+\end{verbatim}
+\lead{Graphs and tree.} The graph checker uses \src{graphs.py}, 1,320
+witnesses in \src{six-bodies.json} and eight in \src{six-edges.json}.
+It checks convex order and vertex distances on integers in millionths.
+It rounds each \(p_i\) down by integer square root of shoelace area and
+rounds the signed wall credit down separately. This is safe in Section 5
+since \(2\sum p_i-\lambda\max p_i\) is increasing in each \(p_i\) for
+\(0\le\lambda\le.92\). Section 10 uses upper bounds for the true \(p_{\max}\).
+It sorts label wall codes over the eight symmetries, storing all bijections
+attaining a minimal list, then tests subsets of the witnesses.
+The tree script uses rational operations and rounds lower bounds down to
+\(10^{-7}\), using upper square roots in the negative cubic term.
+
+\lead{Local arithmetic.} The interval code rounds outwards at \(10^{-44}\).
+For \(z=(td)^2\) use \(F_t(d)=d(1-\sum_{k\ge1}b_kz^k)\), where
+\(b_1=1/6,\ b_{k+1}/b_k=(2k-1)(2k+1)/[(2k+2)(2k+3)]\).
+On \(|z|\le1/4\) the tails after degree 80 through two derivatives
+are each less than \(2(81)^2/4^{79}<10^{-42}\).
+Automatic differentiation and interval symmetric elimination give local
+pivots above .071.
+
+\lead{Global arithmetic.} Floating point only proposes prices and slopes.
+All acceptance tests use integers. With \(R=10^{18}\) use units \(1/R\).
+Evaluate the series by rounding \(z\) up on a \(2^{-55}\) grid, checking
+\(z\le.7\), and rounding the positive loss up. Multiply the last retained
+coefficient by \(10/3\) to cover its tail. The resulting bounds are one-sided.
+The remaining reference errors in \(s,h,\ps,\Ms,\Ns,\alpha_\star,\tau_\star,
+\as,\zs\) are at most \(1/R\) each. Including integer divisions, derived
+\(N,\alpha,\tau\) differ by at most \(3/R,4/R,3/R\), respectively.
+On the checked ranges \(|\partial_d F|\le1\) and
+\(\abs{\partial_t F}\le d^2|td|/(3\sqrt{1-t^2d^2})<1\)
+for \(0\le d\le1.225,\ |td|\le.84\). Thus the six primitives cost
+at most \(14/R\) in error. Telescoping the products in (8) gives
+less than \(40/R\) for area terms and \(10/R\) for \(\alpha w+\tau l\).
+Allowing also for the integer divisions in the tangent, \(100/R\)
+suffices, below the \(10^{-12}\) reserve.
+
+One run excluded 4,259 boxes, used 2,086 local boxes and certified 242,336
+by vertices. Counts may vary with the proposed slopes.
+
+\begingroup\small
+\begin{thebibliography}{2}
+\bibitem{square}\emph{Three and five equal areas in a square}, companion
+research draft, December 2026.
+\bibitem{cox} S. J. Cox and E. Flikkema,
+\href{https://doi.org/10.37236/317}{The minimal perimeter for \(N\)
+confined deformable bubbles of equal area}, Electron. J. Combin. 17 (2010).
+\end{thebibliography}
+\endgroup
+\end{document}

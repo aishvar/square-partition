@@ -1,0 +1,200 @@
+\documentclass[11pt,letterpaper]{article}
+\newcommand{\runningtitle}{SIX REGIONS IN AN EQUILATERAL TRIANGLE}
+\input{proofstyle}
+\hypersetup{pdftitle={Six equal areas in an equilateral triangle},
+ pdfsubject={An optimal straight network and its uniqueness}}
+\newcommand{\Ls}{L_\star}
+\begin{document}
+\opening{RESEARCH DRAFT}{Six equal areas in an equilateral triangle}
+\lead{Theorem.} Divide an equilateral triangle of side one into six
+measurable regions, each of one sixth the area. With full De Giorgi
+perimeters and disconnected regions allowed, the minimum sum is
+\[
+ \boxed{P_6=3+2\sqrt3=6.464101615137\ldots .}
+\]
+The partition below is unique up to symmetries, labels and null sets.
+For a general side length \(s_0\), multiply the answer by \(s_0\).
+
+\fig{.94}{triangle-six-layout.pdf}
+\smallnote{At left, three identical corner regions alternate with three
+regions meeting at the center. At right, a vector is assigned to each
+region. Every interface of the drawing corresponds to a unit segment
+between vectors.}
+
+\lead{Construction.} At inradius one the vertices are \((0,2)\) and
+\((\pm\sqrt3,-1)\). Join the center to the three points on the vertex
+rays at distance \(2-\sqrt2\). From each of these junctions draw the
+perpendiculars to the two sides at its vertex. Each perpendicular has
+length \(d=1/\sqrt2\). The corner quadrilateral is the union of two
+right triangles with legs \(d,\sqrt3\,d\), so its area is
+\(\sqrt3\,d^2=\sqrt3/2\). This is a sixth of the total area \(3\sqrt3\).
+The three wall regions between the corners have equal area by rotation.
+
+The nine interfaces have total length \(3(2-\sqrt2)+6d=6\).
+Rescaling to side one divides this by \(2\sqrt3\), leaving \(\sqrt3\).
+Count each interface twice and each outer side once. This gives the
+claimed upper bound. Cox and Flikkema \cite[Section 3.1]{cox} found the same arrangement
+numerically and credit Bleicher \cite{bleicher} with this candidate.
+
+\lead{Strategy.} After merging small components, check the possible
+contacts with convex polygons. Just one pattern needs a sharp estimate.
+The six sites pictured above give that estimate, without using the
+areas, and identify the minimizing assignment once the areas are known.
+
+\smallnote{AI-assisted research draft with an integer certificate check.
+The proof has not undergone human peer review or formal verification.}
+
+\heading{1}{Removing the small components}
+Rescale to total area six. The side length \(s\) and target internal
+length \(\Ls\), counting each interface once, are
+\[
+ s=\sqrt{8\sqrt3},\qquad \Ls=\sqrt3 s=6.44741959094\ldots<T=6.44743.
+\]
+By \cite[Section 5]{pol} it suffices to treat polygonal partitions
+with exact unit areas and one label near each corner. Take a conforming
+triangulation. Assume the internal length \(L\le T\).
+
+\lead{Fragmentation.} A component is a maximal collection of triangles
+of the same label connected across edges. For each label \(i\) retain a
+largest component of area \(m_i\). Put
+\[
+ d_i=1-\sqrt{m_i},\qquad y_i=\sum_U\sqrt{|U|},\qquad
+ D=\sum_i d_i,\quad Y=\sum_i y_i ,
+\]
+where the first sum runs over the discarded components of that label.
+Full perimeters add over components. Planar isoperimetry yields
+\[
+ Y-D\le(3s/2+T)/\sqrt\pi-6<.788,\qquad
+ Y\ge(1+\sqrt2)D,\qquad D<.56 .
+\]
+Indeed \(y_i\ge\sqrt{1-m_i}\), which gives the second estimate term by
+term for \(m_i\ge1/2\). For \(m_i\le1/2\) use
+\(y_i\ge(1-m_i)/\sqrt{m_i}\), since each discarded area is at most
+\(m_i\). Finally \(.788<.56\sqrt2\).
+
+\lead{Merging.} Group all discarded triangles by edge connectivity,
+ignoring labels. Give each group to a retained neighbor with greatest
+shared length. Every group has such a neighbor by connectivity of the
+triangulation. Each contact with a retained piece was an interface
+by maximality. All interfaces between discarded pieces disappear,
+as does at least a sixth of their total contact with retained pieces.
+The new regions \(G_i\) are edge-connected, with
+\(\sqrt{|G_i|}\ge1-d_i\). The corner neighborhoods are still monochromatic.
+
+Each discarded component has area \(u\le1/2\) and relative perimeter at
+least \(\sqrt{2\pi u/3}\) by the triangle profile \cite[Section 1]{pol}.
+If \(I\) is the original interface length among discarded components,
+and \(J\) their total contact with retained components, this gives
+\(2I+J\ge\sqrt{2\pi/3}\,Y\). Thus the new internal length \(L_G\) satisfies
+\[
+              L-L_G\ge I+J/6\ge\sqrt{2\pi/3}\,Y/6\ge .58D . \tag{1}
+\]
+
+\heading{2}{The finite test}
+Record the set \(F_j\) of labels occurring along positive lengths of
+side \(j\), with outward unit normal \(n_j\). Extend the labels radially
+to a thin exterior collar. The graph \(e\) includes all positive-length
+contacts, including the new ones in the collar between consecutive
+boundary runs. Use only original lengths and areas in all estimates.
+
+\lead{The inequality.} Give each label a compact convex polygon \(K_i\),
+possibly a point or segment, of support function \(h_i\). Write
+\(b_i=\sqrt{|K_i|}\). Require \(|X-Y|\le1\) for all \(X\in K_i,Y\in K_l\)
+when \(il\in e\). As in \cite[Section 1]{pent}, the full Wulff inequality
+on \(G_i\) bounds the integral of \(h_i\) on its outward normals from
+below by \(2b_i\sqrt{|G_i|}\). On summing, the two internal supports
+add to at most one along each interface. Therefore, with
+\(B=2\sum b_i-s\sum_j\max_{i\in F_j}h_i(n_j)\), (1) gives
+\[
+ L\ge B+(.58-2\max b_i)D
+  \ \ge\ B-1.12(\max b_i-.29)_+. \tag{2}
+\]
+
+\lead{Enumeration.} Start the cyclic boundary word at a corner, numbering
+labels in order of first appearance. A run may cross the starting point.
+No alternating subsequence \(i,l,i,l\) is possible. For any split into
+two connected induced subgraphs the word changes groups at most twice.
+Otherwise disjoint paths joining alternating boundary intervals contradict
+Jordan separation. Paths may cross edge interiors and avoid subdivision
+vertices. Apply the split test to the five cuts of a spanning tree. Each
+transition between runs changes groups for at least one cut, so the word
+has at most ten runs, including the case of a constant word.
+
+Take all such words and all connected graphs on six labels containing
+consecutive pairs and satisfying the split tests. Repeat the first run
+at the end and place the two other corners in nondecreasing run order,
+including the two end runs in each side's set. Count identical wall sets
+only once per word and graph. For a constant word use its single placement.
+
+\lead{Result.} Of 265,337 choices, 265,336 admit convex polygons with
+the last expression of (2) at least \(6.448000>T\). The remaining one
+has, up to relabeling and symmetry,
+\[
+ F_0=\{0,1,2\},\quad F_1=\{2,3,4\},\quad F_2=\{4,5,0\}.
+\]
+Its edges are the cyclic pairs modulo six and the three pairs among
+\(1,3,5\). Section 3 gives the verification and the sharp estimate.
+
+\heading{3}{Verification, the exceptional tree and equality}
+\lead{Reproduction.} Run \src{python3 checks/triangle\_six.py}.
+The file \src{triangle-six-bodies.json} has 416 records of walls,
+edges and convex vertices in millionths. Check convex order and all
+cross-distances on the given edges. Round each \(b_i\) down to millionths
+using integer square roots of shoelace areas. The whole expression in
+(2) is increasing in each \(b_i\). Bound the coordinates of
+\(s(1,0),s(-1/2,\pm\sqrt3/2)\) on a \(10^{-14}\) grid and round the
+wall cost and penalty upwards. The smallest verified bound is \(6.448000\).
+
+A record also covers subsets of its contacts. For each subset of its
+wall lists consistent with one label near each corner, encode labels by
+their three wall bits. Take the least sorted code list over triangle
+symmetries, storing the edge masks for every ordering attaining it.
+For each enumerated choice take one such ordering and test inclusion of
+its edges in a stored mask, or coincidence with the exception.
+The checker uses all graphs, including nonmaximal ones.
+
+\lead{Sharp estimate.} Place sites \(q_0,q_2,q_4\) at the vertices of a
+concentric parallel triangle of side two, and \(q_1,q_3,q_5\) at the
+intervening midpoints as pictured. Take \(K_i=\{-q_i\}\).
+Adjacent sites are distance one, and \(q_i\cdot n_j=1/\sqrt3\) for
+every \(i\in F_j\). Thus (2) gives \(L\ge\sqrt3 s+.58D\).
+
+\lead{Equality.} For an optimum take the polygonal approximations of
+Section 1. Eventually only the exceptional pattern is possible and
+\(D\to0\). Fix labels and symmetry on a subsequence. The changed area
+is at most \(2D\), so the merged partitions have the same limit in measure,
+and \(L_G\to\Ls\) by lower semicontinuity. Put \(Q_j=q_i\) on each merged region of label \(i\).
+The outer flux is exactly \(\Ls\). Since adjacent sites are distance one,
+summing the fluxes on the approximants gives
+\[
+ \tfrac12\sum_{i<l}\int_{\Gamma^j_{il}}
+ |\nu_i-(q_l-q_i)|^2\dif=L_{G,j}-\Ls\to0 ,
+\]
+where \(\nu_i\) points out of \(i\) on the indicated interface. In
+the open triangle \(DQ_j\) has density \((q_l-q_i)\otimes\nu_i\)
+there. Replacing this by \(\nu_i\otimes\nu_i\) costs at most
+\(\sqrt{2L_{G,j}(L_{G,j}-\Ls)}\) in total variation by Cauchy--Schwarz.
+Thus the limiting derivative is symmetric positive semidefinite.
+
+By \cite[Section 4]{hex} with reversed signs, the field is the gradient
+of a convex potential. Hence the label maximizes \(q_i\cdot X+c_i\)
+for some constants. The model satisfies the same zero-defect identity,
+so also has this form. Both maximize the integral of \(q_i\cdot X\)
+over equal-area assignments, since adding the constants changes the
+integral by a fixed sum. Ties have zero area, proving uniqueness. \closer
+
+\begingroup\footnotesize
+\renewcommand{\refname}{\normalsize\color{deep}References}
+\begin{thebibliography}{4}
+\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{cox} S.~J. Cox and E. Flikkema.
+\href{https://doi.org/10.37236/317}{The minimal perimeter for \(N\) confined deformable bubbles of equal area}.
+\emph{Electron. J. Combin.} \textbf{17} (2010), R45, Section 3.1.
+\bibitem{bleicher} M.~N. Bleicher. Isoperimetric divisions into several cells with natural boundary.
+\emph{Intuitive Geometry}, Colloq. Math. Soc. J\'anos Bolyai \textbf{48} (1987), 63--84.
+\bibitem{pol} \emph{Equal areas in polygons}, Sections 1 and 5.
+\bibitem{pent} \emph{Six equal areas in a regular pentagon}, Section 1.
+\bibitem{hex} \emph{Seven equal areas in a regular hexagon}, Section 4.
+\end{thebibliography}
+\endgroup
+\end{document}

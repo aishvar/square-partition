@@ -1,0 +1,346 @@
+\documentclass[11pt,letterpaper]{article}
+\newcommand{\runningtitle}{TEN REGIONS IN AN EQUILATERAL TRIANGLE}
+\input{proofstyle}
+\hypersetup{pdftitle={Ten equal areas in an equilateral triangle},
+ pdfsubject={A triangular lattice calibration and a check of the possible contacts}}
+\newcommand{\Ls}{L_\star}
+\newcommand{\Om}{\Omega}
+\begin{document}
+\opening{RESEARCH DRAFT}{Ten equal areas in an equilateral triangle}
+\lead{Theorem.} Among partitions of an equilateral triangle of side
+\(s\) into ten measurable regions of equal area, allowing disconnected
+regions, the least sum of full De Giorgi perimeters is
+\[
+ \boxed{P_{3,10}(s)=(3+3\sqrt3)s=8.19615242270663\ldots\,s .}
+\]
+The partition is unique up to symmetries of the triangle, permutations
+of the labels and null sets. One representative has the 18 straight
+interfaces shown below.
+
+\fig{.98}{triangle-ten-layout.pdf}
+\smallnote{The interfaces at left are perpendicular to their corresponding
+edges at right. The ten vectors from the center of the lattice to its
+sites give the sharp inequality.}
+
+\lead{Construction.} Take \(s=1\). Write \(d=\sqrt{3/40}\) and
+\(\rho=1/\sqrt{60}\). At each corner draw perpendiculars from
+distance \(d\) along the two sides until they meet. Center a regular
+hexagon of side \(\rho\) at the centroid, with alternate vertices
+pointing at the three corners. Join these vertices to the three
+junctions and the other vertices to the nearest side midpoints.
+
+Each corner has area \(d^2/\sqrt3\), equal to the hexagon area
+\(3\sqrt3\rho^2/2=\sqrt3/40\). Symmetry gives the six remaining
+areas. The internal length, counted once, is
+\[
+ 6d/\sqrt3+3((1-2d)/\sqrt3-\rho)
+       +3(1/(2\sqrt3)-\rho)+6\rho=3\sqrt3/2 .
+\]
+Cox and Flikkema \cite[Figure 1 and Table 1]{cox} give this layout
+numerically. At area one per region with all edges counted once,
+the value is \(26.9022428\ldots\).
+
+\smallnote{AI-assisted research draft with finite arithmetic checks.
+It has not undergone human peer review or formal proof verification.}
+
+\heading{1}{Keeping one connected region per label}
+Scale the triangle \(\Om\) to area ten. Its inradius is
+\(R=\sqrt{10/(3\sqrt3)}\), its side is \(s=2\sqrt3 R\) and the
+internal length of the construction is
+\[
+                 \Ls=9R=12.48537435\ldots<T=12.48538 .
+\]
+By exact-area approximation \cite[Section 5]{poly} it suffices for
+the lower bound to consider polygonal partitions with internal
+length \(L\le T\) and just one label near each corner. Use edge
+connectivity in a conforming triangulation throughout. A side
+contact requires positive trace length.
+
+\lead{How much can be discarded?} Retain a largest component
+of each label, of area \(1-q_i\). Put \(M=\sum q_i\). The sum
+of component gains in \cite[(2)]{corners} is at most
+\[
+               2T+.8915(3s)-20\cdot12^{1/4}-.36<5U,
+                    \qquad U=.048 .
+\]
+If all components of a label had areas at most .78, concavity and
+\(g(0)=0,\ g(.78)=.35\) would give at least \(.35/.78>5U\) for
+that label alone. Thus each retained area exceeds .78. The two
+outer linear pieces of \(g\) give a total of
+\((.35+.75)M/.22=5M\). Hence \(M<U\).
+
+\lead{Length saved by reassignment.} Set
+\[
+        b=\sqrt{2\pi/3},\qquad w=\sqrt{2\pi},\qquad c=2\sqrt\pi .
+\]
+A set of area \(z\) has relative perimeter at least
+\(b\sqrt{\min(z,10-z)}\) by the triangle profile
+\cite[Section 1]{poly}. If it meets just one side use \(w\sqrt z\)
+by reflection across that side. If it misses all sides use \(c\sqrt z\)
+by isoperimetry.
+
+Group the discarded triangles by connectivity ignoring labels.
+Give each group to a retained component sharing the most edge length
+with it. Each group of area \(u\) has at least \(b\sqrt u\) contact
+with retained components. Every such edge originally separated
+different labels by maximality of the original components. There
+are at most ten choices, so the length saved is at least \(b\sqrt u/10\).
+The new regions \(G_i\) are connected. Their areas \(a_i\) and
+internal length \(L_G\) satisfy
+\[
+      \sum_i (a_i-1)_+\le M,\qquad
+                   L_G+b\sqrt M/10\le L .                         \tag{1}
+\]
+Indeed all deficits are bounded by the corresponding \(q_i\), and
+the square roots of group areas sum to at least \(\sqrt M\).
+
+\heading{2}{Few returns to the boundary}
+Copy the labels radially into a thin exterior collar for the contact
+graph only. Charge the original lengths and areas throughout.
+Corner fans stay together. Each maximal boundary interval of one label is a run.
+Adjacent runs now have a graph edge. Let \(k\) count the distinct
+labels there and \(r_i\) count the runs of label \(i\). Put
+\(l=\sum_i r_i\). At most three labels own a corner.
+
+\lead{A return has a cost.} Suppose \(r_i\ge2\). The other
+regions can be grouped into \(r_i\) nonempty sets of labels with
+no mutual contacts, one group for each intervening wall interval.
+Indeed join successive runs of \(i\) by simple crosscuts through
+its open region. The other labels are connected and cannot cross.
+Equivalently take a tree in that region joining its runs, meeting
+the outer wall of the collar just at the leaves. Its complementary
+sectors separate the intervals. Any region disjoint from the wall
+also lies in one sector.
+
+The sum of the relative perimeters of these groups equals the
+relative perimeter of \(G_i\). A group of \(h\) labels contributes
+at least \(b\sqrt{\min(h,10-h)-U}\) by (1). For two groups the sizes
+sum to nine and the larger is at most eight. Hence the charge is
+at least \(b(\sqrt{1-U}+\sqrt{2-U})\). For three or more groups
+use \(r_i b\sqrt{1-U}\). Both give at least
+\[
+                           w+.85(r_i-1) .
+\]
+
+\lead{Summing.} Charge a label absent from the boundary \(c\sqrt{a_i}\).
+For a single run use \(b\sqrt{a_i}\) if it contains a corner,
+\(w\sqrt{a_i}\) otherwise. Replacing these square roots by one
+costs at most \(c(1-\sqrt{1-M})\) in total, by convexity of
+\(1-\sqrt{1-z}\) and (1). After the saving \(b\sqrt M/5\) in
+\(2L\), the loss is below .023, by testing \(0,U\) for the convex
+difference. Consequently
+\[
+   2T\ge 2L>3b+(k-3)w+(10-k)c+.85(l-k)-.023 .                  \tag{2}
+\]
+Reserving three corner discounts is conservative even if fewer
+apply. At \(k=7\) even \(l=k\) is impossible. The right side for
+\(l=k\) increases as \(k\) decreases. At \(k=8,9,10\), substitution
+excludes \(l\ge2k-6\). We have proved
+\[
+                          8\le k\le10,\qquad l\le2k-7 .
+\]
+For a single run per wall label replace the three discounts in (2)
+by the actual number of labels containing a corner.
+
+
+\heading{3}{Which labels can touch?}
+Let \(F_j\) list the labels on side \(j\), the sides numbered
+counterclockwise from zero. Record the cyclic word of labels on
+the runs. Use a weak composition of three into \(l\) parts to count
+the corners passed by the runs, starting on side zero. A run passing
+\(h\) corners from side \(j\) meets \(j,j+1,\ldots,j+h\), reducing
+indices modulo three. Keep the least composition under the symmetries
+of the word, allowing renaming of labels. A reversal reflects both
+the triangle and its cyclic order.
+
+\lead{Single runs.} Index the \(k\) labels on the wall in order
+from zero. By contracting a spanning tree of each connected region
+in the collared triangulation dual, draw the simple contact graph
+in the disk with this rim. Complete to a disk triangulation keeping
+the rim, as in \cite[Section 4]{sqeight}. List all such edge sets
+with labeled interior vertices. Start with all triangulations of the
+rim polygon. Each insertion replaces a triangulated subpolygon by
+the fan from the new vertex to its boundary. In reverse order,
+deleting an interior vertex leaves a simple polygonal link that can
+be triangulated without duplicating existing edges, by the same
+disk lemma. The counts including (2) are
+\[
+ \begin{array}{c|rrr}
+ k&8&9&10\\\hline
+ \text{edge sets}&20592&5005&1430\\
+ \text{corner compositions}&5&11&14
+ \end{array}
+\]
+The two rows combine independently within each column.
+
+\lead{Repeated runs.} Two distinct labels cannot alternate in the
+word, by disjoint connectedness. Enumerate words with no equal
+neighbors and no alternating pair through length 13, subject to
+(2). Use first-appearance numbering and keep the least word under
+shifts and reversal, renumbering each time. There are 245 with
+returns. Split at the first two occurrences of the first repeated
+label, retaining it in both words. A crosscut through that region
+separates the other wall labels and leaves the cutting region
+connected on each side. Indeed, stop paths to the cut at first
+contact and connect them by a thin strip on that side of the cut.
+The two partial runs join along the cut. Try all assignments of
+interior labels to the two sides. Repeat to single runs as in
+\cite[Sections 4--5]{eight}.
+
+This gives 308 distinct splits including their original word.
+Contacts occur only within the resulting blocks. Use independent
+disk completions on the blocks, taking a complete graph when a
+block has just two rim labels. Then the block has at most four
+labels. The compositions with the splits give 97,178 placements.
+
+\heading{4}{Ruling out contact lists}
+\lead{First test for repeated words.} In each placement fill every
+block to a clique. Delete label \(i\) in the union of these cliques.
+If the rest is connected charge the relative profile of \(G_i\).
+Otherwise charge the sum of the profiles of the groups in the
+remaining connected components, as in Section 2. Use the bounds of
+Section 1 with the union of the recorded side sets for each group.
+
+Sum over \(i\) and add \(b\sqrt M/5\). By (1) the result is at most
+\(2T\). The areas belong to the convex hull of unit areas and the
+90 transfers of \(M\) between two labels. Indeed pair deficits with
+surpluses and use the amounts divided by \(M\) as coefficients, with
+any remaining weight on unit areas. For \(M>0\) unit areas are also
+the midpoint of two opposite transfers. Test unit areas at zero
+and the 90 transfers at \(U\), by concavity in the areas and then
+in \(M\) along each transfer. All but 398 placements exceed
+\(2T+.0005\). These 398 give 180,942 products of disk lists.
+
+\lead{Convex supports.} Assign a convex polygon \(K_i\) to each label,
+possibly a segment or point. Write \(h_i\) for its support function
+and \(b_i=\sqrt{|K_i|}\) with extremes \(b_-,b_+\). Require
+\(|x-y|\le1\) for \(x\in K_i,y\in K_j\) whenever \(ij\) is an edge
+of the covering graph. Thus the sum of supports at opposite normals
+is at most one on any interface. Summing the Wulff inequalities
+\cite[Section 5]{red} for \(G_i\) and using (1) gives
+\[
+ L\ge 2\sum_i b_i\sqrt{a_i}
+    -s\sum_{j=0}^2\max_{i\in F_j}h_i(N_j)+b\sqrt M/10,
+\]
+where \(N_j\) are the outer side normals. Use the signed maxima.
+By the same transfers a lower bound for the first sum without
+the factor two is
+\[
+        \sum b_i-b_+(1-\sqrt{1-M})+b_-(\sqrt{1+M}-1).
+\]
+The resulting lower bound is concave in \(M\), so test \(0,U\).
+
+\lead{Result.} For repeated runs 2,722 lists exclude every product
+with excess above .00017. For single runs 2,656 lists exclude
+178,034 cases with
+excess above .00044. The only remaining completion has nine rim
+labels, corner counts \(001001001\) and exactly the 18 lattice
+edges on the opening page. The actual contact graph is a subgraph.
+
+\heading{5}{The sharp comparison}
+Take the ten lattice sites in the opening figure. They form four
+rows with outer side three and unit spacing. Let \(q_i\) denote the
+vector from their centroid to site \(i\). Orient the lattice parallel
+to the original triangle with corresponding corners matched. Then
+\[
+ (q_j-q_i)\cdot\nu_{ij}\le1,\qquad
+       q_i\cdot N_j=\sqrt3/2\quad(i\in F_j),
+\]
+where \(\nu_{ij}\) is the normal from \(G_i\) to \(G_j\) on an
+interface. Indeed only pairs at distance one can touch and all
+labels along a side have sites on the corresponding outer lattice
+edge. Summing the zero fluxes of the constant vectors gives
+\[
+ L_G\ge\sum_{i<j}\int_{ij}(q_j-q_i)\cdot\nu_{ij}\dif
+       =3s\sqrt3/2=9R=\Ls .
+\]
+By (1) this proves the minimum. For the displayed partition itself
+the normals point exactly from site to site, so all inequalities
+are equalities.
+
+\lead{Passing to equality.} Approximate any measurable minimizer
+by polygonal partitions as in Section 1. After a subsequence we can
+keep the same labeling and symmetry of the lattice. Now
+\(L\to\Ls\), so \(M\to0\). Reassignment affects only that area.
+The vector fields \(Q_h=q_i\) on the reassigned regions converge in
+\(L^1(\Om)\) to the field \(Q\) taking the corresponding values on
+the original minimizer.
+
+On each interface put \(v=q_j-q_i\). Inside the triangle the
+distributional derivative of \(Q_h\) is \(v\otimes\nu_{ij}\) times
+length measure on these interfaces. Also
+\[
+            \sum_{i<j}\int_{ij}|v-\nu_{ij}|^2\dif
+                     =2(L_G-\Ls)\ \longrightarrow\ 0 .
+\]
+By Cauchy--Schwarz, replacing \(\nu_{ij}\) by \(v\) in the derivative
+changes it by a measure tending to zero in total variation.
+Consequently \(DQ\) is symmetric positive semidefinite in the
+sense of distributions.
+
+\lead{A convex function.} Thus \(Q=\nabla f\) almost everywhere
+for a convex function on the open triangle. To see this, smooth
+by nonnegative mollifiers on the smaller triangles of points at
+distance greater than the smoothing radius from the wall. Symmetry
+gives a potential by integration along segments from the centroid.
+Its Hessian is positive semidefinite. Set its value at the centroid
+to zero. The Lipschitz constants are uniformly bounded by
+\(\max|q_i|\), so a locally uniform subsequential limit is convex
+and has distributional gradient \(Q\).
+
+\heading{6}{Uniqueness and reproduction}
+At any two differentiability points with gradient \(q_i\),
+the supporting plane inequalities in both directions imply that
+\(f(X)-q_i\cdot X\) has the same value \(c_i\). All labels have
+positive area. Thus \(f\) is almost everywhere, hence everywhere,
+the maximum of the ten planes
+\[
+                             q_i\cdot X+c_i .
+\]
+This identifies the partition by the maximizing index off the tie
+lines. For the construction with side one and centroid at zero, take
+\(c_9=0\), \(c_i=-\sqrt5/20\) at the six noncorner sites, and
+\(c_i=-\sqrt5/20-1/2+d\) at the three corners. The differences
+are the signed offsets of the interface lines.
+
+\lead{Only one such partition.} Among all assignments \(i(X)\)
+with the given areas, the maximizing indices maximize
+\[
+                         \int_\Om q_{i(X)}\cdot X\,dX
+\]
+uniquely up to null sets. Indeed adding \(c_{i(X)}\) to the
+integrand changes every value by the same amount. Pointwise
+maximization then gives the result since ties are confined to
+finitely many lines. This proves uniqueness. \closer
+
+\lead{Checking the finite part.} Run \src{python3 verify.py ten}
+from the directory of the collection. This includes the corner
+estimate. The separate \src{checks/triangle\_ten.py} reconstructs
+the graph and wall lists, the cuts and the support tests. The file
+\src{triangle-ten.json} supplies only the bodies indexed by
+placements. Rotate so that \(N_0=(1,0)\) in each support test.
+
+Vertices are integer pairs in millionths. Check convexity in cyclic
+order and compute the integer part of \(10^6 b_i\) by the shoelace
+formula and integer square root. Use its successor for the upper
+bound in the loss term. Bound wall supports above, retaining their
+signs. Check squared cross distances between all vertex pairs for
+each possible edge. By convexity this suffices for the whole bodies.
+A list eliminates every graph whose edges pass these distance tests.
+The checker verifies that none of the required graphs are left over.
+
+\begingroup\footnotesize
+\renewcommand{\refname}{\large\color{deep}References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{poly} Companion note, \emph{Equal areas in polygons}.
+\bibitem{corners} Companion note, \emph{A corner term for equal areas in an equilateral triangle}.
+\bibitem{sqeight} Companion note, \emph{Eight equal areas in a square}.
+\bibitem{eight} Companion note, \emph{Eight equal areas in an equilateral triangle}.
+\bibitem{red} Companion note, \emph{Seven equal areas in regular polygons. Reduction to a wheel}.
+\bibitem{cox} S. J. Cox and E. Flikkema, \emph{The minimal perimeter for N confined deformable bubbles
+of equal area}, Electron. J. Combin. 17 (2010), R45.
+\end{thebibliography}
+\endgroup
+\end{document}
+
